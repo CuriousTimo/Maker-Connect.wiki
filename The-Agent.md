@@ -119,6 +119,6 @@ WantedBy=multi-user.target
 scripts/build-downloads.sh            # into maker-connect-downloads/, for the Downloads page
 ```
 
-It builds for the computer it runs on, and for Windows x64 and Linux (ARM64 and x86-64, glibc 2.31 and later) too when [cargo-zigbuild](https://github.com/rust-cross/cargo-zigbuild) is installed (`cargo install cargo-zigbuild`, and Zig: `pip install ziglang`): no Windows machine or MinGW needed. Every push to `main` also builds the agent for Linux, macOS and Windows in CI; the builds are kept as artifacts of the run.
+It builds for the computer it runs on, and for Windows x64 and Linux (ARM64 and x86-64, glibc 2.31 and later) too when [cargo-zigbuild](https://github.com/rust-cross/cargo-zigbuild) is installed (`cargo install cargo-zigbuild`, and Zig: `pip install ziglang`): no Windows machine or MinGW needed. CI (on a beta tag, or started by hand) builds it for Linux, macOS and Windows too, kept as artifacts of the run.
 
 The cloud's **Downloads** page gives every file named `maker-connect-agent-<os>-<arch>[.exe]` a card with its system's icon and the command to start it against that cloud.
