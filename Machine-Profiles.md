@@ -4,13 +4,18 @@ A profile is what Maker Connect knows of a machine model: its size, its firmware
 
 ## Today
 
-| Brand | Model | Kind |
-|---|---|---|
-| Prusa | MINI, MK2.5S, MK3S | 3D printer |
-| Zaribo | 320 | 3D printer |
-| Ultimaker | 3 Extended | 3D printer |
-| Ortur | Laser Master 2 Pro S2 | Laser |
-| DYMO | LabelManager PnP | Label printer |
+**250 machines of 85 brands**: see [Supported Machines](Supported-Machines). Most 3D printers are made from [Marlin's example configurations](https://github.com/MarlinFirmware/Configurations); a few are made by hand (the Prusas with their own recognition, the Ortur laser, the DYMO with its tapes).
+
+## Made from Marlin's examples
+
+`scripts/import-profiles.sh` clones (or updates) Marlin's example configurations into `reference/`, makes one profile per machine model, and writes the [Supported Machines](Supported-Machines) page:
+
+- **One profile per model**: the folder under the brand is the model; deeper folders are its variants (other boards, upgrades: the Ender-3 has 25), and the names they all give themselves (`CUSTOM_MACHINE_NAME`, what the printer says to `M115`) go into `[detect] machine_types`, so any of them is recognised.
+- **Facts only**: bed size and height (`X_BED_SIZE`, `Y_BED_SIZE`, `Z_MAX_POS`, a delta's radius), the hottest usable nozzle and bed (Marlin's limits less 15 and 10 °C), extruders, how it moves (`COREXY`, `DELTA`: for its drawing), the firmware version (`CONFIGURATION_H_VERSION`).
+- **Hand-made wins**: a profile without the `source = "marlin-configurations@…"` line is never overwritten; delete that line from a made one to take it over. When both know a machine, the hand-made one is recognised first.
+- Run it now and then: Marlin updates its examples with each release.
+
+Next sources to add the same way: Klipper's printer configs, and PrusaSlicer's vendor profiles (FFF and SLA), which also give the name a slicer writes into a file, so "sliced for" matches the machine.
 
 ## A profile
 
@@ -49,7 +54,7 @@ Values marked `# check` are not yet confirmed on the machine itself.
 
 ## The drawing
 
-`profiles/<brand>/<model>.svg`, 160 × 160, in the style of the others: a light rounded square, a soft shadow, the machine in a few flat shapes from the side it is best known by. No logos.
+`profiles/<brand>/<model>.svg`, 160 × 160, in the style of the others: a light rounded square, a soft shadow, the machine in a few flat shapes from the side it is best known by. No logos. A profile without one shows a drawing of its kind and how it moves (`profiles/_generic/`: bed slinger, CoreXY, delta, laser, CNC).
 
 ## Adding one
 

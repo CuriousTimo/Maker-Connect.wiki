@@ -30,6 +30,7 @@ The [README](https://github.com/CuriousTimo/Maker-Connect#readme) says what work
 - [The Agent](The-Agent): its options, its config file, the platforms, building it
 - [Label Printers](Label-Printers): the DYMO LabelManager PnP, the label editor, QR codes and barcodes, tapes
 - [Machine Profiles](Machine-Profiles): what a profile says about a model, and adding one
+- [Supported Machines](Supported-Machines): the 250 machines with a profile, by brand, with their firmware
 
 ## Design documents
 

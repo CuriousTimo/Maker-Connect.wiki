@@ -5,6 +5,7 @@
 - [The Agent](The-Agent)
 - [Label Printers](Label-Printers)
 - [Machine Profiles](Machine-Profiles)
+- [Supported Machines](Supported-Machines)
 
 **Design**
 - [Devices in a Tree](Design:-Devices-in-a-Tree)
