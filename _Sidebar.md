@@ -1,0 +1,17 @@
+**[Home](Home)**
+
+**Guides**
+- [Getting Started](Getting-Started)
+- [The Agent](The-Agent)
+- [Label Printers](Label-Printers)
+- [Machine Profiles](Machine-Profiles)
+
+**Design**
+- [Devices in a Tree](Design:-Devices-in-a-Tree)
+- [Multi-Tenant Cloud](Design:-Multi-Tenant-Cloud)
+- [Consumables and Stock](Design:-Consumables-and-Stock)
+- [Roadmap](Roadmap)
+
+**Code**
+- [Repository](https://github.com/CuriousTimo/Maker-Connect)
+- [Protocol notes](https://github.com/CuriousTimo/Maker-Connect/tree/main/docs)

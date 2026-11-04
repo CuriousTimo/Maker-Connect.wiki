@@ -1,1 +1,48 @@
-Welcome to the Maker-Connect wiki!
+Welcome to the Maker Connect wiki!
+
+Maker Connect is one place for all of a maker's machines: 3D printers, lasers, label printers, and later CNC machines, cutting plotters and the rest of a workshop. A small **agent** next to each machine (or the machine's own firmware) connects out to a **cloud** you host yourself; the website shows every machine live, sends it files and follows its jobs. No port has to be opened where the machines stand.
+
+```mermaid
+flowchart LR
+    subgraph Space["A makerspace"]
+        P1["Prusa MINI<br/>(its own firmware)"]
+        subgraph PC["Windows laptop"]
+            A1["agent"] --- D["DYMO<br/>LabelManager"]
+        end
+        subgraph Pi["Raspberry Pi"]
+            A2["agent"] --- L["GRBL laser"]
+            A2 --- M["MK3S on USB"]
+        end
+    end
+    P1 -->|"Prusa Connect"| C["Maker Connect cloud<br/>website · API · files"]
+    A1 -->|"HTTPS"| C
+    A2 -->|"HTTPS"| C
+    U["Browser"] <-->|"live pages"| C
+```
+
+The [README](https://github.com/CuriousTimo/Maker-Connect#readme) says what works today, with screenshots. This wiki holds the guides and the designs.
+
+## Guides
+
+- [Getting Started](Getting-Started): the cloud, a virtual machine to try, then a real one through an agent
+- [The Agent](The-Agent): its options, its config file, the platforms, building it
+- [Label Printers](Label-Printers): the DYMO LabelManager PnP, the label editor, QR codes and barcodes, tapes
+- [Machine Profiles](Machine-Profiles): what a profile says about a model, and adding one
+
+## Design documents
+
+- [Devices in a Tree](Design:-Devices-in-a-Tree): devices behind a plug's channel, and reached through an agent or a broker. **In the store, not yet on screen**
+- [Multi-Tenant Cloud](Design:-Multi-Tenant-Cloud): **design draft**. Thousands of devices and users, makerspaces that never see each other's data, permissions per device, several cloud servers sharing the load over a pub/sub backbone
+- [Consumables and Stock](Design:-Consumables-and-Stock): **design draft**. Filament, tapes and sheets as items with a QR label, loaded into machines, used up by jobs, counted per location, reordered in time; barcode scanners and a scale
+- [Roadmap](Roadmap): what else to connect
+
+Protocol notes stay beside the code: [printer protocols](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/printer-protocols.md), [the printer side of Prusa Connect](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/prusa-connect-protocol.md), [tools and drivers](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/integrations.md) (LaserFoundry for lasers, thermal-label for label printers).
+
+## Current focus
+
+1. **Done:** printers (Prusa MINI on its own firmware; Marlin and Prusa 8-bit through the agent), GRBL lasers through the agent with LaserFoundry, virtual machines of every profile
+2. **Done:** files and jobs: G-code read for what the slicer wrote, printed on the machines it fits; the Files page sorted, filtered and cleaned up many at once
+3. **Done:** label printers: the DYMO LabelManager PnP over USB HID on macOS and Windows, a label editor with QR codes and barcodes
+4. **Done:** the agent's config file and a downloads page in the cloud; the same pages for every kind of device
+5. **Next:** the [consumables and stock](Design:-Consumables-and-Stock) design, then smart plugs (Shelly, Tasmota) behind the [device tree](Design:-Devices-in-a-Tree)
+6. **Thinking:** the [multi-tenant cloud](Design:-Multi-Tenant-Cloud), and the choices to make now so it stays possible

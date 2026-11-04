@@ -1,0 +1,39 @@
+Label printers are a real maker tool, and almost always awkward because of their software. Maker Connect drives them itself: no vendor software, no driver.
+
+## Supported
+
+| Printer | Connection | Status |
+|---|---|---|
+| DYMO LabelManager PnP | USB, through the agent | **Tried**: macOS and Windows, 12 mm tape |
+| Brother QL, PT; other DYMO families | | Next: from [thermal-label](https://thermal-label.github.io/)'s protocol notes |
+
+## Setting up a DYMO LabelManager PnP
+
+1. Plug it in on the computer with the agent, switch it on. It shows up as a small USB stick ("LM PNP", DYMO's software for Windows): leave that alone, nothing needs installing or switching.
+2. Run the agent with `--kind label` (see [Getting Started](Getting-Started)). It finds the printer on USB by itself.
+3. Add it with its code; its profile (LabelManager PnP) is recognised.
+4. On its **Label** tab, under **Tape loaded**, choose the cassette that is in: its article number is on the cassette (`45013` is 12 mm black on white). The printer only tells whether a cassette is in, not which.
+
+The PnP has a battery and switches itself off after a while; it then shows as Disconnected and comes back when switched on. A battery that was flat for long may need some time on USB first.
+
+## The label editor
+
+The **Label** tab draws the label as SVG at the tape's size, and the preview shows the **dots that will burn**, in the tape's own colours: what you see is what prints.
+
+- **Text**: up to three lines, filling the tape's height (or less with *Size*); a font (sans, serif, mono, narrow) and bold or regular.
+- **Frame** and **Inverted** (white on a burned background).
+- **Code**: a **QR code**, **Code 128** or **EAN-13**, before the text. *What it encodes* defaults to the text.
+- **Drawing**: an SVG (or PNG) placed before the text at the tape's height.
+- **Print** sends the label as a PNG, one pixel a dot; it lands in **Files** as well, to print again.
+
+### Codes that scan
+
+On 12 mm tape there are 64 dots across (180 dpi), so codes are drawn on whole dots, never in between:
+
+- A **QR code** gets as many dots a module as fit: two for up to 29 modules (QR version 3: about 50 characters), then one, with a warning that it may not scan. Short codes (an id, not a long URL) scan best.
+- A **barcode** gets two dots a bar (0.28 mm) and the tape's full height, with quiet zones. Code 128 packs digits in pairs, so an even number of digits is shortest.
+- Wider tape gives more room: 9 mm has 48 dots, 6 mm 32.
+
+## How it works
+
+The cloud makes the label and the job; the agent prints it. The DYMO's protocol (thermal-label calls it "D1") is small: the tape type, the bytes a column, then one column at a time with its 64 dots. Found on the printer: bit 7 of a column's first byte is the **bottom** of the label as it is read. The details are in [docs/integrations.md](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/integrations.md#dymo-labelmanager-pnp-tried-2026-11-04).
