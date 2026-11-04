@@ -6,6 +6,7 @@ The agent is the small program next to a machine. It drives the machine (USB ser
 maker-connect-agent run [--config <file>] [--save] [--cloud <address>] [--name <name>]
                         [--kind fdm|laser|label] [--port <serial port> [--baud 115200]
                         [--firmware auto|marlin|grbl]] [--state <file>]
+maker-connect-agent --version                  which agent this is: version, build, date
 maker-connect-agent ports                      list the serial ports
 maker-connect-agent send <port> <file.gcode>   stream a file to a printer directly
 ```
@@ -44,6 +45,13 @@ Keep the agent, its config and `maker-connect-agent.json` together: the JSON fil
 ## What it tells the cloud
 
 Besides the machine's state, the agent tells about itself: its version, the system (`windows`, `macos`, `linux` and the processor), the computer's name and its address towards the cloud. The cloud adds the address the reports come from. All of it is on the machine's **Settings → Connection** card.
+
+## Which agent is this?
+
+Every build knows the git commit it was built from and when: `maker-connect-agent 0.1.0 (build ef48b24, 2026-11-04 13:19 UTC)`, with `-dirty` when it was built from files that differed from that commit. It says so with `--version`, as its first line when it runs, and to the cloud.
+
+- The **Downloads** page names the build it offers.
+- A machine's **Settings → Connection** card names the build its agent runs, and says **Update** when a newer build is on the Downloads page. To update: download it, put it in place of the old one (same folder, so its config and pairing stay), start it again.
 
 ## Platforms
 
