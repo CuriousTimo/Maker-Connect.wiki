@@ -3,6 +3,7 @@
 **Guides**
 - [Getting Started](Getting-Started)
 - [The Agent](The-Agent)
+- [Lasers](Lasers)
 - [Label Printers](Label-Printers)
 - [Materials](Materials)
 - [Machine Profiles](Machine-Profiles)

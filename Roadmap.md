@@ -29,7 +29,7 @@ A maker's space is more than the machines that make things: power, air, safety a
 - **Klipper printers** through Moonraker's API: many hobby printers run it.
 - **Bambu Lab** printers (MQTT in LAN mode), **resin printers** (Elegoo's SDCP on the network),
   wash and cure stations.
-- **CNC** on GRBL, grblHAL, FluidNC: close to free with `maker-connect-grbl`.
+- **CNC** on GRBL, grblHAL, FluidNC: close to free with `maker-connect-grbl`; the jog pad and the origin are there already ([Lasers](Lasers)), a Z for the spindle to add.
 - **Cutting plotters** (Graphtec/Silhouette GPGL, Roland HPGL), later embroidery machines.
 - **Label printers**: the DYMO LabelManager PnP is done; Brother QL and PT next (TCP 9100), then the other DYMO families.
 
@@ -45,7 +45,7 @@ A maker's space is more than the machines that make things: power, air, safety a
 - **Access**: an RFID or NFC badge per member; who has had the laser induction; a machine
   switched on (relay or plug) only after a badge.
 - **Use and costs**: minutes, kWh and grams per member or per job.
-- **Materials**: spools tracked (Spoolman, NFC tags), a scale under the spool.
+- **Materials**: spools tracked with QR labels and a scanner (built: [Materials](Materials)); later NFC tags, Spoolman, a scale under the spool.
 
 **Outward**
 - **Home Assistant**, through MQTT discovery: every device as entities.
@@ -54,15 +54,13 @@ A maker's space is more than the machines that make things: power, air, safety a
   spools and bins.
 
 **Stock**
-- **Consumables**: filament, tapes, sheets as items with QR labels, loaded into machines, used up by jobs: see [Consumables and Stock](Design:-Consumables-and-Stock).
+- **Consumables**: filament, tapes, sheets as items with QR labels, loaded into machines (built: [Materials](Materials)); used up by jobs next: see [Consumables and Stock](Design:-Consumables-and-Stock).
 
 ## The website
 
 **Files** (ideas from Prusa Connect's file list)
-- Filters on what the file says: *sliced for* (the printer models), material, layer height.
-- A list view beside the cards: one row a file, with fixed columns (printer model, time, material, layer height, date, size).
-- The storage used and left, as a bar.
-- Labels made in the editor cleaning themselves up after a while, unless kept.
+- Built: filters by type and machine, a list view with fixed columns, the storage as a bar, many removed at once.
+- Still to do: filters on material and layer height; labels made in the editor cleaning themselves up after a while, unless kept.
 
 **Everywhere**
 - Login, users and rights: see [Multi-Tenant Cloud](Design:-Multi-Tenant-Cloud).

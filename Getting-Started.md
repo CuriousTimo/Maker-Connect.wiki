@@ -4,8 +4,9 @@ From nothing to a machine on the website: the cloud first, a virtual machine to 
 
 ![The sidebar: pages, your machines live with their state and progress, the counts at the top](images/machines.png)
 
-- **The sidebar**, on every page: the pages (Machines, Files, Downloads), and your **machines, live**: a dot for their state (green idle or busy, amber attention, red error, grey offline), a stripe for their kind (green printer, orange laser, purple label printer), the progress of a print. The **＋ next to "Machines"** adds a machine. On a phone the pages are a tab bar at the bottom.
+- **The sidebar**, on every page: the pages (Machines, Files, Materials, Downloads), and your **machines, live**: a dot for their state (green idle or busy, amber attention, red error, grey offline), a stripe for their kind (green printer, orange laser, purple label printer), the progress of a print. The **＋ next to "Machines"** adds a machine. On a phone the pages are a tab bar at the bottom.
 - **At the top**: how many machines, online, busy, and needing attention; the dot says the page is live.
+- **The Machines page** lists them by kind, in the same columns: name and model, what each does now (its job, temperatures, the head, the tape and battery), how it connects and its firmware, when it was last seen, its state.
 - **⌘K** (Ctrl-K): type part of a name to go to a machine, a file or a page, or to add a machine. **`/`** puts the cursor in the page's search.
 - Changes are saved in the background: a short message in the corner says so, the page does not reload.
 
@@ -59,7 +60,7 @@ Use `localhost` only on the cloud's own computer: from another computer, use the
 
 Its firmware speaks Prusa Connect, and the cloud speaks the printer side of it. Point the MINI's Connect settings at your cloud with a settings file on its USB stick: see [the printer side of Prusa Connect](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/prusa-connect-protocol.md). It shows a code on its screen; enter that with the **＋ next to "Machines"** in the sidebar.
 
-A machine's page has the same tabs for every kind: **Overview**, its own work tab (**Control** for a printer or laser, **Label** for a label printer), and **Settings**; a printer also has Terminal, Telemetry and Bed level.
+A machine's page has the same tabs for every kind: **Overview**, its own work tab (**Control** for a printer or laser, **Label** for a label printer), and **Settings**; a printer also has Terminal, Telemetry and Bed level, a laser Terminal and Telemetry. A laser's Control has a jog pad and the job's origin: see [Lasers](Lasers).
 
 ![A printer's Control tab: the bed with the head where it is, the job with its progress, pause and stop, and moves](images/printer-control.png)
 
@@ -67,3 +68,5 @@ A machine's page has the same tabs for every kind: **Overview**, its own work ta
 
 - Choose the machine's **profile** under its Settings if it was not recognised: see [Machine Profiles](Machine-Profiles).
 - For a label printer, say which **tape** is loaded: see [Label Printers](Label-Printers).
+- For a laser: the jog pad, the origin, framing a job: see [Lasers](Lasers).
+- Keep track of filament and tapes: see [Materials](Materials).

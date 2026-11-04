@@ -20,7 +20,7 @@ flowchart LR
     U["Browser"] <-->|"live pages"| C
 ```
 
-![The machines of a space, grouped by kind: two Prusas, one printing a cube, a laser and a DYMO label printer](images/machines.png)
+![The machines of a space, grouped by kind and in the same columns: three printers, one printing a cube, a laser and a DYMO label printer](images/machines.png)
 
 The [README](https://github.com/CuriousTimo/Maker-Connect#readme) says what works today, with screenshots. This wiki holds the guides and the designs.
 
@@ -28,7 +28,9 @@ The [README](https://github.com/CuriousTimo/Maker-Connect#readme) says what work
 
 - [Getting Started](Getting-Started): the cloud, a virtual machine to try, then a real one through an agent
 - [The Agent](The-Agent): its options, its config file, the platforms, building it
-- [Label Printers](Label-Printers): the DYMO LabelManager PnP, the label editor, QR codes and barcodes, tapes
+- [Lasers](Lasers): GRBL lasers, the jog pad, the job's origin, framing and running jobs
+- [Label Printers](Label-Printers): the DYMO LabelManager PnP, the label editor, QR codes and barcodes, tapes, the battery
+- [Materials](Materials): filament and tapes, spools and cassettes with codes and labels, locations, a barcode scanner, weighing
 - [Machine Profiles](Machine-Profiles): what a profile says about a model, and adding one
 - [Supported Machines](Supported-Machines): the 250 machines with a profile, by brand, with their firmware
 
@@ -36,18 +38,18 @@ The [README](https://github.com/CuriousTimo/Maker-Connect#readme) says what work
 
 - [Devices in a Tree](Design:-Devices-in-a-Tree): devices behind a plug's channel, and reached through an agent or a broker. **In the store, not yet on screen**
 - [Multi-Tenant Cloud](Design:-Multi-Tenant-Cloud): **design draft**. Thousands of devices and users, makerspaces that never see each other's data, permissions per device, several cloud servers sharing the load over a pub/sub backbone
-- [Consumables and Stock](Design:-Consumables-and-Stock): **design draft**. Filament, tapes and sheets as items with a QR label, loaded into machines, used up by jobs, counted per location, reordered in time; barcode scanners and a scale
+- [Consumables and Stock](Design:-Consumables-and-Stock): **phase 1 built** (the [Materials](Materials) page). Filament, tapes and sheets as items with a QR label, loaded into machines, used up by jobs, counted per location, reordered in time; barcode scanners and a scale
 - [Roadmap](Roadmap): what else to connect
 
 Protocol notes stay beside the code: [printer protocols](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/printer-protocols.md), [the printer side of Prusa Connect](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/prusa-connect-protocol.md), [tools and drivers](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/integrations.md) (LaserFoundry for lasers, thermal-label for label printers).
 
 ## Current focus
 
-1. **Done:** printers (Prusa MINI on its own firmware; Marlin and Prusa 8-bit through the agent, printing files over USB), GRBL lasers through the agent with LaserFoundry, virtual machines of every profile
+1. **Done:** printers (Prusa MINI on its own firmware; Marlin and Prusa 8-bit through the agent, printing files over USB), GRBL lasers through the agent with LaserFoundry (a jog pad, the job's origin), virtual machines of every profile
 2. **Done:** 250 machine profiles of 85 brands, most made from Marlin's examples and recognised from `M115`, chosen with a searchable picker: see [Supported Machines](Supported-Machines)
 3. **Done:** files and jobs: G-code read for what the slicer wrote, printed on the machines it fits; the Files page sorted, filtered and cleaned up many at once
 4. **Done:** label printers: the DYMO LabelManager PnP over USB HID on macOS and Windows, a label editor with QR codes and barcodes
-5. **Done:** the app: a sidebar with your machines live, ⌘K, saving without reloading; the agent's config file, versions and downloads
-6. **Done:** [stock](Design:-Consumables-and-Stock), phase 1: materials, spools and cassettes with codes and QR labels, locations, loading, a scan box for barcode scanners; 271 filaments from PrusaSlicer's profiles, weighed with their spool taken off
+5. **Done:** the app: a sidebar with your machines live, a machine list in even columns, ⌘K, saving without reloading; the agent's config file, versions and downloads
+6. **Done:** [materials](Materials), phase 1 of the [stock design](Design:-Consumables-and-Stock): spools and cassettes with codes and QR labels, locations, loading, a scan box for barcode scanners; 271 filaments from PrusaSlicer's profiles, found by typing, weighed with their spool taken off
 7. **Next:** the jobs counting stock down (phase 2), more profile sources (Klipper; PrusaSlicer's other vendors' printers, FFF and SLA), then smart plugs (Shelly, Tasmota) behind the [device tree](Design:-Devices-in-a-Tree)
 8. **Thinking:** the [multi-tenant cloud](Design:-Multi-Tenant-Cloud), and the choices to make now so it stays possible

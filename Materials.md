@@ -1,17 +1,21 @@
 The **Materials** page (in the sidebar) keeps what the space has: filament, label tapes, sheets. Each spool and cassette is an **item** with a code and a label; each shelf, drawer or dry box a **location** with one too. The design behind it: [Consumables and Stock](Design:-Consumables-and-Stock).
 
-![The stock page](images/stock.png)
+![The Materials page: totals, the materials with their spools and cassettes, a scan box](images/materials.png)
 
 ## Getting started
 
 1. **New location** for each place things are kept: *Shelf A1*, *Dry box 1*, *Drawer D12*. Each gets a code (`L-0001`) and a **Label** button.
-2. **New material** for what you buy. Start from the catalogue by typing a few letters (it forgives typos: *prsa petg*, *devl pla*) (the tapes your label printers take, drawn as they look; 271 filaments from [PrusaSlicer's profiles](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff): Prusament, Devil Design, Fiberlogy, colorFabb… with their density, empty spool weight and temperatures) or by hand: its kind, brand, name, colour, how much one comes with (1000 g, 7 m), how many to keep at least, and its **EAN** (the barcode on the box), so a scan finds it.
+2. **New material** for what you buy, from the catalogue or by hand:
+   - **Start from**: type a few letters and pick one; typos are forgiven (*prsa petg*, *devl pla*). The catalogue has the tapes your label printers take, drawn as they look, and 271 filaments from [PrusaSlicer's profiles](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff) (Prusament, Devil Design, Fiberlogy, colorFabb…), each with its density, empty spool weight and temperatures. The profiles do not name colours: add yours.
+   - Then its kind, brand, name, **colour** and **colour name** (*Galaxy Black*), how much one comes with (1000 g, 7 m), how many to keep at least, its **empty spool** weight, and its **EAN** (the barcode on the box), so a scan finds it.
+
+   ![New material: "prsa petg" typed, the Prusament PETGs found with their density, spool and temperatures](images/materials-new.png)
 3. **Receive** what came in: the material, how many, where. Each gets a code: `S-0001`, `S-0002`…
 4. Print their labels: on an item, **Print its label** opens your label printer's editor with its code, its name and a QR code filled in.
 
 ## Every day
 
-![An item](images/stock-item.png)
+![An item: what is left, where, its filament's facts, move, load, weigh on its spool, its label, its history](images/materials-item.png)
 
 - **Scan** anything: a USB or Bluetooth barcode scanner types the code and Enter, anywhere on the page (or in the scan box). An item opens; a location shows what is there; a product's EAN starts receiving it; an unknown barcode becomes a new material.
 - **Move** an item: open it, then scan a location's label.

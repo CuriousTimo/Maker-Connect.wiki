@@ -1,8 +1,8 @@
 **Status:** phase 1 built (2026-11-04): materials, items with codes and QR labels, locations, loading into machines, weighing, the ledger, the scan box. Next: the jobs counting (phase 2).
 
-![The stock page: totals, materials with their items, a scan box](images/stock.png)
+How to use what is built: the [Materials](Materials) guide.
 
-![An item: what is left, where, move, load, weigh, used up, its label, its history](images/stock-item.png)
+![The Materials page: totals, materials with their items, a scan box](images/materials.png)
 
 Every machine eats something: filament, resin, label tape, plywood and acrylic sheets, vinyl. A makerspace wants to know what it has, where it is, what is loaded in which machine, what a job used, and when to reorder. Maker Connect already knows the jobs (and what the slicer says they use) and prints labels with QR codes; stock keeping closes the loop: **a label on every spool, a scan where it goes, and the jobs do the counting.**
 
@@ -104,8 +104,8 @@ Materials of the shared catalogue are shared; a space's own materials, items, lo
 
 ## Order of work
 
-1. Materials (with the media of the profiles), items, locations, movements; the stock page; receiving and labels for items and locations; the Scan box with a USB scanner.
-2. Loading at the machines; the jobs counting (3D printers from the slicer's grams, label tape by length).
-3. The shared catalogue imported from an open source; EAN lookups.
-4. Weighing (a scale as a device), reorder points and the shopping list, costs per job.
+1. **Built:** materials (with the media of the profiles), items, locations, movements; the page (named **Materials**); receiving and labels for items and locations; the Scan box with a USB scanner.
+2. **Loading built**; the jobs counting next (3D printers from the slicer's grams, label tape by length).
+3. **Built:** the shared catalogue, imported from PrusaSlicer's vendor profiles (271 filaments with density and empty spool weight), searched as you type. EAN lookups to come.
+4. **Weighing by hand built** (the empty spool taken off); a scale as a device, reorder points and the shopping list, costs per job to come.
 5. Phone camera scanning (with HTTPS), NFC tags, multi-material units reporting what is loaded.
