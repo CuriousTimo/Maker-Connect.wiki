@@ -56,6 +56,29 @@ A maker's space is more than the machines that make things: power, air, safety a
 **Stock**
 - **Consumables**: filament, tapes, sheets as items with QR labels, loaded into machines (built: [Materials](Materials)); used up by jobs next: see [Consumables and Stock](Design:-Consumables-and-Stock).
 
+## Ideas from OctoFarm
+
+[OctoFarm](https://github.com/OctoFarm/OctoFarm) (AGPL-3.0, Node.js and MongoDB, one OctoPrint per printer) has been left since 2023, but some of its ideas fit here. Read on 2026-11-04; ideas only, not its code.
+
+**Next, with the jobs counting stock down (Materials, phase 2)**
+1. **Job history with costs**: per job the machine, file, start, end, time, how it ended (done, cancelled, failed) with a reason and a note ("bed adhesion again"), the spool and what it used (m and g), the **material cost** and the **machine cost** (watts × hours × the price of power, plus wear: purchase price over lifetime, and upkeep). Totals on top: longest job, the file printed most, use and cost per machine.
+2. **The loaded spool on the machine's card**: "S-0007 · Galaxy Black · 412 g left".
+3. **A temperature offset per spool** (nozzle and bed), added to what the job asks: a roll that wants 5 °C more than its profile.
+4. **Buttons of your own**: a name, a colour, a few lines of G-code, and the machines they are for ("Change filament", "Wipe the nozzle", "Air assist on").
+
+**For a makerspace**
+5. **What runs now**, in one strip: every running job sorted by time left, with when it ends; in the top bar or on a kiosk page.
+6. **Use**: hours busy, idle, offline and failed per machine; a heatmap by weekday and hour.
+7. **Alerts on events**: a trigger (done, failed, offline, attention), the machines it is for, and what to do (ntfy, Telegram, Home Assistant, a webhook).
+8. **The room**: temperature, humidity, pressure and air quality (a BME680) kept over time.
+
+**Smaller**
+9. All cameras side by side.
+10. A connection log per machine: when it went away and why (with the agent's log in the cloud).
+11. Metrics out, to Prometheus or InfluxDB.
+
+Not taken: its dashboard (busy, many empty charts), and what is about managing OctoPrint itself (plugins, updates, finding instances).
+
 ## The website
 
 **Files** (ideas from Prusa Connect's file list)
