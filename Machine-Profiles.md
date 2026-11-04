@@ -15,6 +15,8 @@ A profile is what Maker Connect knows of a machine model: its size, its firmware
 - **Hand-made wins**: a profile without the `source = "marlin-configurations@…"` line is never overwritten; delete that line from a made one to take it over. When both know a machine, the hand-made one is recognised first.
 - Run it now and then: Marlin updates its examples with each release.
 
+The filament catalogue of the [Stock](Stock) page is made the same way, from PrusaSlicer's own vendor profiles (`filaments/prusaslicer-prusa-fff.toml`, by the same script).
+
 Next sources to add the same way: Klipper's printer configs, and PrusaSlicer's vendor profiles (FFF and SLA), which also give the name a slicer writes into a file, so "sliced for" matches the machine.
 
 ## A profile

@@ -48,6 +48,6 @@ Protocol notes stay beside the code: [printer protocols](https://github.com/Curi
 3. **Done:** files and jobs: G-code read for what the slicer wrote, printed on the machines it fits; the Files page sorted, filtered and cleaned up many at once
 4. **Done:** label printers: the DYMO LabelManager PnP over USB HID on macOS and Windows, a label editor with QR codes and barcodes
 5. **Done:** the app: a sidebar with your machines live, ⌘K, saving without reloading; the agent's config file, versions and downloads
-6. **Done:** [stock](Design:-Consumables-and-Stock), phase 1: materials, spools and cassettes with codes and QR labels, locations, loading, a scan box for barcode scanners
-7. **Next:** the jobs counting stock down (phase 2), more profile sources (Klipper, PrusaSlicer's vendor profiles, FFF and SLA), then smart plugs (Shelly, Tasmota) behind the [device tree](Design:-Devices-in-a-Tree)
+6. **Done:** [stock](Design:-Consumables-and-Stock), phase 1: materials, spools and cassettes with codes and QR labels, locations, loading, a scan box for barcode scanners; 271 filaments from PrusaSlicer's profiles, weighed with their spool taken off
+7. **Next:** the jobs counting stock down (phase 2), more profile sources (Klipper; PrusaSlicer's other vendors' printers, FFF and SLA), then smart plugs (Shelly, Tasmota) behind the [device tree](Design:-Devices-in-a-Tree)
 8. **Thinking:** the [multi-tenant cloud](Design:-Multi-Tenant-Cloud), and the choices to make now so it stays possible
