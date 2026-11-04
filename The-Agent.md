@@ -73,6 +73,7 @@ Every build knows the git commit it was built from and when: `maker-connect-agen
 |---|---|---|
 | Windows 10/11, x64 | `maker-connect-agent-windows-x86_64.exe` | Unsigned: SmartScreen asks once (More info → Run anyway) |
 | macOS, Apple silicon | `maker-connect-agent-macos-aarch64` | `chmod +x` it; Gatekeeper may ask in System Settings → Privacy & Security |
+| Linux ARM 32-bit: Raspberry Pi Zero W, Pi 1 | `maker-connect-agent-linux-armv6` | Raspberry Pi OS 32-bit (Buster and later); a Zero **2** W takes the ARM64 one |
 | Linux ARM64: Orange Pi Zero3, Raspberry Pi 4 and 5 | `maker-connect-agent-linux-aarch64` | A 64-bit OS (Armbian, Debian 11+, Ubuntu 20.04+, Raspberry Pi OS 64-bit) |
 | Linux x86-64: a PC, a NAS, a mini PC | `maker-connect-agent-linux-x86_64` | Same versions |
 
@@ -83,6 +84,21 @@ chmod +x maker-connect-agent-linux-aarch64
 sudo usermod -aG dialout $USER        # serial ports (printers, lasers); log in again after
 ./maker-connect-agent-linux-aarch64 run --cloud http://192.168.1.20:8460 --name "Ender" --port /dev/ttyUSB0 --save
 ```
+
+### On an MK3S's own Raspberry Pi
+
+An Original Prusa MK3S (Einsy board) has an RPi port: a Raspberry Pi Zero W sits on it and talks to the printer over the Pi's serial UART, as PrusaLink and OctoPrint do. The agent can take their place:
+
+1. **On the printer**: *Settings → RPi port → On*.
+2. **On the Pi** (Raspberry Pi OS): `sudo raspi-config` → *Interface Options → Serial Port*: login shell over serial **No**, serial port hardware **Yes**. In `/boot/config.txt` (or `/boot/firmware/config.txt`) add `dtoverlay=disable-bt`, so `/dev/serial0` is the Pi's full UART and not the mini one; reboot.
+3. Stop PrusaLink or OctoPrint if they run there: only one program can have the port.
+4. Run the 32-bit ARM agent on it:
+
+   ```sh
+   ./maker-connect-agent-linux-armv6 run --cloud http://192.168.1.20:8460 --name "MK3S" --port /dev/serial0 --baud 115200 --firmware marlin --save
+   ```
+
+The printer is recognised as an MK3S from what it says (`M862.2 Q`). A Zero W is slow, but the agent is small: it streams a print a line at a time and waits for each `ok`.
 
 For a DYMO label printer the agent needs to read and write its HID device, once:
 
