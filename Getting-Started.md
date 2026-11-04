@@ -49,7 +49,7 @@ Use `localhost` only on the cloud's own computer: from another computer, use the
 
 | Machine | Options |
 |---|---|
-| A printer on USB (Marlin, Prusa 8-bit) | `--port COM3` or `--port /dev/ttyACM0` |
+| A printer on USB (Marlin, Prusa 8-bit) | `--port COM3` or `--port /dev/ttyACM0`; it is recognised from what it says (see [Supported Machines](Supported-Machines)), and prints files from the Files page |
 | A GRBL laser on USB | `--kind laser --port ...` (GRBL is recognised by its greeting) |
 | A DYMO LabelManager PnP | `--kind label` (found on USB by itself) |
 

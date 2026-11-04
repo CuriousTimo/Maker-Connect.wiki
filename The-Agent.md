@@ -42,6 +42,17 @@ kind = "label"
 
 Keep the agent, its config and `maker-connect-agent.json` together: the JSON file is its pairing. Delete it to pair the machine anew.
 
+## Printing
+
+A file sent to a Marlin printer (or a Prusa on 8-bit firmware) is fetched from the cloud and streamed by the agent, one line at a time: each numbered and checksummed, acknowledged before the next, sent again when the printer asks. Meanwhile:
+
+- the printer reports its temperatures by itself (`M155 S2`); the page shows them, with how far the file is and the time left;
+- **Pause** stops sending between two lines (the heaters stay on); **Resume** goes on;
+- **Stop** sends no more of the file, then turns the heaters, the fan and the motors off;
+- commands (moves, heating) wait until the print ends.
+
+A GRBL laser's job is streamed the same way, by GRBL's own character counting. A label printer prints a label in one go.
+
 ## What it tells the cloud
 
 ![A machine's Settings: name, profile, and the Connection card](images/settings.png)

@@ -43,9 +43,10 @@ Protocol notes stay beside the code: [printer protocols](https://github.com/Curi
 
 ## Current focus
 
-1. **Done:** printers (Prusa MINI on its own firmware; Marlin and Prusa 8-bit through the agent), GRBL lasers through the agent with LaserFoundry, virtual machines of every profile
-2. **Done:** files and jobs: G-code read for what the slicer wrote, printed on the machines it fits; the Files page sorted, filtered and cleaned up many at once
-3. **Done:** label printers: the DYMO LabelManager PnP over USB HID on macOS and Windows, a label editor with QR codes and barcodes
-4. **Done:** the agent's config file and a downloads page in the cloud; the same pages for every kind of device
-5. **Next:** the [consumables and stock](Design:-Consumables-and-Stock) design, then smart plugs (Shelly, Tasmota) behind the [device tree](Design:-Devices-in-a-Tree)
-6. **Thinking:** the [multi-tenant cloud](Design:-Multi-Tenant-Cloud), and the choices to make now so it stays possible
+1. **Done:** printers (Prusa MINI on its own firmware; Marlin and Prusa 8-bit through the agent, printing files over USB), GRBL lasers through the agent with LaserFoundry, virtual machines of every profile
+2. **Done:** 250 machine profiles of 85 brands, most made from Marlin's examples and recognised from `M115`, chosen with a searchable picker: see [Supported Machines](Supported-Machines)
+3. **Done:** files and jobs: G-code read for what the slicer wrote, printed on the machines it fits; the Files page sorted, filtered and cleaned up many at once
+4. **Done:** label printers: the DYMO LabelManager PnP over USB HID on macOS and Windows, a label editor with QR codes and barcodes
+5. **Done:** the app: a sidebar with your machines live, ⌘K, saving without reloading; the agent's config file, versions and downloads
+6. **Next:** more profile sources (Klipper, PrusaSlicer's vendor profiles, FFF and SLA), the [consumables and stock](Design:-Consumables-and-Stock), then smart plugs (Shelly, Tasmota) behind the [device tree](Design:-Devices-in-a-Tree)
+7. **Thinking:** the [multi-tenant cloud](Design:-Multi-Tenant-Cloud), and the choices to make now so it stays possible
