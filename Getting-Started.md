@@ -62,9 +62,18 @@ Its firmware speaks Prusa Connect, and the cloud speaks the printer side of it. 
 
 A machine's page has the same tabs for every kind: **Overview**, its own work tab (**Control** for a printer or laser, **Label** for a label printer), and **Settings**; a printer also has Terminal, Telemetry and Bed level, a laser Terminal and Telemetry. A laser's Control has a jog pad and the job's origin: see [Lasers](Lasers).
 
+**Adding a machine** asks first how it connects: **a printer on Klipper** (its Moonraker connects by itself: see [Klipper](Klipper)), **a Prusa with built-in Connect** (the settings file for its USB stick, filled in, then its code), **a machine on USB** (the agent, then its code), or **a virtual one** (the picker, filtered by kind and by firmware). *Enter the code* goes straight to the code.
+
 A printer's **Nozzle** and **Bed** tiles show the temperature, what it heats to (*target 215 °C*, *▲ heating to 60 °C*, *target off*), and a flame beside the name: filled while the heater has power, outlined while it has none, absent when the printer does not tell (a MINI over Prusa Connect). Under **Control → Heat**, besides the preheat buttons, type your own nozzle or bed temperature and press **Set** (or Enter): up to the profile's maximum, 0 switches it off.
 
 ![A printer's Control tab: the bed with the head where it is, the job with its progress, pause and stop, and moves](images/printer-control.png)
+
+## Running a space
+
+- **The spool loaded** in a machine (from [Materials](Materials)) is on its card and its Overview: `S-0007 · Galaxy Black · 412 g left`.
+- **A finished print on the bed**: the printer shows *Cooling* until its bed is at 30 °C, then *Take the print*; the next job waits until someone presses **Print taken**.
+- **Out of use**: under **Settings → In use**, with why ("nozzle clogged, waiting for a part"). It takes no jobs; commands still reach it, to mend it.
+- **Speed and flow**: under **Control**, a percentage each (`M220`, `M221`).
 
 ## Next
 

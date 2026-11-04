@@ -4,8 +4,9 @@
 |---|---|---|---|
 | **Prusa MINI** (Buddy firmware) | Its own firmware speaks Prusa Connect to the cloud: no agent | Registers with a code, reports, takes commands | Yes: a MINI on firmware 6.3.0 |
 | **3D printers on Marlin**: 245 models (Creality, Anycubic, Artillery, …) | Agent, on USB | Recognised from `M115`; live temperatures with their targets and whether the heaters have power, moves, heating, bed mesh, terminal; **prints files** (pause, resume, stop) | Not yet: tested against simulated printers |
+| **3D printers on Klipper**: Voron, FLSUN, RatRig, LulzBot, … (46 profiles), any with Moonraker | Moonraker connects by itself (its SimplyPrint component pointed here): no agent | Status, temperatures, commands with Klipper's answers, **prints files** (Moonraker fetches them), pause, resume, stop, bed mesh | Not yet: tested against a stand-in for Moonraker |
 | **Prusa on 8-bit firmware**: MK3S, MK2.5S | Agent, on USB or an MK3S's RPi port (a Raspberry Pi Zero) | As Marlin, recognised from `M862.2 Q`; bed mesh by `G80`/`G81` | Yes: an MK3S through a Pi Zero 2 W on its RPi port (home, moves, heating, terminal, bed mesh); printing a file not yet |
-| **Lasers on GRBL**: Ortur Laser Master 2 Pro S2, other GRBL 1.1 | Agent, on USB, with LaserFoundry's device crate | Homing, jogs, settings checked, Frame, jobs streamed, pause, resume, stop, restart where it stopped | Not yet: tested against LaserFoundry's simulated GRBL |
+| **Lasers on GRBL**: Ortur, Creality Falcon, Sculpfun, Atomstack, Longer, Two Trees (10 profiles), any GRBL 1.1 | Agent, on USB, with LaserFoundry's device crate | Its work area and name from the controller (`$$`, `$I`), homing, the jog pad, the job's origin, settings checked, Frame, jobs streamed, pause, resume, stop, restart where it stopped | Not yet: tested against LaserFoundry's simulated GRBL |
 | **Label printers**: DYMO LabelManager PnP | Agent, on USB HID: no driver, no DYMO software | Labels from the editor (text, QR codes, barcodes, drawings), tapes, cassette and battery | Yes: printed from a Mac and a Windows laptop, 12 mm tape; online through an Orange Pi PC |
 | **A virtual one of every profile** | Simulated in the cloud | Printers home, heat, measure and print; lasers on simulated GRBL; label printers print | – |
 
@@ -19,9 +20,9 @@
 
 ## The machines
 
-Every machine Maker Connect has a profile for: 250 machines of 85 brands. A machine is recognised from what it says when its agent connects (Marlin's `M115`, a Prusa's model code, a USB name), or its profile is chosen under **Settings → Profile**. A virtual one of each can be added to try it.
+Every machine Maker Connect has a profile for: 305 machines of 95 brands. A machine is recognised from what it says when its agent connects (Marlin's `M115`, a Prusa's model code, a USB name), or its profile is chosen under **Settings → Profile**. A virtual one of each can be added to try it.
 
-Most 3D printers come from [Marlin's example configurations](https://github.com/MarlinFirmware/Configurations) (marlin-configurations@ef42fa5); the others were made by hand. Made by `scripts/import-profiles.sh`.
+Most 3D printers come from [Marlin's example configurations](https://github.com/MarlinFirmware/Configurations) (marlin-configurations@ef42fa5), more from [Klipper's printer configurations](https://github.com/Klipper3d/klipper/tree/master/config) (klipper-config@0cee841: those Marlin's do not have; a printer on Klipper is not connected yet); the others were made by hand. Made by `scripts/import-profiles.sh`.
 
 ### 3DFabXYZ
 
@@ -48,6 +49,7 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 |---|---|---|---|---|
 | U20 | 3D printer | 220 × 220 × 250 mm | marlin 2.1.3 | Marlin's examples |
 | U20-bltouch | 3D printer | 220 × 220 × 250 mm | marlin 2.1.3 | Marlin's examples |
+| U30 | 3D printer | 230 × 222 × 250 mm | klipper | Klipper's configs |
 
 ### AliExpress
 
@@ -62,6 +64,7 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 |---|---|---|---|---|
 | A2 | 3D printer | 220 × 220 × 200 mm | marlin 2.1.3 | Marlin's examples |
 | A2plus | 3D printer | 220 × 270 × 200 mm | marlin 2.1.3 | Marlin's examples |
+| A4 | 3D printer | 140 × 140 × 215 mm | klipper | Klipper's configs |
 | A6 | 3D printer | 222 × 222 × 230 mm | marlin 2.1.3 | Marlin's examples |
 | A8 | 3D printer | 220 × 220 × 240 mm | marlin 2.1.3 | Marlin's examples |
 | A8plus | 3D printer | 300 × 300 × 370 mm | marlin 2.1.3 | Marlin's examples |
@@ -79,8 +82,14 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 
 | Model | Kind | Size | Firmware | From |
 |---|---|---|---|---|
+| 4Max | 3D printer | 205 × 215 × 305 mm | klipper | Klipper's configs |
+| 4Max Pro 2.0 | 3D printer | 270 × 215 × 195 mm | klipper | Klipper's configs |
 | Chiron | 3D printer | 400 × 400 × 455 mm | marlin 2.1.3 | Marlin's examples |
+| Kobra Go | 3D printer | 236 × 230 × 255 mm | klipper | Klipper's configs |
+| Kobra Plus | 3D printer | 304 × 300 × 350 mm | klipper | Klipper's configs |
 | KobraMax | 3D printer | 400 × 400 × 450 mm | marlin 2.1.3 | Marlin's examples |
+| Kossel | 3D printer | 200 × 200 × 273 mm | klipper | Klipper's configs |
+| Kossel Plus | 3D printer | 230 × 230 × 296 mm | klipper | Klipper's configs |
 | Mega Zero | 3D printer | 220 × 220 × 250 mm | marlin 2.1.3 | Marlin's examples |
 | Mega Zero 2.0 | 3D printer | 220 × 220 × 250 mm | marlin 2.1.3 | Marlin's examples |
 | Vyper | 3D printer | 246 × 255 × 265 mm | marlin 2.1.3 | Marlin's examples |
@@ -96,6 +105,14 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 | Hornet | 3D printer | 220 × 220 × 250 mm | marlin 2.1.3 | Marlin's examples |
 | Sidewinder X1 | 3D printer | 300 × 300 × 385 mm | marlin 2.1.3 | Marlin's examples |
 | Sidewinder X2 | 3D printer | 300 × 300 × 400 mm | marlin 2.1.3 | Marlin's examples |
+| Sidewinder X3 Plus | 3D printer | 315 × 315 × 400 mm | klipper | Klipper's configs |
+
+### Atomstack
+
+| Model | Kind | Size | Firmware | From |
+|---|---|---|---|---|
+| S20 Pro | Laser | 400 × 400 mm | grbl | by hand |
+| X20 Pro | Laser | 400 × 400 mm | grbl | by hand |
 
 ### Azteeg
 
@@ -159,6 +176,7 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 | CR-10 Mini | 3D printer | 300 × 220 × 300 mm | marlin 2.1.3 | Marlin's examples |
 | CR-10 S4 | 3D printer | 400 × 400 × 400 mm | marlin 2.1.3 | Marlin's examples |
 | CR-10 S5 | 3D printer | 510 × 510 × 510 mm | marlin 2.1.3 | Marlin's examples |
+| CR-10 Smart Pro | 3D printer | 305 × 302 × 400 mm | klipper | Klipper's configs |
 | CR-10 V2 | 3D printer | 310 × 310 × 400 mm | marlin 2.1.3 | Marlin's examples |
 | CR-10 V3 | 3D printer | 300 × 300 × 400 mm | marlin 2.1.3 | Marlin's examples |
 | CR-10S | 3D printer | 296 × 298 × 400 mm | marlin 2.1.3 | Marlin's examples |
@@ -167,6 +185,7 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 | CR-20 | 3D printer | 235 × 235 × 250 mm | marlin 2.1.3 | Marlin's examples |
 | CR-20 Pro | 3D printer | 235 × 235 × 250 mm | marlin 2.1.3 | Marlin's examples |
 | CR-30 PrintMill | 3D printer | 220 × 250 × 20000000 mm | marlin 2.1.3 | Marlin's examples |
+| CR-5 Pro HT | 3D printer | 300 × 220 × 380 mm | klipper | Klipper's configs |
 | CR-6 SE | 3D printer | 235 × 235 × 250 mm | marlin 2.1.3 | Marlin's examples |
 | CR-8 | 3D printer | 220 × 220 × 310 mm | marlin 2.1.3 | Marlin's examples |
 | Ender-2 | 3D printer | 150 × 150 × 200 mm | marlin 2.1.3 | Marlin's examples |
@@ -187,6 +206,7 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 | Ender-5 Pro | 3D printer | 220 × 220 × 300 mm | marlin 2.1.3 | Marlin's examples |
 | Ender-5 S1 | 3D printer | 220 × 220 × 280 mm | marlin 2.1.3 | Marlin's examples |
 | Ender-6 | 3D printer | 260 × 260 × 400 mm | marlin 2.1.3 | Marlin's examples |
+| Falcon2 22W | Laser | 400 × 415 mm | grbl | by hand |
 | Sermoon D1 | 3D printer | 290 × 270 × 320 mm | marlin 2.1.3 | Marlin's examples |
 | Sermoon V1 | 3D printer | 177 × 177 × 166 mm | marlin 2.1.3 | Marlin's examples |
 
@@ -245,8 +265,16 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 
 | Model | Kind | Size | Firmware | From |
 |---|---|---|---|---|
+| ER-20 | 3D printer | 250 × 235 × 250 mm | klipper | Klipper's configs |
 | Thinker SE | 3D printer | 300 × 300 × 400 mm | marlin 2.1.3 | Marlin's examples |
 | Thinker V2 | 3D printer | 300 × 300 × 400 mm | marlin 2.1.3 | Marlin's examples |
+
+### FLSUN
+
+| Model | Kind | Size | Firmware | From |
+|---|---|---|---|---|
+| Q5 | 3D printer | 200 × 200 × 220 mm | klipper | Klipper's configs |
+| QQ-S | 3D printer | 250 × 250 × 370 mm | klipper | Klipper's configs |
 
 ### FYSETC
 
@@ -278,6 +306,12 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 | P902 | 3D printer | 220 × 220 × 275 mm | marlin 2.1.3 | Marlin's examples |
 | P905H | 3D printer | 218 × 218 × 200 mm | marlin 2.1.3 | Marlin's examples |
 
+### Fokoos
+
+| Model | Kind | Size | Firmware | From |
+|---|---|---|---|---|
+| Odin-5 F3 | 3D printer | 235 × 235 × 250 mm | klipper | Klipper's configs |
+
 ### FolgerTech
 
 | Model | Kind | Size | Firmware | From |
@@ -294,6 +328,7 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 
 | Model | Kind | Size | Firmware | From |
 |---|---|---|---|---|
+| 301 | 3D printer | 188 × 188 × 216 mm | klipper | Klipper's configs |
 | A10 | 3D printer | 230 × 230 × 260 mm | marlin 2.1.3 | Marlin's examples |
 | A10D | 3D printer | 220 × 220 × 260 mm | marlin 2.1.3 | Marlin's examples |
 | A10M | 3D printer | 230 × 230 × 260 mm | marlin 2.1.3 | Marlin's examples |
@@ -324,6 +359,12 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 | Model | Kind | Size | Firmware | From |
 |---|---|---|---|---|
 | 3DP-17 | 3D printer | 220 × 220 × 180 mm | marlin 2.1.3 | Marlin's examples |
+
+### Hiprecy
+
+| Model | Kind | Size | Firmware | From |
+|---|---|---|---|---|
+| Leo | 3D printer | 220 × 230 × 260 mm | klipper | Klipper's configs |
 
 ### Infitary
 
@@ -366,12 +407,19 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 
 | Model | Kind | Size | Firmware | From |
 |---|---|---|---|---|
+| LK4 Pro | 3D printer | 235 × 235 × 250 mm | klipper | Klipper's configs |
+| LK4 X | 3D printer | 265 × 220 × 250 mm | klipper | Klipper's configs |
 | LK5 | 3D printer | 300 × 300 × 400 mm | marlin 2.1.3 | Marlin's examples |
+| Ray5 10W | Laser | 400 × 400 mm | grbl | by hand |
+| Ray5 20W | Laser | 400 × 365 mm | grbl | by hand |
 
 ### LulzBot
 
 | Model | Kind | Size | Firmware | From |
 |---|---|---|---|---|
+| Mini | 3D printer | 159 × 173 × 162 mm | klipper | Klipper's configs |
+| Mini 2 | 3D printer | 168 × 192 × 185 mm | klipper | Klipper's configs |
+| TAZ 6 | 3D printer | 300 × 306 × 270 mm | klipper | Klipper's configs |
 | TAZ4 | 3D printer | 298 × 275 × 250 mm | marlin 2.1.3 | Marlin's examples |
 
 ### MBot
@@ -379,6 +427,12 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 | Model | Kind | Size | Firmware | From |
 |---|---|---|---|---|
 | Cube | 3D printer | 200 × 200 × 180 mm | marlin 2.1.3 | Marlin's examples |
+
+### MTW
+
+| Model | Kind | Size | Firmware | From |
+|---|---|---|---|---|
+| Create | 3D printer | 250 × 320 × 225 mm | klipper | Klipper's configs |
 
 ### MZ3D
 
@@ -425,6 +479,7 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 | Model | Kind | Size | Firmware | From |
 |---|---|---|---|---|
 | C1 | 3D printer | 240 × 240 × 260 mm | marlin 2.1.3 | Marlin's examples |
+| D1 | 3D printer | 160 × 160 × 320 mm | klipper | Klipper's configs |
 
 ### Mks
 
@@ -440,6 +495,14 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 | Model | Kind | Size | Firmware | From |
 |---|---|---|---|---|
 | Big60 | 3D printer | 600 × 600 × 600 mm | marlin 2.1.3 | Marlin's examples |
+
+### Monoprice
+
+| Model | Kind | Size | Firmware | From |
+|---|---|---|---|---|
+| MP Mini Delta | 3D printer | 100 × 100 × 125 mm | klipper | Klipper's configs |
+| MP Select Mini V1 | 3D printer | 120 × 120 × 120 mm | klipper | Klipper's configs |
+| MP Select Mini V2 | 3D printer | 120 × 120 × 120 mm | klipper | Klipper's configs |
 
 ### ORD Bot
 
@@ -459,6 +522,7 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 | Model | Kind | Size | Firmware | From |
 |---|---|---|---|---|
 | Laser Master 2 Pro S2 | Laser | 400 × 430 mm | grbl | by hand |
+| Laser Master 3 | Laser | 400 × 400 mm | grbl | by hand |
 
 ### Printrbot
 
@@ -495,6 +559,12 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 |---|---|---|---|---|
 | RL200 | 3D printer | 200 × 200 × 190 mm | marlin 2.1.3 | Marlin's examples |
 
+### RatRig
+
+| Model | Kind | Size | Firmware | From |
+|---|---|---|---|---|
+| V-Minion | 3D printer | 180 × 180 × 180 mm | klipper | Klipper's configs |
+
 ### Renkforce
 
 | Model | Kind | Size | Firmware | From |
@@ -522,6 +592,7 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 | Model | Kind | Size | Firmware | From |
 |---|---|---|---|---|
 | R1+ | 3D printer | 240 × 254 × 240 mm | marlin 2.1.3 | Marlin's examples |
+| R2 | 3D printer | 195 × 195 × 250 mm | klipper | Klipper's configs |
 
 ### Rolohaun
 
@@ -535,6 +606,19 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 |---|---|---|---|---|
 | Black_STM32F407VET6 | 3D printer | 200 × 200 × 200 mm | marlin 2.1.3 | Marlin's examples |
 | STM32F103RE | 3D printer | 200 × 200 × 180 mm | marlin 2.1.3 | Marlin's examples |
+
+### Sculpfun
+
+| Model | Kind | Size | Firmware | From |
+|---|---|---|---|---|
+| S30 Pro | Laser | 380 × 385 mm | grbl | by hand |
+| S30 Pro Max | Laser | 410 × 400 mm | grbl | by hand |
+
+### SeeMeCNC
+
+| Model | Kind | Size | Firmware | From |
+|---|---|---|---|---|
+| Rostock MAX v2 | 3D printer | 350 × 350 × 380 mm | klipper | Klipper's configs |
 
 ### Simax
 
@@ -570,6 +654,7 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 
 | Model | Kind | Size | Firmware | From |
 |---|---|---|---|---|
+| Flash | 3D printer | 235 × 235 × 250 mm | klipper | Klipper's configs |
 | Michelangelo | 3D printer | 150 × 150 × 160 mm | marlin 2.1.3 | Marlin's examples |
 | Nereus | 3D printer | 320 × 320 × 400 mm | marlin 2.1.3 | Marlin's examples |
 | Tarantula | 3D printer | 200 × 200 × 200 mm | marlin 2.1.3 | Marlin's examples |
@@ -586,7 +671,10 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 
 | Model | Kind | Size | Firmware | From |
 |---|---|---|---|---|
+| Crux 1 | 3D printer | 180 × 180 × 180 mm | klipper | Klipper's configs |
 | D01 | 3D printer | 220 × 220 × 220 mm | marlin 2.1.3 | Marlin's examples |
+| P802E | 3D printer | 220 × 220 × 210 mm | klipper | Klipper's configs |
+| P802M | 3D printer | 220 × 220 × 230 mm | klipper | Klipper's configs |
 | X1 | 3D printer | 150 × 150 × 150 mm | marlin 2.1.3 | Marlin's examples |
 | X3A | 3D printer | 220 × 220 × 316 mm | marlin 2.1.3 | Marlin's examples |
 | X5S | 3D printer | 340 × 315 × 400 mm | marlin 2.1.3 | Marlin's examples |
@@ -594,6 +682,7 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 | X5SA | 3D printer | 330 × 330 × 400 mm | marlin 2.1.3 | Marlin's examples |
 | X5SA Pro | 3D printer | 330 × 330 × 400 mm | marlin 2.1.3 | Marlin's examples |
 | X5SA-2E | 3D printer | 500 × 500 × 600 mm | marlin 2.1.3 | Marlin's examples |
+| X8 | 3D printer | 220 × 220 × 210 mm | klipper | Klipper's configs |
 | XY100 | 3D printer | 120 × 140 × 130 mm | marlin 2.1.3 | Marlin's examples |
 | XY2-Pro | 3D printer | 255 × 255 × 245 mm | marlin 2.1.3 | Marlin's examples |
 
@@ -612,6 +701,7 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 | SP-5_V3 | 3D printer | 297 × 297 × 300 mm | marlin 2.1.3 | Marlin's examples |
 | Sapphire Plus | 3D printer | 300 × 295 × 250 mm | marlin 2.1.3 | Marlin's examples |
 | Sapphire Pro | 3D printer | 235 × 235 × 235 mm | marlin 2.1.3 | Marlin's examples |
+| TS2 | Laser | 450 × 450 mm | grbl | by hand |
 
 ### UltiMachine
 
@@ -637,6 +727,21 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 | K8200 | 3D printer | 200 × 200 × 200 mm | marlin 2.1.3 | Marlin's examples |
 | K8200 Upgraded | 3D printer | 200 × 200 × 200 mm | marlin 2.1.3 | Marlin's examples |
 | K8400 | 3D printer | 200 × 180 × 190 mm | marlin 2.1.3 | Marlin's examples |
+| K8800 | 3D printer | 210 × 210 × 295 mm | klipper | Klipper's configs |
+
+### Voron
+
+| Model | Kind | Size | Firmware | From |
+|---|---|---|---|---|
+| 0.2 | 3D printer | 120 × 120 × 120 mm | klipper | by hand |
+| 2.4 250 | 3D printer | 250 × 250 × 210 mm | klipper | by hand |
+| 2.4 300 | 3D printer | 300 × 300 × 260 mm | klipper | by hand |
+| 2.4 350 | 3D printer | 350 × 350 × 310 mm | klipper | by hand |
+| Legacy | 3D printer | 235 × 230 × 240 mm | klipper | by hand |
+| Switchwire | 3D printer | 250 × 250 × 250 mm | klipper | by hand |
+| Trident 250 | 3D printer | 250 × 250 × 250 mm | klipper | by hand |
+| Trident 300 | 3D printer | 300 × 300 × 250 mm | klipper | by hand |
+| Trident 350 | 3D printer | 350 × 350 × 250 mm | klipper | by hand |
 
 ### Voxelab
 
@@ -660,6 +765,7 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 | Duplicator i3 2.1 | 3D printer | 200 × 200 × 150 mm | marlin 2.1.3 | Marlin's examples |
 | Duplicator i3 Mini | 3D printer | 125 × 140 × 100 mm | marlin 2.1.3 | Marlin's examples |
 | Duplicator i3 Plus | 3D printer | 200 × 200 × 180 mm | marlin 2.1.3 | Marlin's examples |
+| Duplicator i3 v2.1 | 3D printer | 200 × 200 × 180 mm | klipper | Klipper's configs |
 
 ### Weedo
 

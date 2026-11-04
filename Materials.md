@@ -2,6 +2,8 @@ The **Materials** page (in the sidebar) keeps what the space has: filament, labe
 
 ![The Materials page: totals, the materials with their spools and cassettes, a scan box](images/materials.png)
 
+A spool or cassette **loaded** in a machine shows on that machine's card in the list and on its Overview, with what is left: `S-0007 · Galaxy Black · 412 g left`. Next: Materials compatible with [Spoolman](https://github.com/Donkie/Spoolman), its API and its data (see the [Roadmap](Roadmap)).
+
 ## Getting started
 
 1. **New location** for each place things are kept: *Shelf A1*, *Dry box 1*, *Drawer D12*. Each gets a code (`L-0001`) and a **Label** button.

@@ -4,7 +4,7 @@ A profile is what Maker Connect knows of a machine model: its size, its firmware
 
 ## Today
 
-**250 machines of 85 brands**: see [Supported Machines](Supported-Machines). Most 3D printers are made from [Marlin's example configurations](https://github.com/MarlinFirmware/Configurations); a few are made by hand (the Prusas with their own recognition, the Ortur laser, the DYMO with its tapes).
+**305 machines of 95 brands**: see [Supported Machines](Supported-Machines). Most 3D printers are made from [Marlin's example configurations](https://github.com/MarlinFirmware/Configurations), 37 more from [Klipper's printer configurations](https://github.com/Klipper3d/klipper/tree/master/config); a few are made by hand (the Prusas with their own recognition, the Ortur laser, the DYMO with its tapes).
 
 ## Made from Marlin's examples
 
@@ -14,6 +14,18 @@ A profile is what Maker Connect knows of a machine model: its size, its firmware
 - **Facts only**: bed size and height (`X_BED_SIZE`, `Y_BED_SIZE`, `Z_MAX_POS`, a delta's radius), the hottest usable nozzle and bed (Marlin's limits less 15 and 10 °C), extruders, how it moves (`COREXY`, `DELTA`: for its drawing), the firmware version (`CONFIGURATION_H_VERSION`).
 - **Hand-made wins**: a profile without the `source = "marlin-configurations@…"` line is never overwritten; delete that line from a made one to take it over. When both know a machine, the hand-made one is recognised first.
 - Run it now and then: Marlin updates its examples with each release.
+
+## By hand
+
+The Prusas (with their own recognition), the DYMO with its tapes, the **Vorons** (0.2, Trident and 2.4 in 250, 300 and 350, Switchwire, Legacy: from the stock configs in [VoronDesign](https://github.com/VoronDesign)'s repositories, GPL-3.0), and **ten diode lasers** from their makers' published specs (see [Lasers](Lasers)). A machine without a profile is drawn as one of its kind.
+
+## Made from Klipper's printer configurations
+
+The same script fetches Klipper's `config` folder into `reference/klipper` and makes a profile from each `printer-*.cfg` (a printer as sold; the `generic-*` boards and the examples are left out), for the printers Marlin's examples do not have:
+
+- **Which printers, and their names**: a table in `crates/import/src/klipper.rs`. Klipper's file names (`printer-creality-cr5pro-ht-2022.cfg`) do not give a model's name as its maker writes it, and many of its printers have a profile already, or are a variant of one (another board, another tool head). 37 of its 108 printers are new.
+- **Facts only**: the bed and height (`position_max` of `[stepper_x]`, `[stepper_y]`, `[stepper_z]`; a delta's `print_radius` and `[stepper_a] position_endstop`), the hottest usable nozzle and bed (`max_temp` less 15 and 10 °C, as with Marlin's), extruders, how it moves (`kinematics`). `firmware = "klipper"`, `source = "klipper-config@…"`.
+- **Not connected yet**: a printer on Klipper is reached through Moonraker, not over USB as Marlin is. Until that is built, its profile gives a virtual one and tells which files fit it.
 
 The filament catalogue of the [Materials](Materials) page is made the same way, from PrusaSlicer's own vendor profiles (`filaments/prusaslicer-prusa-fff.toml`, by the same script).
 
