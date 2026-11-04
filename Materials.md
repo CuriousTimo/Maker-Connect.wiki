@@ -1,4 +1,4 @@
-The **Stock** page (in the sidebar) keeps what the space has: filament, label tapes, sheets. Each spool and cassette is an **item** with a code and a label; each shelf, drawer or dry box a **location** with one too. The design behind it: [Consumables and Stock](Design:-Consumables-and-Stock).
+The **Materials** page (in the sidebar) keeps what the space has: filament, label tapes, sheets. Each spool and cassette is an **item** with a code and a label; each shelf, drawer or dry box a **location** with one too. The design behind it: [Consumables and Stock](Design:-Consumables-and-Stock).
 
 ![The stock page](images/stock.png)
 
