@@ -62,6 +62,8 @@ Its firmware speaks Prusa Connect, and the cloud speaks the printer side of it. 
 
 A machine's page has the same tabs for every kind: **Overview**, its own work tab (**Control** for a printer or laser, **Label** for a label printer), and **Settings**; a printer also has Terminal, Telemetry and Bed level, a laser Terminal and Telemetry. A laser's Control has a jog pad and the job's origin: see [Lasers](Lasers).
 
+A printer's **Nozzle** and **Bed** tiles show the temperature, what it heats to (*target 215 °C*, *▲ heating to 60 °C*, *target off*), and a flame beside the name: filled while the heater has power, outlined while it has none, absent when the printer does not tell (a MINI over Prusa Connect). Under **Control → Heat**, besides the preheat buttons, type your own nozzle or bed temperature and press **Set** (or Enter): up to the profile's maximum, 0 switches it off.
+
 ![A printer's Control tab: the bed with the head where it is, the job with its progress, pause and stop, and moves](images/printer-control.png)
 
 ## Next

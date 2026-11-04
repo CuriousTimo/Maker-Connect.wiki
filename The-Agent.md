@@ -51,6 +51,14 @@ A file sent to a Marlin printer (or a Prusa on 8-bit firmware) is fetched from t
 - **Stop** sends no more of the file, then turns the heaters, the fan and the motors off;
 - commands (moves, heating) wait until the print ends.
 
+## Commands that take a while
+
+The agent sends a command's lines one at a time and waits for each `ok`. Homing an MK3S takes about a minute, measuring its bed longer, `M109` as long as heating does. Meanwhile the agent reports the machine **busy** every 2 seconds, with the temperatures it had, so the cloud keeps it online (it counts a machine offline after 10 seconds of silence). The cloud gives a busy machine no next command and no job: they wait until it is idle again.
+
+## Heaters
+
+Every report reads the printer's `M105` answer (`ok T:24.5 /0.0 B:23.1 /0.0 @:0 B@:0`): each heater's temperature, what it heats to after the `/` (0: off), and whether it has power now (`@:` for the nozzle, `B@:` for the bed, above 0: on). The page shows the last as a flame. Close to its target a heater switches on and off by itself to hold it, so the flame does too.
+
 A GRBL laser's job is streamed the same way, by GRBL's own character counting. A label printer prints a label in one go.
 
 ## What it tells the cloud
@@ -73,8 +81,10 @@ Every build knows the git commit it was built from and when: `maker-connect-agen
 |---|---|---|
 | Windows 10/11, x64 | `maker-connect-agent-windows-x86_64.exe` | Unsigned: SmartScreen asks once (More info → Run anyway) |
 | macOS, Apple silicon | `maker-connect-agent-macos-aarch64` | `chmod +x` it; Gatekeeper may ask in System Settings → Privacy & Security |
-| Linux ARM 32-bit: Raspberry Pi Zero W, Pi 1 | `maker-connect-agent-linux-armv6` | Raspberry Pi OS 32-bit (Buster and later); a Zero **2** W takes the ARM64 one |
+| Linux ARM 32-bit: any Raspberry Pi on a 32-bit OS (Zero W, Zero 2 W, Pi 1 to 3), Orange Pi PC | `maker-connect-agent-linux-armv6` | Raspberry Pi OS 32-bit (Buster and later), Armbian 32-bit. **Tried** on a Pi Zero 2 W (Prusa's PrusaLink image) and an Orange Pi PC (Armbian, Debian 11) |
 | Linux ARM64: Orange Pi Zero3, Raspberry Pi 4 and 5 | `maker-connect-agent-linux-aarch64` | A 64-bit OS (Armbian, Debian 11+, Ubuntu 20.04+, Raspberry Pi OS 64-bit) |
+
+**Which one?** It goes by the system, not the board: `uname -m` says it. `armv6l` or `armv7l`: the ARM 32-bit build; `aarch64`: the ARM64 one. A Zero 2 W has a 64-bit processor, but Prusa's PrusaLink image on it is 32-bit (`armv7l`), so it takes `linux-armv6`.
 | Linux x86-64: a PC, a NAS, a mini PC | `maker-connect-agent-linux-x86_64` | Same versions |
 
 ### On Linux (an Orange Pi, a Raspberry Pi)
@@ -87,7 +97,11 @@ sudo usermod -aG dialout $USER        # serial ports (printers, lasers); log in 
 
 ### On an MK3S's own Raspberry Pi
 
-An Original Prusa MK3S (Einsy board) has an RPi port: a Raspberry Pi Zero W sits on it and talks to the printer over the Pi's serial UART, as PrusaLink and OctoPrint do. The agent can take their place:
+An Original Prusa MK3S (Einsy board) has an RPi port: a Raspberry Pi Zero W or Zero 2 W sits on it and talks to the printer over the Pi's serial UART, as PrusaLink and OctoPrint do. The agent can take their place. **Tried** on an MK3S with a Zero 2 W: home, moves, heating, the terminal and the bed mesh work; printing a file is still to try.
+
+**A Pi with Prusa's PrusaLink image** is set up already (the printer's RPi port on, `/dev/serial0` the full UART): log in, `prusalink stop`, and go to step 4. `prusalink stop` holds until the Pi starts again; then PrusaLink takes the port back.
+
+**A Pi of your own:**
 
 1. **On the printer**: *Settings → RPi port → On*.
 2. **On the Pi** (Raspberry Pi OS): `sudo raspi-config` → *Interface Options → Serial Port*: login shell over serial **No**, serial port hardware **Yes**. In `/boot/config.txt` (or `/boot/firmware/config.txt`) add `dtoverlay=disable-bt`, so `/dev/serial0` is the Pi's full UART and not the mini one; reboot.
@@ -135,6 +149,12 @@ WantedBy=multi-user.target
 scripts/build-downloads.sh            # into maker-connect-downloads/, for the Downloads page
 ```
 
-It builds for the computer it runs on, and for Windows x64 and Linux (ARM64 and x86-64, glibc 2.31 and later) too when [cargo-zigbuild](https://github.com/rust-cross/cargo-zigbuild) is installed (`cargo install cargo-zigbuild`, and Zig: `pip install ziglang`): no Windows machine or MinGW needed. CI (on a beta tag, or started by hand) builds it for Linux, macOS and Windows too, kept as artifacts of the run.
+It builds for the computer it runs on, and for Windows x64 and Linux (ARM 32-bit for glibc 2.28 and later; ARM64 and x86-64 for glibc 2.31 and later) too when [cargo-zigbuild](https://github.com/rust-cross/cargo-zigbuild) is installed (`cargo install cargo-zigbuild`, and Zig: `pip install ziglang` or `brew install zig`): no Windows machine or MinGW needed.
+
+Cross-building needs the other systems' Rust standard library, which comes with [rustup](https://rustup.rs). Homebrew's `rust` has only the Mac's: on a Mac with it, `brew install rustup`, then `rustup toolchain install stable --target arm-unknown-linux-gnueabihf aarch64-unknown-linux-gnu x86_64-unknown-linux-gnu x86_64-pc-windows-gnu` and put rustup first for the build:
+
+```sh
+PATH="$(brew --prefix rustup)/bin:$HOME/.cargo/bin:$PATH" scripts/build-downloads.sh
+``` CI (on a beta tag, or started by hand) builds it for Linux, macOS and Windows too, kept as artifacts of the run.
 
 The cloud's **Downloads** page gives every file named `maker-connect-agent-<os>-<arch>[.exe]` a card with its system's icon and the command to start it against that cloud.
