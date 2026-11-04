@@ -45,7 +45,8 @@ A maker's space is more than the machines that make things: power, air, safety a
 - **Access**: an RFID or NFC badge per member; who has had the laser induction; a machine
   switched on (relay or plug) only after a badge.
 - **Use and costs**: minutes, kWh and grams per member or per job.
-- **Materials**: built, compatible with Spoolman (see [Materials](Materials)): QR labels, a barcode scanner and the camera, NFC tags, SpoolmanDB, jobs counting off.
+- **Materials**: built, compatible with Spoolman (see [Materials](Materials)): QR labels, a barcode scanner and the camera, NFC tags, SpoolmanDB, jobs counting off; locations with dry boxes and their slots, a board with the machines on top, what fits where; duplicating a spool or a filament.
+- **Still from Spoolman**: labels on paper (A4 sheets with presets, many spools at once; with the label designer), automatic daily backups, other languages, Prometheus metrics.
 - **Scales and tags**: scales that speak to a Spoolman work here: [SpoolmanScale](https://github.com/Niko11111/SpoolmanScale) (ESP32, NFC, touch display). Others to look at: [Filament-Scale-Database](https://github.com/TheoCominotto/Filament-Scale-Database) (ESP32 and RFID), [spoolscale](https://github.com/arslansadiq87/spoolscale) (ESP32-C3 and HX711). Next: a scale of our own reading a spool's QR code or barcode as well as NFC; FilaMan and BamBuddy as peers.
 
 **Outward**

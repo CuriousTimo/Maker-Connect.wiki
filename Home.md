@@ -30,7 +30,7 @@ The [README](https://github.com/CuriousTimo/Maker-Connect#readme) says what work
 - [The Agent](The-Agent): its options, its config file, the platforms, building it
 - [Lasers](Lasers): GRBL lasers, the jog pad, the job's origin, framing and running jobs
 - [Label Printers](Label-Printers): the DYMO LabelManager PnP, the label editor, QR codes and barcodes, tapes, the battery
-- [Materials](Materials): filament and tapes, spools and cassettes with codes and labels, locations, a barcode scanner, weighing
+- [Materials](Materials): filament and tapes, spools and cassettes with codes and labels, locations and dry boxes with slots, a barcode scanner, weighing; compatible with Spoolman
 - [Machine Profiles](Machine-Profiles): what a profile says about a model, and adding one
 - [Supported Machines](Supported-Machines): the 305 machines with a profile, by brand, with their firmware
 
