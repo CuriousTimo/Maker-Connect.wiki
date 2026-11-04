@@ -1,5 +1,7 @@
 A profile is what Maker Connect knows of a machine model: its size, its firmware, how an agent recognises it, and a drawing. One TOML file and one SVG per model, in [profiles/](https://github.com/CuriousTimo/Maker-Connect/tree/main/profiles), by brand. They are built into the cloud, so it stays one file to install.
 
+![A label printer's machine card: its drawing, profile, the tapes it takes, resolution](images/label-overview.png)
+
 ## Today
 
 | Brand | Model | Kind |

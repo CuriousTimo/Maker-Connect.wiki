@@ -44,6 +44,9 @@ Keep the agent, its config and `maker-connect-agent.json` together: the JSON fil
 
 ## What it tells the cloud
 
+![A machine's Settings: name, profile, and the Connection card](images/settings.png)
+
+
 Besides the machine's state, the agent tells about itself: its version, the system (`windows`, `macos`, `linux` and the processor), the computer's name and its address towards the cloud. The cloud adds the address the reports come from. All of it is on the machine's **Settings → Connection** card.
 
 ## Which agent is this?

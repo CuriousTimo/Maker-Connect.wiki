@@ -20,6 +20,8 @@ flowchart LR
     U["Browser"] <-->|"live pages"| C
 ```
 
+![The machines of a space, grouped by kind: two Prusas, one printing a cube, a laser and a DYMO label printer](images/machines.png)
+
 The [README](https://github.com/CuriousTimo/Maker-Connect#readme) says what works today, with screenshots. This wiki holds the guides and the designs.
 
 ## Guides

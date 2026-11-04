@@ -14,9 +14,13 @@ Label printers are a real maker tool, and almost always awkward because of their
 3. Add it with its code; its profile (LabelManager PnP) is recognised.
 4. On its **Label** tab, under **Tape loaded**, choose the cassette that is in: its article number is on the cassette (`45013` is 12 mm black on white). The printer only tells whether a cassette is in, not which.
 
+![A label printer's Overview: cassette, tape with its article number, battery and job](images/label-overview.png)
+
 The PnP has a battery and switches itself off after a while; it then shows as Disconnected and comes back when switched on. A battery that was flat for long may need some time on USB first.
 
 ## The label editor
+
+![The Label tab: text, font, a QR code, and the preview of the dots that will burn on 12 mm tape](images/label.png)
 
 The **Label** tab draws the label as SVG at the tape's size, and the preview shows the **dots that will burn**, in the tape's own colours: what you see is what prints.
 
@@ -33,6 +37,18 @@ On 12 mm tape there are 64 dots across (180 dpi), so codes are drawn on whole do
 - A **QR code** gets as many dots a module as fit: two for up to 29 modules (QR version 3: about 50 characters), then one, with a warning that it may not scan. Short codes (an id, not a long URL) scan best.
 - A **barcode** gets two dots a bar (0.28 mm) and the tape's full height, with quiet zones. Code 128 packs digits in pairs, so an even number of digits is shortest.
 - Wider tape gives more room: 9 mm has 48 dots, 6 mm 32.
+
+## The battery
+
+The PnP runs on a 7.4 V Li-ion pack (two cells, DYMO S0895880) that charges over USB, from a **powered** USB port, with the printer **switched on**. The agent reads its voltage from the printer's status answer (not documented by DYMO: found by reading the answers, so marked *reading to confirm*):
+
+| Pack | A cell | What Maker Connect does |
+|---|---|---|
+| 7.2 V or more | 3.6 V | Idle, the voltage on the Battery tile |
+| under 7.2 V | 3.6 V | "low" on the tile; printing still works |
+| under 7.0 V | 3.5 V | **Attention**: "battery too low to print reliably"; labels wait until it is back above 7.2 V |
+
+Under load the print head pulls a weak pack below the point where the printer starts over, and a printer starting over feeds tape: that is why labels wait. A pack that stays low on USB, or that DYMO's own software says is *not charging*, is likely worn out (they age, also unused in the printer); the user guide says to take it out when the printer is not used for long.
 
 ## How it works
 

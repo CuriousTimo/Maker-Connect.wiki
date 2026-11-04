@@ -4,6 +4,8 @@ Every machine eats something: filament, resin, label tape, plywood and acrylic s
 
 Ideas taken, gratefully, from Prusa Connect's *Materials* page (a catalogue apart from the spools you have, totals on top, *in warehouse* and *assigned* filters, favourites and your own materials) and from [Spoolman](https://github.com/Donkie/Spoolman) (spools as items, weighed, with their history). Better well stolen than badly invented, in our own design and code.
 
+![Labels made in Maker Connect: a spool with its QR code, a drawer with a Code 128 barcode](images/files.png)
+
 ## Three levels
 
 ```mermaid

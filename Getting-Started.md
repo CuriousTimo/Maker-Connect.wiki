@@ -16,11 +16,15 @@ Options: `--listen 0.0.0.0:8460` (the default: reachable from the network) and `
 
 ## 2. A virtual machine
 
+![The Add machine dialog: a code from an agent or a Prusa, or a virtual machine](images/add-machine.png)
+
 **Add machine → A virtual one**, and pick a printer, a laser or a label printer. It is simulated in the cloud: a printer homes, heats, measures its bed and plays files (ten times faster than real); a laser runs on LaserFoundry's simulated GRBL; a label printer "prints" at a real one's pace. Drop a file on the **Files** page and print it: [examples/laser](https://github.com/CuriousTimo/Maker-Connect/tree/main/examples/laser) has two for a laser.
 
 ## 3. A real machine, through an agent
 
 The agent runs on the computer the machine is plugged into (USB), and reports to the cloud.
+
+![The Downloads page: the agent for macOS and Windows, its version and build, and the command to start it against this cloud](images/downloads.png)
 
 1. On that computer, open the cloud's **Downloads** page (`http://<cloud address>:8460/downloads`) and download the agent for its system. To fill that page, run `scripts/build-downloads.sh` on the cloud's computer once (see [The Agent](The-Agent#building-it)).
 2. Start it once with its options, and `--save` to keep them. The Downloads page shows the command, with this cloud's address already in it:
@@ -45,6 +49,10 @@ Use `localhost` only on the cloud's own computer: from another computer, use the
 ## 4. A Prusa MINI, without an agent
 
 Its firmware speaks Prusa Connect, and the cloud speaks the printer side of it. Point the MINI's Connect settings at your cloud with a settings file on its USB stick: see [the printer side of Prusa Connect](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/prusa-connect-protocol.md). It shows a code on its screen; enter that under **Add machine**.
+
+A machine's page has the same tabs for every kind: **Overview**, its own work tab (**Control** for a printer or laser, **Label** for a label printer), and **Settings**; a printer also has Terminal, Telemetry and Bed level.
+
+![A printer's Control tab: the bed with the head where it is, the job with its progress, pause and stop, and moves](images/printer-control.png)
 
 ## Next
 
