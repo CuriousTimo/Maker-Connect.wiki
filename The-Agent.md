@@ -73,7 +73,45 @@ Every build knows the git commit it was built from and when: `maker-connect-agen
 |---|---|---|
 | Windows 10/11, x64 | `maker-connect-agent-windows-x86_64.exe` | Unsigned: SmartScreen asks once (More info → Run anyway) |
 | macOS, Apple silicon | `maker-connect-agent-macos-aarch64` | `chmod +x` it; Gatekeeper may ask in System Settings → Privacy & Security |
-| Linux x64, Raspberry Pi (64-bit) | `maker-connect-agent-linux-x86_64`, `-linux-aarch64` | From CI's artifacts, renamed so for the Downloads page; serial ports need the `dialout` group |
+| Linux ARM64: Orange Pi Zero3, Raspberry Pi 4 and 5 | `maker-connect-agent-linux-aarch64` | A 64-bit OS (Armbian, Debian 11+, Ubuntu 20.04+, Raspberry Pi OS 64-bit) |
+| Linux x86-64: a PC, a NAS, a mini PC | `maker-connect-agent-linux-x86_64` | Same versions |
+
+### On Linux (an Orange Pi, a Raspberry Pi)
+
+```sh
+chmod +x maker-connect-agent-linux-aarch64
+sudo usermod -aG dialout $USER        # serial ports (printers, lasers); log in again after
+./maker-connect-agent-linux-aarch64 run --cloud http://192.168.1.20:8460 --name "Ender" --port /dev/ttyUSB0 --save
+```
+
+For a DYMO label printer the agent needs to read and write its HID device, once:
+
+```sh
+echo 'KERNEL=="hidraw*", ATTRS{idVendor}=="0922", MODE="0666"' | sudo tee /etc/udev/rules.d/99-dymo.rules
+sudo udevadm control --reload && sudo udevadm trigger
+```
+
+To start it with the board, a systemd service (in the folder where it keeps its `maker-connect-agent.toml`):
+
+```ini
+# /etc/systemd/system/maker-connect-agent.service
+[Unit]
+Description=Maker Connect agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=orangepi
+WorkingDirectory=/home/orangepi/maker-connect
+ExecStart=/home/orangepi/maker-connect/maker-connect-agent-linux-aarch64 run
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+```
+
+`sudo systemctl enable --now maker-connect-agent`; its log: `journalctl -u maker-connect-agent -f`.
 
 ## Building it
 
@@ -81,6 +119,6 @@ Every build knows the git commit it was built from and when: `maker-connect-agen
 scripts/build-downloads.sh            # into maker-connect-downloads/, for the Downloads page
 ```
 
-It builds for the computer it runs on, and for Windows x64 too when [cargo-zigbuild](https://github.com/rust-cross/cargo-zigbuild) is installed (`cargo install cargo-zigbuild`, and Zig: `pip install ziglang`): no Windows machine or MinGW needed. Every push to `main` also builds the agent for Linux, macOS and Windows in CI; the builds are kept as artifacts of the run.
+It builds for the computer it runs on, and for Windows x64 and Linux (ARM64 and x86-64, glibc 2.31 and later) too when [cargo-zigbuild](https://github.com/rust-cross/cargo-zigbuild) is installed (`cargo install cargo-zigbuild`, and Zig: `pip install ziglang`): no Windows machine or MinGW needed. Every push to `main` also builds the agent for Linux, macOS and Windows in CI; the builds are kept as artifacts of the run.
 
 The cloud's **Downloads** page gives every file named `maker-connect-agent-<os>-<arch>[.exe]` a card with its system's icon and the command to start it against that cloud.
