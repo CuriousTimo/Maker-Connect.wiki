@@ -45,7 +45,8 @@ A maker's space is more than the machines that make things: power, air, safety a
 - **Access**: an RFID or NFC badge per member; who has had the laser induction; a machine
   switched on (relay or plug) only after a badge.
 - **Use and costs**: minutes, kWh and grams per member or per job.
-- **Materials**: spools tracked with QR labels and a scanner (built: [Materials](Materials)); later NFC tags, Spoolman, a scale under the spool.
+- **Materials**: built, compatible with Spoolman (see [Materials](Materials)): QR labels, a barcode scanner and the camera, NFC tags, SpoolmanDB, jobs counting off.
+- **Scales and tags**: scales that speak to a Spoolman work here: [SpoolmanScale](https://github.com/Niko11111/SpoolmanScale) (ESP32, NFC, touch display). Others to look at: [Filament-Scale-Database](https://github.com/TheoCominotto/Filament-Scale-Database) (ESP32 and RFID), [spoolscale](https://github.com/arslansadiq87/spoolscale) (ESP32-C3 and HX711). Next: a scale of our own reading a spool's QR code or barcode as well as NFC; FilaMan and BamBuddy as peers.
 
 **Outward**
 - **Home Assistant**, through MQTT discovery: every device as entities.
@@ -54,7 +55,7 @@ A maker's space is more than the machines that make things: power, air, safety a
   spools and bins.
 
 **Stock**
-- **Consumables**: filament, tapes, sheets as items with QR labels, loaded into machines (built: [Materials](Materials)); used up by jobs next: see [Consumables and Stock](Design:-Consumables-and-Stock).
+- **Consumables**: filament and tapes as spools with QR labels, loaded into machines, counted off by jobs (built: [Materials](Materials)); sheets and resin next: see [Consumables and Stock](Design:-Consumables-and-Stock).
 
 ## Ideas from OctoFarm
 
