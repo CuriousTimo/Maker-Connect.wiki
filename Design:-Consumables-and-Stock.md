@@ -1,4 +1,8 @@
-**Status:** design draft (2026-11-04). No code yet.
+**Status:** phase 1 built (2026-11-04): materials, items with codes and QR labels, locations, loading into machines, weighing, the ledger, the scan box. Next: the jobs counting (phase 2).
+
+![The stock page: totals, materials with their items, a scan box](images/stock.png)
+
+![An item: what is left, where, move, load, weigh, used up, its label, its history](images/stock-item.png)
 
 Every machine eats something: filament, resin, label tape, plywood and acrylic sheets, vinyl. A makerspace wants to know what it has, where it is, what is loaded in which machine, what a job used, and when to reorder. Maker Connect already knows the jobs (and what the slicer says they use) and prints labels with QR codes; stock keeping closes the loop: **a label on every spool, a scan where it goes, and the jobs do the counting.**
 

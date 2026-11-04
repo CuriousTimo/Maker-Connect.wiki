@@ -4,6 +4,7 @@
 - [Getting Started](Getting-Started)
 - [The Agent](The-Agent)
 - [Label Printers](Label-Printers)
+- [Stock](Stock)
 - [Machine Profiles](Machine-Profiles)
 - [Supported Machines](Supported-Machines)
 
