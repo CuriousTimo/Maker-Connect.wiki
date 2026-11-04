@@ -1,5 +1,14 @@
 From nothing to a machine on the website: the cloud first, a virtual machine to try, then a real machine through an agent.
 
+## Finding your way
+
+![The sidebar: pages, your machines live with their state and progress, the counts at the top](images/machines.png)
+
+- **The sidebar**, on every page: the pages (Machines, Files, Downloads), and your **machines, live**: a dot for their state (green idle or busy, amber attention, red error, grey offline), a stripe for their kind (green printer, orange laser, purple label printer), the progress of a print. The **＋ next to "Machines"** adds a machine. On a phone the pages are a tab bar at the bottom.
+- **At the top**: how many machines, online, busy, and needing attention; the dot says the page is live.
+- **⌘K** (Ctrl-K): type part of a name to go to a machine, a file or a page, or to add a machine. **`/`** puts the cursor in the page's search.
+- Changes are saved in the background: a short message in the corner says so, the page does not reload.
+
 ## 1. The cloud
 
 One program, one SQLite file, the uploaded files beside it. On the computer that will host it (a Pi, an old laptop, a NAS, your own machine to start with):
@@ -18,7 +27,7 @@ Options: `--listen 0.0.0.0:8460` (the default: reachable from the network) and `
 
 ![The Add machine dialog: a code from an agent or a Prusa, or a virtual machine](images/add-machine.png)
 
-**Add machine → A virtual one**, and pick a printer, a laser or a label printer. It is simulated in the cloud: a printer homes, heats, measures its bed and plays files (ten times faster than real); a laser runs on LaserFoundry's simulated GRBL; a label printer "prints" at a real one's pace. Drop a file on the **Files** page and print it: [examples/laser](https://github.com/CuriousTimo/Maker-Connect/tree/main/examples/laser) has two for a laser.
+Click the **＋ next to "Machines"** in the sidebar (or press **⌘K** and choose *Add a machine*), then **A virtual one**, and pick a printer, a laser or a label printer. It is simulated in the cloud: a printer homes, heats, measures its bed and plays files (ten times faster than real); a laser runs on LaserFoundry's simulated GRBL; a label printer "prints" at a real one's pace. Drop a file on the **Files** page and print it: [examples/laser](https://github.com/CuriousTimo/Maker-Connect/tree/main/examples/laser) has two for a laser.
 
 ## 3. A real machine, through an agent
 
@@ -33,7 +42,7 @@ The agent runs on the computer the machine is plugged into (USB), and reports to
    .\maker-connect-agent-windows-x86_64.exe run --cloud http://192.168.1.20:8460 --name "Dymo" --kind label --save
    ```
 
-3. It shows a **code**. On the website: **Add machine**, enter the code. The machine appears and reports live.
+3. It shows a **code**. On the website: the **＋ next to "Machines"** in the sidebar, enter the code. The machine appears and reports live.
 4. From then on `run` (or on Windows a double-click on the agent) is enough.
 
 Use `localhost` only on the cloud's own computer: from another computer, use the cloud's network address.
@@ -48,7 +57,7 @@ Use `localhost` only on the cloud's own computer: from another computer, use the
 
 ## 4. A Prusa MINI, without an agent
 
-Its firmware speaks Prusa Connect, and the cloud speaks the printer side of it. Point the MINI's Connect settings at your cloud with a settings file on its USB stick: see [the printer side of Prusa Connect](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/prusa-connect-protocol.md). It shows a code on its screen; enter that under **Add machine**.
+Its firmware speaks Prusa Connect, and the cloud speaks the printer side of it. Point the MINI's Connect settings at your cloud with a settings file on its USB stick: see [the printer side of Prusa Connect](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/prusa-connect-protocol.md). It shows a code on its screen; enter that with the **＋ next to "Machines"** in the sidebar.
 
 A machine's page has the same tabs for every kind: **Overview**, its own work tab (**Control** for a printer or laser, **Label** for a label printer), and **Settings**; a printer also has Terminal, Telemetry and Bed level.
 
