@@ -22,7 +22,7 @@ cargo run --release -p maker-connect-cloud      # http://localhost:8460
 
 Options: `--listen 0.0.0.0:8460` (the default: reachable from the network) and `--db maker-connect.db`. Beside the database it keeps `maker-connect-files/` (uploads) and `maker-connect-downloads/` (what the Downloads page offers).
 
-> **First start:** the cloud prints a **setup code** in its log. Open it in a browser and make the first account with that code: it runs the server and owns the first space. Others come in by an invite link from the **Space** page, with a role (owner, admin, member, guest); machines such as a laser can need an induction.
+> **First start:** the cloud prints a **setup code** in its log. Open it in a browser and make the first account with that code: it runs the server and owns the first space. Others come in by an invite link from the **Space** page, with a role (owner, admin, member, guest); machines such as a laser can need permission from an admin.
 
 ## 2. A virtual machine
 

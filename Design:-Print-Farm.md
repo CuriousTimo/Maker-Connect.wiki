@@ -1,4 +1,11 @@
-**Status:** design (2026-11-06). Nothing of this is built yet. It builds on what is there:
+**Status:** partly built (2026-11-06), not yet tried with real printers. In the cloud now:
+projects and parts (1), the dispatcher's rule (2), pause and stop (5), hold after every print
+with Set ready and Bad print (8), compatible jobs n/m (13), load and unload filament (14), the
+schedule (19), the wall screen (20), build plates on machines and part files (24, without
+sheets as Materials items with wear), upkeep (25) and the numbers per machine (26). The rest
+is still design.
+
+It builds on what is there:
 - jobs per machine, with "taken" (the print is off the bed)
 - [Materials](Materials) (which spool is loaded in which machine)
 - organisations, spaces and roles ([Multi-Tenant Cloud](Design:-Multi-Tenant-Cloud))
@@ -44,7 +51,7 @@ filament tracking on purpose.
   Prusa, in one place.
 - **Materials:** Spoolman-compatible. The cloud knows which spool, material and colour is in
   which machine, and jobs count it off.
-- **Organisations, spaces, roles and inductions:** a makerspace with members, not one shop
+- **Organisations, spaces, roles and permissions per machine:** a makerspace with members, not one shop
   with one operator.
 - **A label printer of our own:** a label for every part or plate is already a job like any
   other.
@@ -147,6 +154,25 @@ right: never half a plate.
     back in the queue. That is Farm's Zebra flow, with our own scanners: a camera, a USB
     barcode reader, or a phone.
 
+### Build plates and upkeep
+
+24. **Build plates (sheets)** (user, 2026-11-06). Prusa's flexible sheets (smooth PEI, textured,
+    satin) go from one printer to another of the same size. The MK3S's magnetic sheets fit
+    the MK2.5(S), MK3(S), MK4 and Core One too (user, 2026-11-06); the MINI has its own size.
+    So the plate on a machine is said by name, not tied to a model: whoever moves one says
+    where it is now.
+    - A part's file can need a kind of sheet, as it can need a material.
+    - A machine knows which sheet is on it (Farm shows its "Sheet type").
+    - Sheets are items in Materials with a count of prints. A sheet wears: replace it after
+      so many.
+    - Moving a sheet to another printer is like loading a spool.
+25. **Upkeep per machine** (user, 2026-11-06): "service every 200 printing hours", shown as
+    hours until it is due. When due:
+    - the machine needs someone
+    - the dispatcher sends it no new plate
+    - *Maintenance done* starts the count again, in the audit log
+26. **Per machine:** jobs run, parts made (as confirmed), success rate, printing hours.
+
 ### Seeing ahead
 
 19. **The schedule:** a timeline per machine of what it will print and when each plate
@@ -183,7 +209,7 @@ How it should look (the Now page, the fleet list, a machine's page, the queue): 
 ## Open questions
 
 - **Who may confirm a plate:** any member at the machine, or only someone with an
-  induction on it (use or operate)?
+  permission on it (use or operate)?
 - **Orders from outside:** a customer, a teacher, a member asking for 30 parts. Is that a
   project with a requester, or something of its own?
 - **More than one plate per file** (a 3MF with several plates): one job per plate, or

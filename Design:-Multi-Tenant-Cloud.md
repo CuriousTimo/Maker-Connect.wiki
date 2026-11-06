@@ -5,7 +5,7 @@
 ## What it has to do
 
 - **Tenants.** A makerspace (or a maker at home) is a tenant. Nothing leaks between tenants: not devices, files, jobs, telemetry, names, nor the fact that another exists.
-- **People.** Users belong to one or more tenants with a role, and may use a device only as far as their rights go: see it, run jobs on it, operate it (move, heat, stop), manage it. Rights can depend on an **induction** (who has had the laser training) and on **bookings** (who has the laser now).
+- **People.** Users belong to one or more tenants with a role, and may use a device only as far as their rights go: see it, run jobs on it, operate it (move, heat, stop), manage it. Rights can depend on a **permission** (who has had the laser training) and on **bookings** (who has the laser now).
 - **Scale.** Thousands of tenants, tens of thousands of devices reporting every few seconds, browsers following them live, files of hundreds of megabytes.
 - **Several servers.** Any server can serve any request; one can fail or be replaced without machines noticing more than a reconnect.
 - **One codebase.** The same software still runs as one file on a Pi for one space.
@@ -71,7 +71,7 @@ Plus tests that try to leak: one tenant's token against another's devices, files
 | **User** | A person, logged in through OpenID Connect (Google, Microsoft, the makerspace's own) or a password with a second factor |
 | **Membership** | A user in a tenant, with a role: *owner*, *admin*, *member*, *guest* |
 | **Permission** | Per device (or group of devices): *view*, *use* (run jobs, print labels), *operate* (move, heat, stop), *manage* (settings, remove) |
-| **Induction** | A qualification (the laser course), required by some devices before *use* |
+| **Permission** | Given by an admin after a training (the laser course); some devices require it before *use*. In the code: *induction*. |
 | **Booking** | A time slot on a device; outside it, *use* is refused to others |
 | **Audit** | Who did what on which device, kept per tenant |
 

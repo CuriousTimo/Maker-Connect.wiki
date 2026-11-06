@@ -42,7 +42,7 @@ A maker's space is more than the machines that make things: power, air, safety a
 **For a makerspace**
 - **Status displays**: a kiosk page (a Pi with a screen, an old tablet) with what runs where
   and how long it still takes; small ESP32 displays reading the live events.
-- **Access**: an RFID or NFC badge per member; who has had the laser induction; a machine
+- **Access**: an RFID or NFC badge per member; who has had the laser training; a machine
   switched on (relay or plug) only after a badge.
 - **Use and costs**: minutes, kWh and grams per member or per job.
 - **Materials**: built, compatible with Spoolman (see [Materials](Materials)): QR labels, a barcode scanner and the camera, NFC tags, SpoolmanDB, jobs counting off; locations with dry boxes and their slots, a board with the machines on top, what fits where; duplicating a spool or a filament.
