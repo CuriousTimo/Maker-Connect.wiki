@@ -14,6 +14,8 @@
 - [Devices in a Tree](Design:-Devices-in-a-Tree)
 - [Multi-Tenant Cloud](Design:-Multi-Tenant-Cloud)
 - [Consumables and Stock](Design:-Consumables-and-Stock)
+- [Print Farm](Design:-Print-Farm)
+- [The Website](Design:-The-Website)
 - [Roadmap](Roadmap)
 
 **Code**

@@ -91,4 +91,5 @@ Not taken: its dashboard (busy, many empty charts), and what is about managing O
 
 **Everywhere**
 - Login, users and rights: see [Multi-Tenant Cloud](Design:-Multi-Tenant-Cloud).
-- A G-code viewer, queues, binary G-code (`.bgcode`).
+- Queues for a fleet (projects, parts, a dispatcher, Set Ready, part labels and rejects): see [Print Farm](Design:-Print-Farm).
+- A G-code viewer. Binary G-code (`.bgcode`) is read since 2026-11-06.
