@@ -31,7 +31,7 @@ Owners and admins of a space can do this.
 What happens then:
 
 1. The hub fetches the newest agent release's list of files from GitHub, checks it, and tells the agents in its answers to their reports.
-2. An agent waits until its machine is **idle**: no print, no job, nothing it is doing.
+2. An agent waits until **nothing runs** on its machine: no job, not busy, not paused. A machine that only waits for someone (a label printer without its cassette) or is not connected may update.
 3. It fetches its build **through the hub**, so it needs no internet of its own, and checks it **itself** against the release key. A hub that was broken into cannot give an agent a build of its own, or an older one under a new version number.
 4. It tries the new build once (`--version`), puts it in place, and keeps the old one as `maker-connect-agent.previous`.
 5. It starts the new build on trial and waits. The new one must reach the hub within 3 minutes. If it stops, or does not reach the hub in time, the old agent stops it, puts itself back, and goes on.
