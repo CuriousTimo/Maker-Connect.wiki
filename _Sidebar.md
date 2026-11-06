@@ -15,6 +15,7 @@
 - [Multi-Tenant Cloud](Design:-Multi-Tenant-Cloud)
 - [Consumables and Stock](Design:-Consumables-and-Stock)
 - [Print Farm](Design:-Print-Farm)
+- [Door Access](Design:-Door-Access)
 - [The Website](Design:-The-Website)
 - [Roadmap](Roadmap)
 

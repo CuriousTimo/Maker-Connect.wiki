@@ -42,8 +42,24 @@ A maker's space is more than the machines that make things: power, air, safety a
 **For a makerspace**
 - **Status displays**: a kiosk page (a Pi with a screen, an old tablet) with what runs where
   and how long it still takes; small ESP32 displays reading the live events.
-- **Access**: an RFID or NFC badge per member; who has had the laser training; a machine
-  switched on (relay or plug) only after a badge.
+- **Access**: getting in, through doors with locks and an RFID or NFC badge per member. Home Assistant does the hardware at first: see [Door Access](Design:-Door-Access). A machine switched on (relay or plug) only after a badge.
+- **Permissions**: built (2026-11-06). Who may use which machine, per machine or per machine group, as use or operate, until a date. A matrix of people and groups, under Space → Members. For everyone, owners included: managing is not using. Whoever adds a machine may operate it.
+  - **Needs training**: a third choice per machine, besides open and needs permission.
+  - **Ask the staff**: whoever may not use a machine asks on its page; the staff give or decline under Members.
+  - **PPE before use**: a switch per space (Space → General), off at home and on for a makerspace. Each machine has a list (a laser: laser safety glasses; a CNC: safety glasses and hearing protection). Before using a machine, someone ticks each item off, and that holds for 12 hours. Starting, resuming, framing and commands wait for it; stopping, pausing and switching off never do.
+- **Chat** (user, 2026-11-06): between members, with fixed topics instead of free channels, so messages stay findable and quiet:
+  - **My jobs**: a personal job status, for example "your print is done" or "the plate waits for you to confirm it".
+  - **Waiting for a machine**: "tell me when the laser is free". The message comes when the machine you wanted becomes available, and goes only to whoever asked.
+  - **A machine**: questions and remarks about one machine ("the MK4's nozzle is clogged"), next to its page.
+  - **The space**: general messages from the admins.
+
+  Also through the Notifications below (ntfy, Telegram), for whoever wants them outside the website.
+- **Requests between locations** (user, 2026-11-06): an organisation with several spaces (locations) can send a print, an order or a job to another location.
+  - The request comes in at that location's managers: what, how many, which material, by when, and from whom.
+  - A manager there approves it and assigns it to a machine. Or refuses it, with a reason.
+  - Nothing starts unattended: a request never goes straight to a machine at a place where nobody expects it.
+  - The requester follows the status (asked, approved, printing, ready to collect or to send) and gets the result.
+  - This builds on organisations and spaces ([Multi-Tenant Cloud](Design:-Multi-Tenant-Cloud)) and on projects ([Print Farm](Design:-Print-Farm)).
 - **Use and costs**: minutes, kWh and grams per member or per job.
 - **Materials**: built, compatible with Spoolman (see [Materials](Materials)): QR labels, a barcode scanner and the camera, NFC tags, SpoolmanDB, jobs counting off; locations with dry boxes and their slots, a board with the machines on top, what fits where; duplicating a spool or a filament.
 - **Still from Spoolman**: labels on paper (A4 sheets with presets, many spools at once; with the label designer), automatic daily backups, other languages, Prometheus metrics.
