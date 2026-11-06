@@ -2,12 +2,12 @@ Printers on Klipper connect **without an agent**: their Moonraker connects to Ma
 
 ## Why no agent
 
-A printer on Klipper always has a Linux computer (a Raspberry Pi, or one built into the printer): Klipper's logic runs there, the board only moves. Beside it nearly always runs **Moonraker**, the service Mainsail and Fluidd talk to. Moonraker has a component that connects outward to SimplyPrint's cloud; its address can be set, so it can connect here instead.
+A printer on Klipper always has a Linux computer (a Raspberry Pi, or one built into the printer): Klipper's logic runs there, the board only moves. Beside it nearly always runs **Moonraker**, the service Mainsail and Fluidd talk to. Moonraker has a component that connects outward to SimplyPrint's hub; its address can be set, so it can connect here instead.
 
 ## Adding one
 
 1. **＋ next to Machines → A printer on Klipper**, and give it a name.
-2. The wizard shows two lines, with this cloud's address filled in:
+2. The wizard shows two lines, with this hub's address filled in:
 
    ```ini
    [simplyprint]

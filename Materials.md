@@ -68,8 +68,8 @@ A print that finishes counts the filament its file says (grams, or metres turned
 
 ## Spoolman compatible
 
-- **Its API**, at this cloud's address: `http://<cloud>:8460/api/v1/…`, as Spoolman's: vendors, filaments and spools with their filters, sorting and paging; `use` and `measure`; NFC tags (linking, scanning, readers) as Spoolman 0.27 has them; extra fields; settings; export as CSV or JSON; its WebSockets. Give it to:
-  - **Moonraker** (Klipper): `[spoolman]` `server: http://<cloud>:8460` in `moonraker.conf`: it then counts filament off the active spool as it prints.
+- **Its API**, at this hub's address: `http://<hub>:8460/api/v1/…`, as Spoolman's: vendors, filaments and spools with their filters, sorting and paging; `use` and `measure`; NFC tags (linking, scanning, readers) as Spoolman 0.27 has them; extra fields; settings; export as CSV or JSON; its WebSockets. Give it to:
+  - **Moonraker** (Klipper): `[spoolman]` `server: http://<hub>:8460` in `moonraker.conf`: it then counts filament off the active spool as it prints.
   - **OctoPrint**'s Spoolman plugin, **Mainsail** and **Fluidd** (through Moonraker), **KlipperScreen**.
   - **Scales**: SpoolmanScale and others that speak to a Spoolman weigh a spool and write it back here.
 - **Moving here**: *Import from Spoolman* reads a running Spoolman (its address) or its JSON export of spools: vendors, filaments, spools, tags and fields. A spool keeps its number where it is free, so its labels and tags still find it.

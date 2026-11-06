@@ -1,6 +1,6 @@
 Welcome to the Maker Connect wiki!
 
-Maker Connect is one place for all of a maker's machines: 3D printers, lasers, label printers, and later CNC machines, cutting plotters and the rest of a workshop. A small **agent** next to each machine (or the machine's own firmware) connects out to a **cloud** you host yourself; the website shows every machine live, sends it files and follows its jobs. No port has to be opened where the machines stand.
+Maker Connect is one place for all of a maker's machines: 3D printers, lasers, label printers, and later CNC machines, cutting plotters and the rest of a workshop. A small **agent** next to each machine (or the machine's own firmware) connects out to a **hub** you host yourself; the website shows every machine live, sends it files and follows its jobs. No port has to be opened where the machines stand.
 
 ```mermaid
 flowchart LR
@@ -14,7 +14,7 @@ flowchart LR
             A2 --- M["MK3S on USB"]
         end
     end
-    P1 -->|"Prusa Connect"| C["Maker Connect cloud<br/>website · API · files"]
+    P1 -->|"Prusa Connect"| C["Maker Connect hub<br/>website · API · files"]
     A1 -->|"HTTPS"| C
     A2 -->|"HTTPS"| C
     U["Browser"] <-->|"live pages"| C
@@ -26,7 +26,8 @@ The [README](https://github.com/CuriousTimo/Maker-Connect#readme) says what work
 
 ## Guides
 
-- [Getting Started](Getting-Started): the cloud, a virtual machine to try, then a real one through an agent
+- [Getting Started](Getting-Started): the hub, a virtual machine to try, then a real one through an agent
+- [Updates](Updates): the hub and its agents update themselves, signed, with a way back
 - [The Agent](The-Agent): its options, its config file, the platforms, building it
 - [Lasers](Lasers): GRBL lasers, the jog pad, the job's origin, framing and running jobs
 - [Label Printers](Label-Printers): the DYMO LabelManager PnP, the label editor, QR codes and barcodes, tapes, the battery
@@ -37,7 +38,7 @@ The [README](https://github.com/CuriousTimo/Maker-Connect#readme) says what work
 ## Design documents
 
 - [Devices in a Tree](Design:-Devices-in-a-Tree): devices behind a plug's channel, and reached through an agent or a broker. **In the store, not yet on screen**
-- [Multi-Tenant Cloud](Design:-Multi-Tenant-Cloud): **design draft**. Thousands of devices and users, makerspaces that never see each other's data, permissions per device, several cloud servers sharing the load over a pub/sub backbone
+- [Multi-Tenant Hub](Design:-Multi-Tenant-Hub): **design draft**. Thousands of devices and users, makerspaces that never see each other's data, permissions per device, several hub servers sharing the load over a pub/sub backbone
 - [Consumables and Stock](Design:-Consumables-and-Stock): **phase 1 built** (the [Materials](Materials) page). Filament, tapes and sheets as items with a QR label, loaded into machines, used up by jobs, counted per location, reordered in time; barcode scanners and a scale
 - [Roadmap](Roadmap): what else to connect
 
@@ -52,4 +53,4 @@ Protocol notes stay beside the code: [printer protocols](https://github.com/Curi
 5. **Done:** the app: a sidebar with your machines live, a machine list in even columns, ⌘K, saving without reloading; the agent's config file, versions and downloads
 6. **Done:** [materials](Materials), phase 1 of the [stock design](Design:-Consumables-and-Stock): spools and cassettes with codes and QR labels, locations, loading, a scan box for barcode scanners; 271 filaments from PrusaSlicer's profiles, found by typing, weighed with their spool taken off
 7. **Next:** the jobs counting stock down (phase 2), more profile sources (Klipper; PrusaSlicer's other vendors' printers, FFF and SLA), then smart plugs (Shelly, Tasmota) behind the [device tree](Design:-Devices-in-a-Tree)
-8. **Thinking:** the [multi-tenant cloud](Design:-Multi-Tenant-Cloud), and the choices to make now so it stays possible
+8. **Thinking:** the [multi-tenant hub](Design:-Multi-Tenant-Hub), and the choices to make now so it stays possible

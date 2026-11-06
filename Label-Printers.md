@@ -54,4 +54,4 @@ Under load the print head pulls a weak pack below the point where the printer st
 
 ## How it works
 
-The cloud makes the label and the job; the agent prints it. The DYMO's protocol (thermal-label calls it "D1") is small: the tape type, the bytes a column, then one column at a time with its 64 dots. Found on the printer: bit 7 of a column's first byte is the **bottom** of the label as it is read. The details are in [docs/integrations.md](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/integrations.md#dymo-labelmanager-pnp-tried-2026-11-04).
+The hub makes the label and the job; the agent prints it. The DYMO's protocol (thermal-label calls it "D1") is small: the tape type, the bytes a column, then one column at a time with its 64 dots. Found on the printer: bit 7 of a column's first byte is the **bottom** of the label as it is read. The details are in [docs/integrations.md](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/integrations.md#dymo-labelmanager-pnp-tried-2026-11-04).

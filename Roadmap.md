@@ -19,7 +19,7 @@ A maker's space is more than the machines that make things: power, air, safety a
 
 **The electronics bench**
 - **Riden RD6006W** (and the RD60xx family): bench power supply, Modbus RTU over USB serial
-  through the agent; its Wi-Fi module connects out to a server, so the cloud can be that
+  through the agent; its Wi-Fi module connects out to a server, so the hub can be that
   server, as with the Prusa MINI. Volts, amps, watts live, output on and off, limits.
 - **Instruments over SCPI** (LAN, USBTMC): oscilloscopes, multimeters, electronic loads
   (Rigol, Siglent, OWON).
@@ -59,7 +59,7 @@ A maker's space is more than the machines that make things: power, air, safety a
   - A manager there approves it and assigns it to a machine. Or refuses it, with a reason.
   - Nothing starts unattended: a request never goes straight to a machine at a place where nobody expects it.
   - The requester follows the status (asked, approved, printing, ready to collect or to send) and gets the result.
-  - This builds on organisations and spaces ([Multi-Tenant Cloud](Design:-Multi-Tenant-Cloud)) and on projects ([Print Farm](Design:-Print-Farm)).
+  - This builds on organisations and spaces ([Multi-Tenant Hub](Design:-Multi-Tenant-Hub)) and on projects ([Print Farm](Design:-Print-Farm)).
 - **Use and costs**: minutes, kWh and grams per member or per job.
 - **Materials**: built, compatible with Spoolman (see [Materials](Materials)): QR labels, a barcode scanner and the camera, NFC tags, SpoolmanDB, jobs counting off; locations with dry boxes and their slots, a board with the machines on top, what fits where; duplicating a spool or a filament.
 - **Still from Spoolman**: labels on paper (A4 sheets with presets, many spools at once; with the label designer), automatic daily backups, other languages, Prometheus metrics.
@@ -92,7 +92,7 @@ A maker's space is more than the machines that make things: power, air, safety a
 
 **Smaller**
 9. All cameras side by side.
-10. A connection log per machine: when it went away and why (with the agent's log in the cloud).
+10. A connection log per machine: when it went away and why (with the agent's log in the hub).
 11. Metrics out, to Prometheus or InfluxDB.
 
 Also from OctoFarm, built: **cool enough to take** (a finished print shown cooling, then waiting to be taken) and **a machine out of use** with why; **speed and flow** set from Control.
@@ -106,6 +106,6 @@ Not taken: its dashboard (busy, many empty charts), and what is about managing O
 - Still to do: filters on material and layer height; labels made in the editor cleaning themselves up after a while, unless kept.
 
 **Everywhere**
-- Login, users and rights: see [Multi-Tenant Cloud](Design:-Multi-Tenant-Cloud).
+- Login, users and rights: see [Multi-Tenant Hub](Design:-Multi-Tenant-Hub).
 - Queues for a fleet (projects, parts, a dispatcher, Set Ready, part labels and rejects): see [Print Farm](Design:-Print-Farm).
 - A G-code viewer. Binary G-code (`.bgcode`) is read since 2026-11-06.

@@ -1,6 +1,6 @@
-**Status:** design draft (2026-11-04). No code yet: the point is to make the choices now that keep this possible, so the self-hosted cloud of today grows into it without a rewrite.
+**Status:** design draft (2026-11-04). No code yet: the point is to make the choices now that keep this possible, so the self-hosted hub of today grows into it without a rewrite.
 
-**The question:** should Maker Connect already be designed for a large online service, with thousands of devices and users, many makerspaces that must never see each other's data, permissions per device, and several cloud servers sharing the load? **Yes in the design, not yet in code.** A few seams cost little now and are expensive later; the rest can wait until there is a service to run.
+**The question:** should Maker Connect already be designed for a large online service, with thousands of devices and users, many makerspaces that must never see each other's data, permissions per device, and several hub servers sharing the load? **Yes in the design, not yet in code.** A few seams cost little now and are expensive later; the rest can wait until there is a service to run.
 
 ## What it has to do
 
@@ -80,7 +80,7 @@ Devices authenticate apart from people: a token per device (or per agent, for th
 
 ### Agents at scale
 
-Today an agent asks every 2 s over HTTPS and gets commands in the answer: fine for a space, wasteful for many. Next, a **persistent connection** (WebSocket, or MQTT for small devices), with the same messages, so a command arrives at once and an idle device costs almost nothing. Agents keep working against a self-hosted cloud the same way.
+Today an agent asks every 2 s over HTTPS and gets commands in the answer: fine for a space, wasteful for many. Next, a **persistent connection** (WebSocket, or MQTT for small devices), with the same messages, so a command arrives at once and an idle device costs almost nothing. Agents keep working against a self-hosted hub the same way.
 
 ## The same code, small and large
 
@@ -109,4 +109,4 @@ The seams that let one codebase be both:
 
 - A space inside a tenant, or a tenant per space? (A makerspace with two locations; a maker with a home shop who is also a member of a space.)
 - Can one device be shared between tenants (a space lending its laser to a school), by an export between accounts?
-- Where does the cloud run for a space that wants its data in its own country?
+- Where does the hub run for a space that wants its data in its own country?

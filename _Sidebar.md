@@ -3,6 +3,7 @@
 **Guides**
 - [Getting Started](Getting-Started)
 - [The Agent](The-Agent)
+- [Updates](Updates)
 - [Klipper](Klipper)
 - [Lasers](Lasers)
 - [Label Printers](Label-Printers)
@@ -12,7 +13,7 @@
 
 **Design**
 - [Devices in a Tree](Design:-Devices-in-a-Tree)
-- [Multi-Tenant Cloud](Design:-Multi-Tenant-Cloud)
+- [Multi-Tenant Hub](Design:-Multi-Tenant-Hub)
 - [Consumables and Stock](Design:-Consumables-and-Stock)
 - [Print Farm](Design:-Print-Farm)
 - [Door Access](Design:-Door-Access)

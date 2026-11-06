@@ -1,4 +1,4 @@
-Lasers on GRBL (an Ortur Laser Master, most diode lasers) are driven through the agent with [LaserFoundry](https://github.com/Stitchwright/laserfoundry)'s device crate: the same code moves the cloud's virtual lasers, so everything here can be tried without one.
+Lasers on GRBL (an Ortur Laser Master, most diode lasers) are driven through the agent with [LaserFoundry](https://github.com/Stitchwright/laserfoundry)'s device crate: the same code moves the hub's virtual lasers, so everything here can be tried without one.
 
 ![A laser's Control tab: the work area with the head, the jog pad, the step and speed, the origin buttons](images/laser-control.png)
 
@@ -34,9 +34,9 @@ Commands are sent one at a time; each shows below how it went, and the **Termina
 ## Jobs
 
 1. Make the G-code in your laser software ([LaserFoundry](https://github.com/Stitchwright/laserfoundry), LightBurn, LaserGRBL…), for GRBL, in mm. [examples/laser](https://github.com/CuriousTimo/Maker-Connect/tree/main/examples/laser) has two to start with.
-2. Drop it on the **Files** page. The cloud reads where its moves go and how much power it asks.
+2. Drop it on the **Files** page. The hub reads where its moves go and how much power it asks.
 3. **Frame** runs its outline with the laser off: see where it will burn.
-4. **Print** it on the laser. Before it starts, the cloud checks the controller's settings (read with `$$` when it connects): laser mode on (`$32=1`), the file inside the travel (`$130`–`$132`), and warns when its power does not fit full power (`$30`).
+4. **Print** it on the laser. Before it starts, the hub checks the controller's settings (read with `$$` when it connects): laser mode on (`$32=1`), the file inside the travel (`$130`–`$132`), and warns when its power does not fit full power (`$30`).
 5. While it runs: progress and time left, **Pause** (feed hold), **Resume**, **Stop** (a soft reset: the laser off at once).
 6. A job that stopped half-way says where it can **start again**: a few lines before where it stopped, with the head brought there with the beam off first.
 

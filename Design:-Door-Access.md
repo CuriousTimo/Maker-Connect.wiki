@@ -33,4 +33,4 @@ When the server cannot be reached, Home Assistant goes on with the last list of 
 - Later, without Home Assistant: an ESP32 reader that asks Maker Connect directly.
 - A badge for machines too: tap to start a job, or to unlock a laser's power. That would join access and permissions at the machine.
 
-Related: [Multi-Tenant Cloud](Design:-Multi-Tenant-Cloud) (roles, machine permissions), [Roadmap](Roadmap).
+Related: [Multi-Tenant Hub](Design:-Multi-Tenant-Hub) (roles, machine permissions), [Roadmap](Roadmap).

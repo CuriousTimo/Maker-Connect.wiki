@@ -25,7 +25,7 @@ flowchart TB
 A device hangs behind a **channel** of another device that switches or measures power: a Shelly Plus 2PM has two channels, a Tasmota power strip four.
 
 - Several devices can share one channel (everything on a power strip).
-- The tree can go deeper (a strip behind a wall plug). The cloud refuses a loop, and a parent outside the space.
+- The tree can go deeper (a strip behind a wall plug). The hub refuses a loop, and a parent outside the space.
 - A plug, a power meter or a bench supply is a device like any other, of its own kind (`power`, `supply`), with its own page.
 
 What it gives:
@@ -37,10 +37,10 @@ What it gives:
 
 ## 2. Reached through
 
-The agent or hub a device talks to the cloud through.
+The agent or broker a device talks to the hub through.
 
 - Today one agent drives one machine, with one token. Next, one agent registers each machine it serves as a device of its own **under itself**, over one connection: a Pi with a printer, a DYMO and a bench supply.
-- A Shelly reached through an MQTT broker sits under that broker the same way; the broker (or a bridge in the cloud) is the device it is reached through.
+- A Shelly reached through an MQTT broker sits under that broker the same way; the broker (or a bridge in the hub) is the device it is reached through.
 - When an agent goes offline, everything under it is *unreachable*, not each *disconnected* on its own: one cause, shown once.
 
 ## In the store

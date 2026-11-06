@@ -1,9 +1,9 @@
-The agent is the small program next to a machine. It drives the machine (USB serial, USB HID), reports to the cloud every few seconds, and carries out what comes back: commands, jobs, pause, resume, stop. It always starts the conversation, over HTTPS, so it works behind any router or firewall.
+The agent is the small program next to a machine. It drives the machine (USB serial, USB HID), reports to the hub every few seconds, and carries out what comes back: commands, jobs, pause, resume, stop. It always starts the conversation, over HTTPS, so it works behind any router or firewall.
 
 ## Commands
 
 ```text
-maker-connect-agent run [--config <file>] [--save] [--cloud <address>] [--name <name>]
+maker-connect-agent run [--config <file>] [--save] [--hub <address>] [--name <name>]
                         [--kind fdm|laser|label] [--port <serial port> [--baud 115200]
                         [--firmware auto|marlin|grbl]] [--state <file>]
 maker-connect-agent --version                  which agent this is: version, build, date
@@ -13,7 +13,7 @@ maker-connect-agent send <port> <file.gcode>   stream a file to a printer direct
 
 | Option | What |
 |---|---|
-| `--cloud` | The cloud's address: `http://192.168.1.20:8460` |
+| `--hub` | The hub's address: `http://192.168.1.20:8460` (`--cloud`, its name before 0.2.0-beta.2, still works) |
 | `--name` | The machine's name, as the website shows it |
 | `--kind` | `fdm` (a 3D printer, the default), `laser`, `label` |
 | `--port`, `--baud` | The serial port of a printer or laser (`COM3`, `/dev/ttyACM0`, `/dev/cu.usbmodem...`) |
@@ -27,7 +27,7 @@ maker-connect-agent send <port> <file.gcode>   stream a file to a printer direct
 `maker-connect-agent.toml`, looked for in the current folder, then beside the agent itself:
 
 ```toml
-cloud = "http://192.168.1.20:8460"
+hub = "http://192.168.1.20:8460"
 name = "Dymo"
 kind = "label"
 # port = "COM3"
@@ -44,7 +44,7 @@ Keep the agent, its config and `maker-connect-agent.json` together: the JSON fil
 
 ## Printing
 
-A file sent to a Marlin printer (or a Prusa on 8-bit firmware) is fetched from the cloud and streamed by the agent, one line at a time: each numbered and checksummed, acknowledged before the next, sent again when the printer asks. Meanwhile:
+A file sent to a Marlin printer (or a Prusa on 8-bit firmware) is fetched from the hub and streamed by the agent, one line at a time: each numbered and checksummed, acknowledged before the next, sent again when the printer asks. Meanwhile:
 
 - the printer reports its temperatures by itself (`M155 S2`); the page shows them, with how far the file is and the time left;
 - **Pause** stops sending between two lines (the heaters stay on); **Resume** goes on;
@@ -53,7 +53,7 @@ A file sent to a Marlin printer (or a Prusa on 8-bit firmware) is fetched from t
 
 ## Commands that take a while
 
-The agent sends a command's lines one at a time and waits for each `ok`. Homing an MK3S takes about a minute, measuring its bed longer, `M109` as long as heating does. Meanwhile the agent reports the machine **busy** every 2 seconds, with the temperatures it had, so the cloud keeps it online (it counts a machine offline after 10 seconds of silence). The cloud gives a busy machine no next command and no job: they wait until it is idle again.
+The agent sends a command's lines one at a time and waits for each `ok`. Homing an MK3S takes about a minute, measuring its bed longer, `M109` as long as heating does. Meanwhile the agent reports the machine **busy** every 2 seconds, with the temperatures it had, so the hub keeps it online (it counts a machine offline after 10 seconds of silence). The hub gives a busy machine no next command and no job: they wait until it is idle again.
 
 ## Heaters
 
@@ -61,19 +61,20 @@ Every report reads the printer's `M105` answer (`ok T:24.5 /0.0 B:23.1 /0.0 @:0 
 
 A GRBL laser's job is streamed the same way, by GRBL's own character counting. A label printer prints a label in one go.
 
-## What it tells the cloud
+## What it tells the hub
 
 ![A machine's Settings: name, profile, and the Connection card](images/settings.png)
 
 
-Besides the machine's state, the agent tells about itself: its version, the system (`windows`, `macos`, `linux` and the processor), the computer's name and its address towards the cloud. The cloud adds the address the reports come from. All of it is on the machine's **Settings → Connection** card.
+Besides the machine's state, the agent tells about itself: its version, the system (`windows`, `macos`, `linux` and the processor), the computer's name and its address towards the hub. The hub adds the address the reports come from. All of it is on the machine's **Settings → Connection** card.
 
 ## Which agent is this?
 
-Every build knows the git commit it was built from and when: `maker-connect-agent 0.1.0 (build ef48b24, 2026-11-04 13:19 UTC)`, with `-dirty` when it was built from files that differed from that commit. It says so with `--version`, as its first line when it runs, and to the cloud.
+Every build knows its release and the git commit it was built from, and when: `maker-connect-agent v0.2.0-beta.2 (build ef48b24, 2026-11-06 13:19 UTC)`, with `-dirty` when it was built from files that differed from that commit. It says so with `--version`, as its first line when it runs, and to the hub.
 
 - The **Downloads** page names the build it offers.
-- A machine's **Settings → Connection** card names the build its agent runs, and says **Update** when a newer build is on the Downloads page. To update: download it, put it in place of the old one (same folder, so its config and pairing stay), start it again.
+- A machine's **Settings → Connection** card names the build its agent runs, how its last update went, and has **Update the agent to the newest release**. The agent updates once its machine is idle, checks the release itself, and goes back by itself if the new one does not reach the hub: see [Updates](Updates).
+- By hand (an agent from before 0.2.0-beta.2, or no hub update wanted): download it, put it in place of the old one (same folder, so its config and pairing stay), start it again.
 
 ## Platforms
 
@@ -92,7 +93,7 @@ Every build knows the git commit it was built from and when: `maker-connect-agen
 ```sh
 chmod +x maker-connect-agent-linux-aarch64
 sudo usermod -aG dialout $USER        # serial ports (printers, lasers); log in again after
-./maker-connect-agent-linux-aarch64 run --cloud http://192.168.1.20:8460 --name "Ender" --port /dev/ttyUSB0 --save
+./maker-connect-agent-linux-aarch64 run --hub http://192.168.1.20:8460 --name "Ender" --port /dev/ttyUSB0 --save
 ```
 
 ### On an MK3S's own Raspberry Pi
@@ -109,7 +110,7 @@ An Original Prusa MK3S (Einsy board) has an RPi port: a Raspberry Pi Zero W or Z
 4. Run the 32-bit ARM agent on it:
 
    ```sh
-   ./maker-connect-agent-linux-armv6 run --cloud http://192.168.1.20:8460 --name "MK3S" --port /dev/serial0 --baud 115200 --firmware marlin --save
+   ./maker-connect-agent-linux-armv6 run --hub http://192.168.1.20:8460 --name "MK3S" --port /dev/serial0 --baud 115200 --firmware marlin --save
    ```
 
 The printer is recognised as an MK3S from what it says (`M862.2 Q`). A Zero W is slow, but the agent is small: it streams a print a line at a time and waits for each `ok`.
@@ -157,4 +158,4 @@ Cross-building needs the other systems' Rust standard library, which comes with 
 PATH="$(brew --prefix rustup)/bin:$HOME/.cargo/bin:$PATH" scripts/build-downloads.sh
 ``` CI (on a beta tag, or started by hand) builds it for Linux, macOS and Windows too, kept as artifacts of the run.
 
-The cloud's **Downloads** page gives every file named `maker-connect-agent-<os>-<arch>[.exe]` a card with its system's icon and the command to start it against that cloud.
+The hub's **Downloads** page gives every file named `maker-connect-agent-<os>-<arch>[.exe]` a card with its system's icon and the command to start it against that hub.

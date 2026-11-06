@@ -1,14 +1,18 @@
-**Status:** partly built (2026-11-06), not yet tried with real printers. In the cloud now:
+**Status:** partly built (2026-11-06), not yet tried with real printers. In the hub now:
 projects and parts (1), the dispatcher's rule (2), pause and stop (5), hold after every print
 with Set ready and Bad print (8), compatible jobs n/m (13), load and unload filament (14), the
 schedule (19), the wall screen (20), build plates on machines and part files (24, without
 sheets as Materials items with wear), upkeep (25) and the numbers per machine (26). The rest
 is still design.
 
+![The Now page: printers busy with progress and finish time, who started each job, the fleet by kind](images/now.png)
+
+![A printer's queue: prints waiting, whose they are and when each starts](images/queue.png)
+
 It builds on what is there:
 - jobs per machine, with "taken" (the print is off the bed)
 - [Materials](Materials) (which spool is loaded in which machine)
-- organisations, spaces and roles ([Multi-Tenant Cloud](Design:-Multi-Tenant-Cloud))
+- organisations, spaces and roles ([Multi-Tenant Hub](Design:-Multi-Tenant-Hub))
 - label printers, with codes to scan
 
 Today each machine has its own jobs. Someone picks a file and a machine, and that is all. A
@@ -49,7 +53,7 @@ filament tracking on purpose.
 
 - **Every kind of machine:** lasers (GRBL, through the agent), label printers, Klipper and
   Prusa, in one place.
-- **Materials:** Spoolman-compatible. The cloud knows which spool, material and colour is in
+- **Materials:** Spoolman-compatible. The hub knows which spool, material and colour is in
   which machine, and jobs count it off.
 - **Organisations, spaces, roles and permissions per machine:** a makerspace with members, not one shop
   with one operator.
@@ -188,7 +192,7 @@ right: never half a plate.
 
 22. **Bambu, as a bridge:** LAN mode with MQTT and FTPS. print-farm-manager's driver (MIT) is
     a working example of it. This is the "bridge" already on the Roadmap; it is the one
-    exception to "devices connect to the cloud themselves".
+    exception to "devices connect to the hub themselves".
 23. **Elegoo Centauri (SDCP over WebSocket, or MQTT), OctoPrint, PrusaLink:** their drivers
     show what each needs. PrusaLink was set aside as "a local option", and can come back as
     a bridge in the agent.

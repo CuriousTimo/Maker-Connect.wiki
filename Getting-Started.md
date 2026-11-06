@@ -1,4 +1,4 @@
-From nothing to a machine on the website: the cloud first, a virtual machine to try, then a real machine through an agent.
+From nothing to a machine on the website: the hub first, a virtual machine to try, then a real machine through an agent.
 
 ## Finding your way
 
@@ -10,43 +10,51 @@ From nothing to a machine on the website: the cloud first, a virtual machine to 
 - **⌘K** (Ctrl-K): type part of a name to go to a machine, a file or a page, or to add a machine. **`/`** puts the cursor in the page's search.
 - Changes are saved in the background: a short message in the corner says so, the page does not reload.
 
-## 1. The cloud
+## 1. The hub
 
-One program, one SQLite file, the uploaded files beside it. On the computer that will host it (a Pi, an old laptop, a NAS, your own machine to start with):
+One program, one SQLite file, the uploaded files beside it. It runs on your own network: a Pi, an old laptop, a NAS, your own machine to start with.
+
+The easiest way: download the hub for that computer from the [releases](https://github.com/CuriousTimo/Maker-Connect/releases) (a `hub-v…` release), unpack it, and start it in its folder:
+
+```sh
+./maker-connect-hub                            # http://localhost:8460
+```
+
+Or from the source:
 
 ```sh
 git clone https://github.com/CuriousTimo/Maker-Connect.git
 cd Maker-Connect
-cargo run --release -p maker-connect-cloud      # http://localhost:8460
+cargo run --release -p maker-connect-hub      # http://localhost:8460
 ```
 
 Options: `--listen 0.0.0.0:8460` (the default: reachable from the network) and `--db maker-connect.db`. Beside the database it keeps `maker-connect-files/` (uploads) and `maker-connect-downloads/` (what the Downloads page offers).
 
-> **First start:** the cloud prints a **setup code** in its log. Open it in a browser and make the first account with that code: it runs the server and owns the first space. Others come in by an invite link from the **Space** page, with a role (owner, admin, member, guest); machines such as a laser can need permission from an admin.
+> **First start:** the hub prints a **setup code** in its log. Open it in a browser and make the first account with that code: it runs the server and owns the first space. Others come in by an invite link from the **Space** page, with a role (owner, admin, member, guest); machines such as a laser can need permission from an admin.
 
 ## 2. A virtual machine
 
 ![The Add machine dialog: a code from an agent or a Prusa, or a virtual machine](images/add-machine.png)
 
-Click the **＋ next to "Machines"** in the sidebar (or press **⌘K** and choose *Add a machine*), then **A virtual one**, and pick a printer, a laser or a label printer. It is simulated in the cloud: a printer homes, heats, measures its bed and plays files (ten times faster than real); a laser runs on LaserFoundry's simulated GRBL; a label printer "prints" at a real one's pace. Drop a file on the **Files** page and print it: [examples/laser](https://github.com/CuriousTimo/Maker-Connect/tree/main/examples/laser) has two for a laser.
+Click the **＋ next to "Machines"** in the sidebar (or press **⌘K** and choose *Add a machine*), then **A virtual one**, and pick a printer, a laser or a label printer. It is simulated in the hub: a printer homes, heats, measures its bed and plays files (ten times faster than real); a laser runs on LaserFoundry's simulated GRBL; a label printer "prints" at a real one's pace. Drop a file on the **Files** page and print it: [examples/laser](https://github.com/CuriousTimo/Maker-Connect/tree/main/examples/laser) has two for a laser.
 
 ## 3. A real machine, through an agent
 
-The agent runs on the computer the machine is plugged into (USB), and reports to the cloud.
+The agent runs on the computer the machine is plugged into (USB), and reports to the hub.
 
-![The Downloads page: the agent for macOS and Windows, its version and build, and the command to start it against this cloud](images/downloads.png)
+![The Downloads page: the agent for macOS and Windows, its version and build, and the command to start it against this hub](images/downloads.png)
 
-1. On that computer, open the cloud's **Downloads** page (`http://<cloud address>:8460/downloads`) and download the agent for its system. To fill that page, run `scripts/build-downloads.sh` on the cloud's computer once (see [The Agent](The-Agent#building-it)).
-2. Start it once with its options, and `--save` to keep them. The Downloads page shows the command, with this cloud's address already in it:
+1. On that computer, open the hub's **Downloads** page (`http://<hub address>:8460/downloads`) and download the agent for its system. To fill that page, run `scripts/build-downloads.sh` on the hub's computer once (see [The Agent](The-Agent#building-it)).
+2. Start it once with its options, and `--save` to keep them. The Downloads page shows the command, with this hub's address already in it:
 
    ```powershell
-   .\maker-connect-agent-windows-x86_64.exe run --cloud http://192.168.1.20:8460 --name "Dymo" --kind label --save
+   .\maker-connect-agent-windows-x86_64.exe run --hub http://192.168.1.20:8460 --name "Dymo" --kind label --save
    ```
 
 3. It shows a **code**. On the website: the **＋ next to "Machines"** in the sidebar, enter the code. The machine appears and reports live.
 4. From then on `run` (or on Windows a double-click on the agent) is enough.
 
-Use `localhost` only on the cloud's own computer: from another computer, use the cloud's network address.
+Use `localhost` only on the hub's own computer: from another computer, use the hub's network address.
 
 | Machine | Options |
 |---|---|
@@ -58,7 +66,7 @@ Use `localhost` only on the cloud's own computer: from another computer, use the
 
 ## 4. A Prusa MINI, without an agent
 
-Its firmware speaks Prusa Connect, and the cloud speaks the printer side of it. Point the MINI's Connect settings at your cloud with a settings file on its USB stick: see [the printer side of Prusa Connect](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/prusa-connect-protocol.md). It shows a code on its screen; enter that with the **＋ next to "Machines"** in the sidebar.
+Its firmware speaks Prusa Connect, and the hub speaks the printer side of it. Point the MINI's Connect settings at your hub with a settings file on its USB stick: see [the printer side of Prusa Connect](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/prusa-connect-protocol.md). It shows a code on its screen; enter that with the **＋ next to "Machines"** in the sidebar.
 
 A machine's page has the same tabs for every kind: **Overview**, its own work tab (**Control** for a printer or laser, **Label** for a label printer), and **Settings**; a printer also has Terminal, Telemetry and Bed level, a laser Terminal and Telemetry. A laser's Control has a jog pad and the job's origin: see [Lasers](Lasers).
 
@@ -74,6 +82,10 @@ A printer's **Nozzle** and **Bed** tiles show the temperature, what it heats to 
 - **A finished print on the bed**: the printer shows *Cooling* until its bed is at 30 °C, then *Take the print*; the next job waits until someone presses **Print taken**.
 - **Out of use**: under **Settings → In use**, with why ("nozzle clogged, waiting for a part"). It takes no jobs; commands still reach it, to mend it.
 - **Speed and flow**: under **Control**, a percentage each (`M220`, `M221`).
+
+## Keeping it up to date
+
+**About** (the menu at your name) says which release the hub is, what it runs on, and whether a newer one is out; who runs the server updates it there. Agents are updated from the hub. Both check every release against Maker Connect's signature and go back by themselves if a new build does not work: see [Updates](Updates).
 
 ## Next
 

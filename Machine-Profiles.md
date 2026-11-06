@@ -1,4 +1,4 @@
-A profile is what Maker Connect knows of a machine model: its size, its firmware, how an agent recognises it, and a drawing. One TOML file and one SVG per model, in [profiles/](https://github.com/CuriousTimo/Maker-Connect/tree/main/profiles), by brand. They are built into the cloud, so it stays one file to install.
+A profile is what Maker Connect knows of a machine model: its size, its firmware, how an agent recognises it, and a drawing. One TOML file and one SVG per model, in [profiles/](https://github.com/CuriousTimo/Maker-Connect/tree/main/profiles), by brand. They are built into the hub, so it stays one file to install.
 
 ![A label printer's machine card: its drawing, profile, the tapes it takes, resolution](images/label-overview.png)
 
@@ -74,5 +74,5 @@ Values marked `# check` are not yet confirmed on the machine itself.
 
 1. Copy a profile of the same kind; measure or look up the values; mark what you could not check with `# check`.
 2. Draw it (or leave the drawing out: the page then says "No picture yet").
-3. `cargo test -p maker-connect-cloud` loads every profile, so a typo shows at once.
+3. `cargo test -p maker-connect-hub` loads every profile, so a typo shows at once.
 4. A pull request per machine.
