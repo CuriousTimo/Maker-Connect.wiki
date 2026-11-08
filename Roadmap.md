@@ -52,6 +52,7 @@ Where an idea comes from another project, it says so: ideas only, built our own 
 - **Klipper printers**: built, through Moonraker's SimplyPrint component (see [Klipper](Klipper)); to try on a real printer.
 - **CNC** on GRBL, grblHAL, FluidNC: close to free with `maker-connect-grbl`; the jog pad and the origin are there already ([Lasers](Lasers)), a Z for the spindle to add.
 - **Label printers**: Brother QL and PT next (TCP 9100), then the other DYMO families.
+- **A label for every finished print** (for print farms): when a print ends, a label printer chosen for those machines (a bigger one, such as a DYMO LabelWriter 450) prints a label for the part: when it started and ended, the job or order, the file name, the printer, the filament type, and a QR code that opens everything about the print, its job and its order. The label's layout comes from the label designer. Needs the LabelWriter family first (above).
 
 **Stock**
 - **Sheets and resin** as consumables: see [Consumables and Stock](Design:-Consumables-and-Stock).
@@ -116,7 +117,7 @@ Where an idea comes from another project, it says so: ideas only, built our own 
 **Machines, smaller**
 - **A temperature offset per spool** (nozzle and bed), added to what the job asks: a roll that wants 5 °C more than its profile (from OctoFarm).
 - **Buttons of your own**: a name, a colour, a few lines of G-code, and the machines they are for ("Change filament", "Wipe the nozzle", "Air assist on") (from OctoFarm).
-- **Labels as output**: a label with a QR code to the job when a print is done; labels for bins.
+- **Labels for bins**.
 
 **Scales**
 - Scales that speak to a Spoolman work here: [SpoolmanScale](https://github.com/Niko11111/SpoolmanScale) (ESP32, NFC, touch display). Others to look at: [Filament-Scale-Database](https://github.com/TheoCominotto/Filament-Scale-Database) (ESP32 and RFID), [spoolscale](https://github.com/arslansadiq87/spoolscale) (ESP32-C3 and HX711). Next: a scale of our own reading a spool's QR code or barcode as well as NFC; FilaMan and BamBuddy as peers.
