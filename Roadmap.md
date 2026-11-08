@@ -1,111 +1,150 @@
-What else to connect, and what to build next. Gathered 2026-11-04; none started unless marked. The guides say what works today.
+What else to connect, and what to build next. The guides say what works today; this page says what might come, and how sure that is.
 
-## Devices
+Every idea sits under one of four headings:
 
-A maker's space is more than the machines that make things: power, air, safety and the people using it.
+| Heading | Means |
+|---|---|
+| **Definitely** | Decided. Next in line, or already under way. |
+| **Likely** | Wanted and it fits. Not planned yet. |
+| **Maybe** | A good idea. Depends on demand, on hardware to test with, or on something else first. |
+| **Possible** | Worth remembering. No plans. |
+
+Where an idea comes from another project, it says so: ideas only, built our own way, never their code. Sources read so far: [OctoFarm](https://github.com/OctoFarm/OctoFarm) (2026-11-04), Fabman, MakerOps and Coworks (2026-11-06). What is already built is listed at the end.
+
+## Definitely
+
+**Materials, phase 2: jobs counting stock down**
+- **Job history with costs** (from OctoFarm): per job the machine, file, start, end, time, how it ended (done, cancelled, failed) with a reason and a note ("bed adhesion again"), the spool and what it used (m and g), the **material cost** and the **machine cost** (watts × hours × the price of power, plus wear: purchase price over lifetime, and upkeep). Totals on top: longest job, the file printed most, use and cost per machine.
+- **Use and costs**: minutes, kWh and grams per member or per job.
+
+**Permissions, the next steps** (user, 2026-11-06)
+- **Needs training**: a third choice per machine, besides open and needs permission.
+- **Ask the staff**: whoever may not use a machine asks on its page; the staff give or decline under Members.
+- **PPE before use**: a switch per space (Space → General), off at home and on for a makerspace. Each machine has a list (a laser: laser safety glasses; a CNC: safety glasses and hearing protection). Before using a machine, someone ticks each item off, and that holds for 12 hours. Starting, resuming, framing and commands wait for it; stopping, pausing and switching off never do.
+
+**Access**
+- Getting in, through doors with locks and an RFID or NFC badge per member. Home Assistant does the hardware at first: see [Door Access](Design:-Door-Access). A machine switched on (relay or plug) only after a badge.
+
+**Machines**
+- **More of the Prusa range**: XL tool heads, the Core One's chamber, MMU3, cancel object.
+- **Print farm, the rest**: what is still design in [Print Farm](Design:-Print-Farm), and trying what is built on real printers.
+
+## Likely
+
+**Bookings** (user, 2026-11-06)
+- Members book a machine for a time slot. Permissions decide who may book what.
+- This touches the queues: a booked machine gets no plates from the dispatcher during the booking, and the schedule ([Print Farm](Design:-Print-Farm), 19) shows bookings and jobs together, so a long print does not run into someone's slot.
+- With bookings come:
+  - **A machine out of use tells its bookings** (from a Fabman forum request): taking a machine out of use offers to notify everyone with a booking in a chosen window (today, the next two days, the week).
+  - **A gap between bookings**, for cooling down or cleaning, and **a minimum notice** before a booking (from Coworks).
+
+**Permissions and safety**
+- **A reminder before a permission ends**, so someone renews it in time (from MakerOps).
+- **A session timer** per machine (from MakerOps): a default and a maximum length, warnings before the end, then switch off or keep warning (per machine); the member can extend up to the maximum.
 
 **Power, and devices behind it**
-- **Smart plugs and power meters**: Shelly (Gen2+ RPC over HTTP, WebSocket and MQTT), Tasmota
-  (MQTT, HTTP). Switch and measure anything with a plug; the base for most of what follows.
-- **Devices behind a plug**: one or more devices hang behind a plug's channel (a printer, a
-  power strip with a dryer and a lamp). The plug's state explains theirs ("off at the plug",
-  not "disconnected"), a device can be switched on from its own page, and the plug's energy
-  counts for them. See [Devices in a Tree](Design:-Devices-in-a-Tree).
-- **Rules between devices**: the fume extractor on while the laser runs and two minutes after;
-  the dryer on before a planned print; a printer off once it is done and cooled down; the
-  laser's power off when its flame sensor fires.
-- **Filament dryers** and **fume extractors**: mostly through a plug; dryers with their own
-  Wi-Fi (temperature, humidity, time left) where they have an open protocol.
+- **Smart plugs and power meters**: Shelly (Gen2+ RPC over HTTP, WebSocket and MQTT), Tasmota (MQTT, HTTP). Switch and measure anything with a plug; the base for most of what follows.
+- **Devices behind a plug**: one or more devices hang behind a plug's channel (a printer, a power strip with a dryer and a lamp). The plug's state explains theirs ("off at the plug", not "disconnected"), a device can be switched on from its own page, and the plug's energy counts for them. See [Devices in a Tree](Design:-Devices-in-a-Tree).
+- **Rules between devices**: the fume extractor on while the laser runs and two minutes after; the dryer on before a planned print; a printer off once it is done and cooled down; the laser's power off when its flame sensor fires.
 
-**The electronics bench**
-- **Riden RD6006W** (and the RD60xx family): bench power supply, Modbus RTU over USB serial
-  through the agent; its Wi-Fi module connects out to a server, so the hub can be that
-  server, as with the Prusa MINI. Volts, amps, watts live, output on and off, limits.
-- **Instruments over SCPI** (LAN, USBTMC): oscilloscopes, multimeters, electronic loads
-  (Rigol, Siglent, OWON).
-- **Soldering irons** with telemetry: Pinecil (Bluetooth LE).
-
-**More machines**
-- **Klipper printers**: built, through Moonraker's SimplyPrint component (see [Klipper](Klipper)); not yet tried on a real printer.
-- **Bambu Lab** printers (MQTT in LAN mode), **resin printers** (Elegoo's SDCP on the network),
-  wash and cure stations.
+**Machines**
+- **Prusa firmware 6.4 and later** (user, 2026-11-08: later, not now): these printers only talk to Connect over a WebSocket (`/p/ws`), and get their files inline over it (`START_INLINE_DOWNLOAD`); Prusa stops supporting older firmware. The hub keeps the HTTP polling for 6.3 and older beside it. Everything needed is in `docs/prusa-connect-protocol.md`.
+- **Klipper printers**: built, through Moonraker's SimplyPrint component (see [Klipper](Klipper)); to try on a real printer.
 - **CNC** on GRBL, grblHAL, FluidNC: close to free with `maker-connect-grbl`; the jog pad and the origin are there already ([Lasers](Lasers)), a Z for the spindle to add.
-- **Cutting plotters** (Graphtec/Silhouette GPGL, Roland HPGL), later embroidery machines.
-- **Label printers**: the DYMO LabelManager PnP is done; Brother QL and PT next (TCP 9100), then the other DYMO families.
+- **Label printers**: Brother QL and PT next (TCP 9100), then the other DYMO families.
 
-**Air, safety, the room**
-- Air quality (PM2.5, VOC) at the laser and the resin printer; temperature in enclosures.
-- A flame sensor in the laser, cutting power through a plug; the chiller's alarm (CW-5200),
-  air assist pressure; smoke detectors.
-- **Cameras** per machine (webcam, RTSP): live view, timelapses, later failure detection.
+**Stock**
+- **Sheets and resin** as consumables: see [Consumables and Stock](Design:-Consumables-and-Stock).
+- **A reorder point** per material, with a notice when stock runs low (from MakerOps).
+- **Still from Spoolman**: labels on paper (A4 sheets with presets, many spools at once; with the label designer), automatic daily backups, other languages.
+
+**Upkeep**
+- Upkeep on printing hours is built. Next (from MakerOps): upkeep on a date as well as on hours, a fault report from the machine's page that stays open until someone fixes it, and a **round** that ticks off every machine of one model in one go ("checked the belts on all MK4s").
+
+**Outward**
+- **Notifications**: ntfy, Telegram, Discord ("print done", "laser stopped with an alarm").
+- **Alerts on events** (from OctoFarm): a trigger (done, failed, offline, attention), the machines it is for, and what to do (ntfy, Telegram, Home Assistant, a webhook).
+- **Home Assistant**, through MQTT discovery: every device as entities.
 
 **For a makerspace**
-- **Status displays**: a kiosk page (a Pi with a screen, an old tablet) with what runs where
-  and how long it still takes; small ESP32 displays reading the live events.
-- **Access**: getting in, through doors with locks and an RFID or NFC badge per member. Home Assistant does the hardware at first: see [Door Access](Design:-Door-Access). A machine switched on (relay or plug) only after a badge.
-- **Permissions**: built (2026-11-06). Who may use which machine, per machine or per machine group, as use or operate, until a date. A matrix of people and groups, under Space → Members. For everyone, owners included: managing is not using. Whoever adds a machine may operate it.
-  - **Needs training**: a third choice per machine, besides open and needs permission.
-  - **Ask the staff**: whoever may not use a machine asks on its page; the staff give or decline under Members.
-  - **PPE before use**: a switch per space (Space → General), off at home and on for a makerspace. Each machine has a list (a laser: laser safety glasses; a CNC: safety glasses and hearing protection). Before using a machine, someone ticks each item off, and that holds for 12 hours. Starting, resuming, framing and commands wait for it; stopping, pausing and switching off never do.
 - **Chat** (user, 2026-11-06): between members, with fixed topics instead of free channels, so messages stay findable and quiet:
   - **My jobs**: a personal job status, for example "your print is done" or "the plate waits for you to confirm it".
   - **Waiting for a machine**: "tell me when the laser is free". The message comes when the machine you wanted becomes available, and goes only to whoever asked.
   - **A machine**: questions and remarks about one machine ("the MK4's nozzle is clogged"), next to its page.
   - **The space**: general messages from the admins.
 
-  Also through the Notifications below (ntfy, Telegram), for whoever wants them outside the website.
+  Also through the notifications above, for whoever wants them outside the website.
 - **Requests between locations** (user, 2026-11-06): an organisation with several spaces (locations) can send a print, an order or a job to another location.
   - The request comes in at that location's managers: what, how many, which material, by when, and from whom.
   - A manager there approves it and assigns it to a machine. Or refuses it, with a reason.
   - Nothing starts unattended: a request never goes straight to a machine at a place where nobody expects it.
   - The requester follows the status (asked, approved, printing, ready to collect or to send) and gets the result.
   - This builds on organisations and spaces ([Multi-Tenant Hub](Design:-Multi-Tenant-Hub)) and on projects ([Print Farm](Design:-Print-Farm)).
-- **Use and costs**: minutes, kWh and grams per member or per job.
-- **Materials**: built, compatible with Spoolman (see [Materials](Materials)): QR labels, a barcode scanner and the camera, NFC tags, SpoolmanDB, jobs counting off; locations with dry boxes and their slots, a board with the machines on top, what fits where; duplicating a spool or a filament.
-- **Still from Spoolman**: labels on paper (A4 sheets with presets, many spools at once; with the label designer), automatic daily backups, other languages, Prometheus metrics.
-- **Scales and tags**: scales that speak to a Spoolman work here: [SpoolmanScale](https://github.com/Niko11111/SpoolmanScale) (ESP32, NFC, touch display). Others to look at: [Filament-Scale-Database](https://github.com/TheoCominotto/Filament-Scale-Database) (ESP32 and RFID), [spoolscale](https://github.com/arslansadiq87/spoolscale) (ESP32-C3 and HX711). Next: a scale of our own reading a spool's QR code or barcode as well as NFC; FilaMan and BamBuddy as peers.
+- **What runs now**, in one strip (from OctoFarm): every running job sorted by time left, with when it ends; in the top bar or on a kiosk page.
+- **Status displays**: a kiosk page (a Pi with a screen, an old tablet) with what runs where and how long it still takes.
 
-**Outward**
-- **Home Assistant**, through MQTT discovery: every device as entities.
-- **Notifications**: ntfy, Telegram, Discord ("print done", "laser stopped with an alarm").
-- **Labels as output**: a label with a QR code to the job when a print is done; labels for
-  spools and bins.
+**The website**
+- Login, users and rights: see [Multi-Tenant Hub](Design:-Multi-Tenant-Hub).
+- **Files**: filters on material and layer height; labels made in the editor cleaning themselves up after a while, unless kept.
 
-**Stock**
-- **Consumables**: filament and tapes as spools with QR labels, loaded into machines, counted off by jobs (built: [Materials](Materials)); sheets and resin next: see [Consumables and Stock](Design:-Consumables-and-Stock).
+## Maybe
 
-## Ideas from OctoFarm
+**Machines**
+- **Bambu Lab** printers (MQTT in LAN mode), as a bridge: see [Print Farm](Design:-Print-Farm), 22.
+- **Resin printers** (Elegoo's SDCP on the network), wash and cure stations.
+- **Cutting plotters** (Graphtec/Silhouette GPGL, Roland HPGL).
+- **Filament dryers** and **fume extractors**: mostly through a plug; dryers with their own Wi-Fi (temperature, humidity, time left) where they have an open protocol.
 
-[OctoFarm](https://github.com/OctoFarm/OctoFarm) (AGPL-3.0, Node.js and MongoDB, one OctoPrint per printer) has been left since 2023, but some of its ideas fit here. Read on 2026-11-04; ideas only, not its code.
-
-**Next, with the jobs counting stock down (Materials, phase 2)**: Materials becomes compatible with [Spoolman](https://github.com/Donkie/Spoolman) (MIT), its API and its data, so Moonraker, OctoPrint's plugin and Mainsail/Fluidd can use Maker Connect as their Spoolman, and moving from or to Spoolman is easy.
-1. **Job history with costs**: per job the machine, file, start, end, time, how it ended (done, cancelled, failed) with a reason and a note ("bed adhesion again"), the spool and what it used (m and g), the **material cost** and the **machine cost** (watts × hours × the price of power, plus wear: purchase price over lifetime, and upkeep). Totals on top: longest job, the file printed most, use and cost per machine.
-2. **The loaded spool on the machine's card**: "S-0007 · Galaxy Black · 412 g left". *Built.*
-3. **A temperature offset per spool** (nozzle and bed), added to what the job asks: a roll that wants 5 °C more than its profile.
-4. **Buttons of your own**: a name, a colour, a few lines of G-code, and the machines they are for ("Change filament", "Wipe the nozzle", "Air assist on").
+**The electronics bench**
+- **Riden RD6006W** (and the RD60xx family): bench power supply, Modbus RTU over USB serial through the agent; its Wi-Fi module connects out to a server, so the hub can be that server, as with the Prusa MINI. Volts, amps, watts live, output on and off, limits.
+- **Instruments over SCPI** (LAN, USBTMC): oscilloscopes, multimeters, electronic loads (Rigol, Siglent, OWON).
 
 **For a makerspace**
-5. **What runs now**, in one strip: every running job sorted by time left, with when it ends; in the top bar or on a kiosk page.
-6. **Use**: hours busy, idle, offline and failed per machine; a heatmap by weekday and hour.
-7. **Alerts on events**: a trigger (done, failed, offline, attention), the machines it is for, and what to do (ntfy, Telegram, Home Assistant, a webhook).
-8. **The room**: temperature, humidity, pressure and air quality (a BME680) kept over time.
+- **A snack vending machine** (user, 2026-11-06), such as a Eurosnacky, connected over RS232 or similar through the agent: a member pays with their badge, and the purchase lands on their account, next to their machine use. First find out what the machine speaks; vending machines often use MDB for payment and DEX for sales counts. Needs a balance per member first.
+- **Lending tools** (from MakerOps): a QR or NFC tag on the tool plus the member's badge; per tool a rule (not lent out, staff only, or self-serve), a maximum loan time, a checklist of accessories, a photo of its state; reminders the day before it is due and when it is late; a limit per member.
+- **A locked cupboard for portable tools** (from Happylab on the Fabman forum): a lock plus a sensor that knows the tool is back in its dock. The session runs from opening until the tool is back and the door is shut, so it is always returned and charged. The cupboard is a machine with permissions, not a door.
+- **Use per machine** (from OctoFarm): hours busy, idle, offline and failed; a heatmap by weekday and hour.
 
-**Smaller**
-9. All cameras side by side.
-10. A connection log per machine: when it went away and why (with the agent's log in the hub).
-11. Metrics out, to Prometheus or InfluxDB.
+**Air, safety, the room**
+- Air quality (PM2.5, VOC) at the laser and the resin printer; temperature in enclosures.
+- A flame sensor in the laser, cutting power through a plug; the chiller's alarm (CW-5200), air assist pressure; smoke detectors.
+- **The room** (from OctoFarm): temperature, humidity, pressure and air quality (a BME680) kept over time.
+- **Cameras** per machine (webcam, RTSP): live view, timelapses.
 
-Also from OctoFarm, built: **cool enough to take** (a finished print shown cooling, then waiting to be taken) and **a machine out of use** with why; **speed and flow** set from Control.
+**Starting without the hub** (from MakerOps): if the hub cannot be reached, a member can still start a machine with a short-lived token handed out while it could.
 
-Not taken: its dashboard (busy, many empty charts), and what is about managing OctoPrint itself (plugins, updates, finding instances).
+**Machines, smaller**
+- **A temperature offset per spool** (nozzle and bed), added to what the job asks: a roll that wants 5 °C more than its profile (from OctoFarm).
+- **Buttons of your own**: a name, a colour, a few lines of G-code, and the machines they are for ("Change filament", "Wipe the nozzle", "Air assist on") (from OctoFarm).
+- **Labels as output**: a label with a QR code to the job when a print is done; labels for bins.
 
-## The website
+**Scales**
+- Scales that speak to a Spoolman work here: [SpoolmanScale](https://github.com/Niko11111/SpoolmanScale) (ESP32, NFC, touch display). Others to look at: [Filament-Scale-Database](https://github.com/TheoCominotto/Filament-Scale-Database) (ESP32 and RFID), [spoolscale](https://github.com/arslansadiq87/spoolscale) (ESP32-C3 and HX711). Next: a scale of our own reading a spool's QR code or barcode as well as NFC; FilaMan and BamBuddy as peers.
 
-**Files** (ideas from Prusa Connect's file list)
-- Built: filters by type and machine, a list view with fixed columns, the storage as a bar, many removed at once.
-- Still to do: filters on material and layer height; labels made in the editor cleaning themselves up after a while, unless kept.
-
-**Everywhere**
-- Login, users and rights: see [Multi-Tenant Hub](Design:-Multi-Tenant-Hub).
-- Queues for a fleet (projects, parts, a dispatcher, Set Ready, part labels and rejects): see [Print Farm](Design:-Print-Farm).
+**The website**
 - A G-code viewer. Binary G-code (`.bgcode`) is read since 2026-11-06.
+
+## Possible
+
+- **Events** (from Coworks): public or members only, guests tied to the member who invited them, a waiting list. Comes after bookings.
+- **PrusaLink as a way in** (user, 2026-11-08: a future list; our own agent does this now): an MK3 behind PrusaLink pointed at the hub as its Connect. It needs its file tree from `INFO`, files sent with `START_CONNECT_DOWNLOAD` (`/p/teams/<team>/files/<hash>/raw`) and its cameras (`/p/camera`, `/c/snapshot`); see `docs/prusa-connect-protocol.md`.
+- **Soldering irons** with telemetry: Pinecil (Bluetooth LE).
+- **Embroidery machines.**
+- Small **ESP32 displays** reading the live events.
+- **Cameras**: all side by side (from OctoFarm), later failure detection.
+- **A connection log** per machine: when it went away and why, with the agent's log in the hub (from OctoFarm).
+- **Metrics out**, to Prometheus or InfluxDB (from OctoFarm and Spoolman).
+
+## Already built
+
+- **Permissions** (2026-11-06): who may use which machine, per machine or per machine group, as use or operate, until a date. A matrix of people and groups, under Space → Members. For everyone, owners included: managing is not using. Whoever adds a machine may operate it.
+- **Materials**, compatible with [Spoolman](https://github.com/Donkie/Spoolman) (see [Materials](Materials)): QR labels, a barcode scanner and the camera, NFC tags, SpoolmanDB, jobs counting off; locations with dry boxes and their slots, a board with the machines on top, what fits where; duplicating a spool or a filament. The loaded spool on the machine's card: "S-0007 · Galaxy Black · 412 g left".
+- **Label printers**: the DYMO LabelManager PnP.
+- **Print farm, partly**: see [Print Farm](Design:-Print-Farm) for the list, upkeep on printing hours among it.
+- From OctoFarm: **cool enough to take** (a finished print shown cooling, then waiting to be taken), **a machine out of use** with why, **speed and flow** set from Control.
+- **Files**: filters by type and machine, a list view with fixed columns, the storage as a bar, many removed at once.
+
+## Not taken
+
+- From OctoFarm: its dashboard (busy, many empty charts), and what is about managing OctoPrint itself (plugins, updates, finding instances).
+- From MakerOps: the "AI" for service logs and stock questions. From Coworks: the CRM with leads. Neither belongs to what Maker Connect is for.
