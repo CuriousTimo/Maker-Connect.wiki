@@ -24,7 +24,7 @@
 
 ## The machines
 
-Every machine Maker Connect has a profile for: 305 machines of 95 brands. When a machine reports its model (a Prusa MINI on Prusa Connect gives its printer type), the hub picks the matching profile; otherwise it is chosen under **Settings → Profile**. The agent itself does not recognise machines: you say what is on its port with `--mode`. A virtual one of each can be added to try it.
+Every machine Maker Connect has a profile for: 331 machines of 99 brands. When a machine reports its model (a Prusa MINI on Prusa Connect gives its printer type), the hub picks the matching profile; otherwise it is chosen under **Settings → Profile**. The agent itself does not recognise machines: you say what is on its port with `--mode`. A virtual one of each can be added to try it.
 
 Most 3D printers come from [Marlin's example configurations](https://github.com/MarlinFirmware/Configurations) (marlin-configurations@ef42fa5), more from [Klipper's printer configurations](https://github.com/Klipper3d/klipper/tree/master/config) (klipper-config@0cee841: those Marlin's do not have; a printer on Klipper is not connected yet); the others were made by hand. Made by `scripts/import-profiles.sh`.
 
@@ -110,6 +110,12 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 | Sidewinder X1 | 3D printer | 300 × 300 × 385 mm | marlin 2.1.3 | Marlin's examples |
 | Sidewinder X2 | 3D printer | 300 × 300 × 400 mm | marlin 2.1.3 | Marlin's examples |
 | Sidewinder X3 Plus | 3D printer | 315 × 315 × 400 mm | klipper | Klipper's configs |
+
+### AtomStack
+
+| Model | Kind | Size | Firmware | From |
+|---|---|---|---|---|
+| A5 Pro | Laser | 410 × 400 mm | grbl | by hand |
 
 ### Atomstack
 
@@ -219,6 +225,7 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 | Model | Kind | Size | Firmware | From |
 |---|---|---|---|---|
 | LabelManager PnP | Label printer | 6, 9, 12 mm tape | dymo-d1 | by hand |
+| LabelWriter 450 | Label printer |  mm tape | dymo-lw | by hand |
 
 ### Dagoma
 
@@ -414,6 +421,7 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 | LK4 Pro | 3D printer | 235 × 235 × 250 mm | klipper | Klipper's configs |
 | LK4 X | 3D printer | 265 × 220 × 250 mm | klipper | Klipper's configs |
 | LK5 | 3D printer | 300 × 300 × 400 mm | marlin 2.1.3 | Marlin's examples |
+| Laser B1 | Laser | 450 × 440 mm | grbl | by hand |
 | Ray5 10W | Laser | 400 × 400 mm | grbl | by hand |
 | Ray5 20W | Laser | 400 × 365 mm | grbl | by hand |
 
@@ -508,6 +516,12 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 | MP Select Mini V1 | 3D printer | 120 × 120 × 120 mm | klipper | Klipper's configs |
 | MP Select Mini V2 | 3D printer | 120 × 120 × 120 mm | klipper | Klipper's configs |
 
+### NEJE
+
+| Model | Kind | Size | Firmware | From |
+|---|---|---|---|---|
+| 3 Max V2 | Laser | 750 × 460 mm | grbl | by hand |
+
 ### ORD Bot
 
 | Model | Kind | Size | Firmware | From |
@@ -525,8 +539,9 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 
 | Model | Kind | Size | Firmware | From |
 |---|---|---|---|---|
-| Laser Master 2 Pro S2 | Laser | 400 × 430 mm | grbl | by hand |
-| Laser Master 3 | Laser | 400 × 400 mm | grbl | by hand |
+| Laser Master 2 Pro S2 | Laser | 400 × 400 mm | grbl | by hand |
+| Laser Master 3 (10W module) | Laser | 400 × 400 mm | grbl | by hand |
+| Laser Master 3 LE 5W | Laser | 400 × 400 mm | grbl | by hand |
 
 ### Printrbot
 
@@ -542,8 +557,26 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 |---|---|---|---|---|
 | MK3 | 3D printer | 250 × 210 × 320 mm | marlin 2.1.3 | Marlin's examples |
 | Original Prusa MINI/+ | 3D printer | 180 × 180 × 180 mm | prusa-buddy | by hand |
-| Original Prusa i3 MK2.5S | 3D printer | 250 × 210 × 210 mm | prusa | by hand |
+| Original Prusa MK3.5 | 3D printer | 250 × 210 × 210 mm | prusa-buddy | by hand |
+| Original Prusa MK3.5S | 3D printer | 250 × 210 × 210 mm | prusa-buddy | by hand |
+| Original Prusa MK3.9 | 3D printer | 250 × 210 × 220 mm | prusa-buddy | by hand |
+| Original Prusa MK3.9S | 3D printer | 250 × 210 × 220 mm | prusa-buddy | by hand |
+| Original Prusa MK4 | 3D printer | 250 × 210 × 220 mm | prusa-buddy | by hand |
+| Original Prusa MK4S | 3D printer | 250 × 210 × 220 mm | prusa-buddy | by hand |
+| Original Prusa XL | 3D printer | 360 × 360 × 360 mm | prusa-buddy | by hand |
+| Original Prusa i3 MK2 | 3D printer | 250 × 210 × 200 mm | prusa | by hand |
+| Original Prusa i3 MK2.5 | 3D printer | 250 × 210 × 200 mm | prusa | by hand |
+| Original Prusa i3 MK2.5S | 3D printer | 250 × 210 × 200 mm | prusa | by hand |
+| Original Prusa i3 MK2S | 3D printer | 250 × 210 × 200 mm | prusa | by hand |
+| Original Prusa i3 MK3 | 3D printer | 250 × 210 × 210 mm | prusa | by hand |
 | Original Prusa i3 MK3S/+ | 3D printer | 250 × 210 × 210 mm | prusa | by hand |
+| Original Prusa iX | 3D printer | 260 × 260 × 175 mm | prusa-buddy | by hand |
+| Prusa CORE One | 3D printer | 250 × 220 × 270 mm | prusa-buddy | by hand |
+| Prusa CORE One INDX | 3D printer | 248 × 205 × 270 mm | prusa-buddy | by hand |
+| Prusa CORE One L | 3D printer | 300 × 300 × 330 mm | prusa-buddy | by hand |
+| Prusa CORE One L INDX | 3D printer | 301 × 275 × 330 mm | prusa-buddy | by hand |
+| Prusa Signature Oak | 3D printer | 250 × 220 × 270 mm | prusa-buddy | by hand |
+| Prusa XL+ | 3D printer | 360 × 360 × 360 mm | prusa-buddy | by hand |
 
 ### Qidi
 
@@ -617,6 +650,7 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 |---|---|---|---|---|
 | S30 Pro | Laser | 380 × 385 mm | grbl | by hand |
 | S30 Pro Max | Laser | 410 × 400 mm | grbl | by hand |
+| S9 | Laser | 410 × 415 mm | grbl | by hand |
 
 ### SeeMeCNC
 
@@ -706,6 +740,12 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 | Sapphire Plus | 3D printer | 300 × 295 × 250 mm | marlin 2.1.3 | Marlin's examples |
 | Sapphire Pro | 3D printer | 235 × 235 × 235 mm | marlin 2.1.3 | Marlin's examples |
 | TS2 | Laser | 450 × 450 mm | grbl | by hand |
+
+### TwoTrees
+
+| Model | Kind | Size | Firmware | From |
+|---|---|---|---|---|
+| TTS-10 Pro | Laser | 300 × 300 mm | grbl | by hand |
 
 ### UltiMachine
 
@@ -807,4 +847,10 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 | Model | Kind | Size | Firmware | From |
 |---|---|---|---|---|
 | Round2 | 3D printer | 205 × 205 × 120 mm | marlin 2.1.3 | Marlin's examples |
+
+### xTool
+
+| Model | Kind | Size | Firmware | From |
+|---|---|---|---|---|
+| D1 Pro 10W | Laser | 430 × 400 mm | grbl | by hand |
 

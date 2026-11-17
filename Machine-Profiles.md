@@ -4,7 +4,7 @@ A profile is what Maker Connect knows of a machine model: its size, its firmware
 
 ## Today
 
-**305 machines of 95 brands**: see [Supported Machines](Supported-Machines). Most 3D printers are made from [Marlin's example configurations](https://github.com/MarlinFirmware/Configurations), 37 more from [Klipper's printer configurations](https://github.com/Klipper3d/klipper/tree/master/config); a few are made by hand (the Prusas with their own recognition, the Ortur laser, the DYMO with its tapes).
+**331 machines of 99 brands**: see [Supported Machines](Supported-Machines). Most 3D printers are made from [Marlin's example configurations](https://github.com/MarlinFirmware/Configurations), 37 more from [Klipper's printer configurations](https://github.com/Klipper3d/klipper/tree/master/config); a few are made by hand (the Prusas with their own recognition, the Ortur laser, the DYMO with its tapes).
 
 ## Made from Marlin's examples
 
