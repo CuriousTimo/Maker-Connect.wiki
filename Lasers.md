@@ -27,7 +27,7 @@ Or try one first: **＋** next to "Machines", **A virtual one**, *Ortur Laser Ma
 - **Go to origin** brings the head back to it, with the laser off.
 - GRBL forgets the origin when it restarts: after switching it off, an alarm, or **Stop** (a stop is a soft reset). Set it again then.
 
-**Machine**: **Unlock** after an alarm (`$X`), **Laser off** (`M5`).
+**Machine**: **Unlock** after an alarm (`$X`). There is no separate "Laser off": the laser is off whenever it is not burning a job, and its Stop is the soft reset.
 
 Commands are sent one at a time; each shows below how it went, and the **Terminal** tab shows every line and GRBL's answers.
 

@@ -1,4 +1,4 @@
-A profile is what Maker Connect knows of a machine model: its size, its firmware, how an agent recognises it, and a drawing. One TOML file and one SVG per model, in [profiles/](https://github.com/CuriousTimo/Maker-Connect/tree/main/profiles), by brand. They are built into the hub, so it stays one file to install.
+A profile is what Maker Connect knows of a machine model: its size, its firmware, what the hub matches it by when a machine reports its model, and a drawing. One TOML file and one SVG per model, in [profiles/](https://github.com/CuriousTimo/Maker-Connect/tree/main/profiles), by brand. They are built into the hub, so it stays one file to install.
 
 ![A label printer's machine card: its drawing, profile, the tapes it takes, resolution](images/label-overview.png)
 
@@ -45,7 +45,7 @@ max_nozzle_c = 300
 max_bed_c = 120
 printer_models = ["MK3S"]          # the slicer's printer_model, to tell a file was sliced for it
 
-[detect]                           # how an agent recognises it
+[detect]                           # what the hub matches to pick this profile
 model_code = 302                   # Prusa's M862.2 Q
 machine_type = "Prusa i3 MK3S"     # M115's MACHINE_TYPE (or a USB product name)
 ```

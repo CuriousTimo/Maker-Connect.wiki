@@ -128,7 +128,7 @@ Where an idea comes from another project, it says so: ideas only, built our own 
 ## Possible
 
 - **Events** (from Coworks): public or members only, guests tied to the member who invited them, a waiting list. Comes after bookings.
-- **PrusaLink as a way in** (user, 2026-11-08: a future list; our own agent does this now): an MK3 behind PrusaLink pointed at the hub as its Connect. It needs its file tree from `INFO`, files sent with `START_CONNECT_DOWNLOAD` (`/p/teams/<team>/files/<hash>/raw`) and its cameras (`/p/camera`, `/c/snapshot`); see `docs/prusa-connect-protocol.md`.
+- **PrusaLink as a way in** (user, 2026-11-08: a future list; our own agent did this before its restart (2026-11-13); its MK3 port of PrusaLink is planned): an MK3 behind PrusaLink pointed at the hub as its Connect. It needs its file tree from `INFO`, files sent with `START_CONNECT_DOWNLOAD` (`/p/teams/<team>/files/<hash>/raw`) and its cameras (`/p/camera`, `/c/snapshot`); see `docs/prusa-connect-protocol.md`.
 - **Soldering irons** with telemetry: Pinecil (Bluetooth LE).
 - **Embroidery machines.**
 - Small **ESP32 displays** reading the live events.

@@ -42,11 +42,11 @@ Every device follows one reference, proved by audits (see [docs/audits](https://
 - [Consumables and Stock](Design:-Consumables-and-Stock): **phase 1 built** (the [Materials](Materials) page). Filament, tapes and sheets as items with a QR label, loaded into machines, used up by jobs, counted per location, reordered in time; barcode scanners and a scale
 - [Roadmap](Roadmap): what else to connect
 
-Protocol notes stay beside the code: [printer protocols](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/printer-protocols.md), [the printer side of Prusa Connect](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/prusa-connect-protocol.md), [tools and drivers](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/integrations.md) (LaserFoundry for lasers, thermal-label for label printers).
+Protocol notes stay beside the code: [printer protocols](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/archive/printer-protocols.md), [the printer side of Prusa Connect](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/archive/prusa-connect-protocol.md), [tools and drivers](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/integrations.md) (LaserFoundry for lasers, thermal-label for label printers).
 
 ## Current focus
 
-1. **Done:** printers (Prusa MINI on its own firmware; Marlin and Prusa 8-bit through the agent, printing files over USB), GRBL lasers through the agent with LaserFoundry (a jog pad, the origin, loading and framing a job; tried on a real Ortur, no burning yet), virtual machines of every profile
+1. **Done:** printers (the Prusa MINI on its own firmware, checked against Buddy 6.3.0; Marlin printers through the agent, a port of OctoPrint proved against OctoPrint itself, not yet on a real printer; the Prusa MK3 port of PrusaLink is planned), GRBL lasers through the agent with LaserFoundry (a jog pad, the origin, loading and framing a job; tried on a real Ortur, no burning yet), virtual machines of every profile
 2. **Done:** 305 machine profiles of 95 brands, most made from Marlin's examples, 37 from Klipper's printer configurations, chosen with a searchable picker: see [Supported Machines](Supported-Machines)
 3. **Done:** files and jobs: G-code read for what the slicer wrote, printed on the machines it fits; the Files page sorted, filtered and cleaned up many at once
 4. **Done:** label printers: the DYMO LabelManager PnP over USB HID on macOS and Windows, the DYMO LabelWriter 450, a label editor with QR codes and barcodes

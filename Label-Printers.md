@@ -51,17 +51,9 @@ On 12 mm tape there are 64 dots across (180 dpi), so codes are drawn on whole do
 
 ## The battery
 
-The PnP runs on a 7.4 V Li-ion pack (two cells, DYMO S0895880) that charges over USB, from a **powered** USB port, with the printer **switched on**. The agent reads its voltage from the printer's status answer (not documented by DYMO: found by reading the answers, so marked *reading to confirm*):
+The PnP runs on a Li-ion pack (DYMO S0895880) that charges over USB, from a **powered** USB port, with the printer **switched on**. After a label, the printer answers with a few status bytes: the hub shows byte 3 as the battery's **percentage** when it is at most 100, and the cassette as in when bit `0x40` of byte 0 is set. That is what the owner saw on their own PnP (2026-11-16); DYMO does not document these bytes, so it is a reading, not a promise. The first eight bytes are shown as they came, in hex. The hub does not hold labels back for a low battery.
 
-| Pack | A cell | What Maker Connect does |
-|---|---|---|
-| 7.2 V or more | 3.6 V | Idle, the voltage on the Battery tile |
-| under 7.2 V | 3.6 V | "low" on the tile; printing still works |
-| under 7.0 V | 3.5 V | **Attention**: "battery too low to print reliably"; labels wait until it is back above 7.2 V |
-
-The website shows it as a **percentage** with a charge icon (the Overview's Battery tile, the machine list), estimated from the voltage with a Li-ion cell's usual curve: an estimate, since a pack on the charger or under load reads off it, and an old one more so. What is known of the printer's status bytes, and what is still to confirm (which bit says it is charging): [docs/integrations.md](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/integrations.md#dymo-labelmanager-pnp-tried-2026-11-04).
-
-Under load the print head pulls a weak pack below the point where the printer starts over, and a printer starting over feeds tape: that is why labels wait. A pack that stays low on USB, or that DYMO's own software says is *not charging*, is likely worn out (they age, also unused in the printer); the user guide says to take it out when the printer is not used for long.
+A pack that stays low on USB is likely worn out (they age, also unused in the printer); the user guide says to take it out when the printer is not used for long.
 
 ## How it works
 
