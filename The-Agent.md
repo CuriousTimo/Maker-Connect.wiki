@@ -49,7 +49,7 @@ The agent does not recognise machines. You say what is on the port, and it runs 
 
 | Mode | For | The reference it follows |
 |---|---|---|
-| `marlin` | 3D printers on Marlin | OctoPrint 1.11.8's serial layer |
+| `marlin` | 3D printers on Marlin (Linux and macOS; not yet Windows: the agent refuses it there) | OctoPrint 1.11.8's serial layer |
 | `grbl` | GRBL lasers | LaserFoundry v0.5.0 |
 | `dymo-pnp` | DYMO LabelManager PnP (tape) | labelle |
 | `labelwriter-450` | DYMO LabelWriter 450 (labels) | DYMO's CUPS driver 1.4.0, with DYMO Connect's catalogue |
