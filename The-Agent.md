@@ -4,8 +4,8 @@ The agent is the small program next to a machine. It drives the machine (USB ser
 
 ```text
 maker-connect-agent run [--config <file>] [--save] [--hub <address>] [--name <name>]
-                        [--kind fdm|laser|label] [--port <serial port> [--baud 115200]
-                        [--firmware auto|marlin|grbl]] [--state <file>]
+                        --kind <kind> --mode <mode> [--port <serial port> [--baud 115200]]
+                        [--camera <index>] [--state <file>]
 maker-connect-agent --version                  which agent this is: version, build, date
 maker-connect-agent ports                      list the serial ports
 maker-connect-agent send <port> <file.gcode>   stream a file to a printer directly
@@ -15,9 +15,10 @@ maker-connect-agent send <port> <file.gcode>   stream a file to a printer direct
 |---|---|
 | `--hub` | The hub's address: `http://192.168.1.20:8460` (`--cloud`, its name before 0.2.0-beta.2, still works) |
 | `--name` | The machine's name, as the website shows it |
-| `--kind` | `fdm` (a 3D printer, the default), `laser`, `label` |
+| `--kind` | What the machine is. Required, no default: `fdm` (a 3D printer), `laser`, `cnc`, `cutter`, `label`, `paper`, `scale` or `other` |
+| `--mode` | What is on the port, so which reference the agent runs. Required, no default: `prusa`, `marlin`, `grbl`, `dymo-pnp`, `labelwriter-450`, `dymo-scale` or `cameras` (see below) |
+| `--camera` | With `--mode cameras`: which USB camera, by its index |
 | `--port`, `--baud` | The serial port of a printer or laser (`COM3`, `/dev/ttyACM0`, `/dev/cu.usbmodem...`) |
-| `--firmware` | `auto` (GRBL if it greets as GRBL, else Marlin), `marlin`, `grbl` |
 | `--state` | Where it keeps its credentials (default: `maker-connect-agent.json` beside its config) |
 | `--config` | A config file elsewhere than the default places |
 | `--save` | Write the options given into the config file |
@@ -30,9 +31,9 @@ maker-connect-agent send <port> <file.gcode>   stream a file to a printer direct
 hub = "http://192.168.1.20:8460"
 name = "Dymo"
 kind = "label"
+mode = "dymo-pnp"
 # port = "COM3"
 # baud = 115200
-# firmware = "auto"
 ```
 
 - `run --save` with options writes it; afterwards `run` alone reads it.
@@ -42,9 +43,25 @@ kind = "label"
 
 Keep the agent, its config and `maker-connect-agent.json` together: the JSON file is its pairing. Delete it to pair the machine anew.
 
+## Modes
+
+The agent does not recognise machines. You say what is on the port, and it runs the port of one reference for it:
+
+| Mode | For | The reference it follows |
+|---|---|---|
+| `marlin` | 3D printers on Marlin | OctoPrint 1.11.8's serial layer |
+| `grbl` | GRBL lasers | LaserFoundry v0.5.0 |
+| `dymo-pnp` | DYMO LabelManager PnP (tape) | labelle |
+| `labelwriter-450` | DYMO LabelWriter 450 (labels) | DYMO's CUPS driver 1.4.0, with DYMO Connect's catalogue |
+| `dymo-scale` | DYMO scale | usbscale |
+| `cameras` | A USB webcam | nokhwa; only a test page so far |
+| `prusa` | Prusa MK3 (PrusaLink) | No port in the current agent yet: it is planned |
+
+Each port is proved against its reference by an audit: see [docs/audits](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/audits/README.md).
+
 ## Printing
 
-A file sent to a Marlin printer (or a Prusa on 8-bit firmware) is fetched from the hub and streamed by the agent, one line at a time: each numbered and checksummed, acknowledged before the next, sent again when the printer asks. Meanwhile:
+A file sent to a Marlin printer is fetched from the hub and streamed by the agent, one line at a time: each numbered and checksummed, acknowledged before the next, sent again when the printer asks. Meanwhile:
 
 - the printer reports its temperatures by itself (`M155 S2`); the page shows them, with how far the file is and the time left;
 - **Pause** stops sending between two lines (the heaters stay on); **Resume** goes on;
@@ -59,7 +76,7 @@ The agent sends a command's lines one at a time and waits for each `ok`. Homing 
 
 Every report reads the printer's `M105` answer (`ok T:24.5 /0.0 B:23.1 /0.0 @:0 B@:0`): each heater's temperature, what it heats to after the `/` (0: off), and whether it has power now (`@:` for the nozzle, `B@:` for the bed, above 0: on). The page shows the last as a flame. Close to its target a heater switches on and off by itself to hold it, so the flame does too.
 
-A GRBL laser's job is streamed the same way, by GRBL's own character counting. A label printer prints a label in one go.
+A GRBL laser's job is streamed the same way, by GRBL's own character counting, but it only starts when a person at the laser presses Start burn: see [Lasers](Lasers). A label printer prints a label in one go.
 
 ## What it tells the hub
 
@@ -93,12 +110,12 @@ Every build knows its release and the git commit it was built from, and when: `m
 ```sh
 chmod +x maker-connect-agent-linux-aarch64
 sudo usermod -aG dialout $USER        # serial ports (printers, lasers); log in again after
-./maker-connect-agent-linux-aarch64 run --hub http://192.168.1.20:8460 --name "Ender" --port /dev/ttyUSB0 --save
+./maker-connect-agent-linux-aarch64 run --hub http://192.168.1.20:8460 --name "Ender" --kind fdm --mode marlin --port /dev/ttyUSB0 --save
 ```
 
 ### On an MK3S's own Raspberry Pi
 
-An Original Prusa MK3S (Einsy board) has an RPi port: a Raspberry Pi Zero W or Zero 2 W sits on it and talks to the printer over the Pi's serial UART, as PrusaLink and OctoPrint do. The agent can take their place. **Tried** on an MK3S with a Zero 2 W: home, moves, heating, the terminal and the bed mesh work; printing a file is still to try.
+An Original Prusa MK3S (Einsy board) has an RPi port: a Raspberry Pi Zero W or Zero 2 W sits on it and talks to the printer over the Pi's serial UART, as PrusaLink and OctoPrint do. An earlier agent took their place: it was **tried** on an MK3S with a Zero 2 W (home, moves, heating, the terminal and the bed mesh worked; printing a file was still to try). The current agent has no port for the MK3 yet (`--mode prusa`): it is planned, as a port of PrusaLink.
 
 **A Pi with Prusa's PrusaLink image** is set up already (the printer's RPi port on, `/dev/serial0` the full UART): log in, `prusalink stop`, and go to step 4. `prusalink stop` holds until the Pi starts again; then PrusaLink takes the port back.
 
@@ -107,20 +124,18 @@ An Original Prusa MK3S (Einsy board) has an RPi port: a Raspberry Pi Zero W or Z
 1. **On the printer**: *Settings → RPi port → On*.
 2. **On the Pi** (Raspberry Pi OS): `sudo raspi-config` → *Interface Options → Serial Port*: login shell over serial **No**, serial port hardware **Yes**. In `/boot/config.txt` (or `/boot/firmware/config.txt`) add `dtoverlay=disable-bt`, so `/dev/serial0` is the Pi's full UART and not the mini one; reboot.
 3. Stop PrusaLink or OctoPrint if they run there: only one program can have the port.
-4. Run the 32-bit ARM agent on it:
+4. Run the 32-bit ARM agent on it, once the MK3 port is there (`--kind fdm --mode prusa --port /dev/serial0 --baud 115200`).
 
-   ```sh
-   ./maker-connect-agent-linux-armv6 run --hub http://192.168.1.20:8460 --name "MK3S" --port /dev/serial0 --baud 115200 --firmware marlin --save
-   ```
+A Zero W is slow, but the agent is small.
 
-The printer is recognised as an MK3S from what it says (`M862.2 Q`). A Zero W is slow, but the agent is small: it streams a print a line at a time and waits for each `ok`.
-
-For a DYMO label printer the agent needs to read and write its HID device, once:
+For a DYMO LabelManager PnP the agent needs to read and write its HID device, once:
 
 ```sh
 echo 'KERNEL=="hidraw*", ATTRS{idVendor}=="0922", MODE="0666"' | sudo tee /etc/udev/rules.d/99-dymo.rules
 sudo udevadm control --reload && sudo udevadm trigger
 ```
+
+The LabelWriter 450 needs a udev rule too, one that gives the user access to its USB device.
 
 To start it with the board, a systemd service (in the folder where it keeps its `maker-connect-agent.toml`):
 

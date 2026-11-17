@@ -1,12 +1,12 @@
-Lasers on GRBL (an Ortur Laser Master, most diode lasers) are driven through the agent with [LaserFoundry](https://github.com/Stitchwright/laserfoundry)'s device crate: the same code moves the hub's virtual lasers, so everything here can be tried without one.
+Lasers on GRBL (an Ortur Laser Master, most diode lasers) are driven through the agent (`--mode grbl`), a port of [LaserFoundry](https://github.com/StitchFoundry/laserfoundry) v0.5.0: the same code moves the hub's virtual lasers, so everything here can be tried without one.
 
 ![A laser's Control tab: the work area with the head, the jog pad, the step and speed, the origin buttons](images/laser-control.png)
 
 ## Setting one up
 
 1. Plug the laser into the computer with the agent (USB), and switch it on.
-2. Run the agent with `--kind laser --port <its serial port>` (`maker-connect-agent ports` lists them; see [Getting Started](Getting-Started)). GRBL is recognised by its greeting.
-3. Add it with its code, and choose its profile under **Settings** if it was not recognised: the profile gives the work area.
+2. Run the agent with `--kind laser --mode grbl --port <its serial port>` (`maker-connect-agent ports` lists them; see [Getting Started](Getting-Started)). The agent does not recognise machines: `--mode` says it is GRBL.
+3. Add it with its code, and choose its profile under **Settings**: the profile gives the work area.
 
 Or try one first: **＋** next to "Machines", **A virtual one**, *Ortur Laser Master 2 Pro S2*. It runs on LaserFoundry's simulated GRBL.
 
@@ -33,12 +33,25 @@ Commands are sent one at a time; each shows below how it went, and the **Termina
 
 ## Jobs
 
-1. Make the G-code in your laser software ([LaserFoundry](https://github.com/Stitchwright/laserfoundry), LightBurn, LaserGRBL…), for GRBL, in mm. [examples/laser](https://github.com/CuriousTimo/Maker-Connect/tree/main/examples/laser) has two to start with.
-2. Drop it on the **Files** page. The hub reads where its moves go and how much power it asks.
-3. **Frame** runs its outline with the laser off: see where it will burn.
-4. **Print** it on the laser. Before it starts, the hub checks the controller's settings (read with `$$` when it connects): laser mode on (`$32=1`), the file inside the travel (`$130`–`$132`), and warns when its power does not fit full power (`$30`).
-5. While it runs: progress and time left, **Pause** (feed hold), **Resume**, **Stop** (a soft reset: the laser off at once).
-6. A job that stopped half-way says where it can **start again**: a few lines before where it stopped, with the head brought there with the beam off first.
+A laser never starts a job by itself. A file sent to a laser is **loaded**, not started, and a person at the laser starts it.
+
+1. Make the G-code in your laser software ([LaserFoundry](https://github.com/StitchFoundry/laserfoundry), LightBurn, LaserGRBL…), for GRBL, in mm. [examples/laser](https://github.com/CuriousTimo/Maker-Connect/tree/main/examples/laser) has two to start with. Or design it in the browser: see **Laser design** below.
+2. Drop it on the **Files** page and send it to the laser. The hub reads where its moves go and how much power it asks. It is now the laser's **loaded job**, shown on the laser's machine page, **Control** tab.
+3. **Frame** runs the outline of the loaded job with the laser off: see where it will burn.
+4. Not right yet? **Set origin** and jog, then frame again. After every Set origin the job must be framed again.
+5. When it is framed, a person at the laser presses **Start burn**. It needs permission to operate the laser, safety glasses confirmed, laser mode on (`$32=1`), and a confirm.
+6. While it runs: progress and time left, **Pause** (feed hold), **Resume**, and the laser's stop, **Emergency stop (soft reset)**: LaserFoundry's own Stop, the laser off at once.
+7. **Take it off** removes the loaded job.
+
+A laser has one loaded job and no queue. Sending another replaces it only after you confirm.
+
+## Laser design
+
+**Prepare** in the top menu (after Files) holds the tools that make the work. Today that is **Laser design**: LaserFoundry's web version (our fork, without Web Serial), which opens in a new tab. It is shown to members who may use a laser.
+
+1. Design the work there.
+2. **File → Send to a laser…**, then **Send to <laser name>**: the design is now that laser's loaded job.
+3. Choose **Open <laser>'s page** to frame and start it, as above.
 
 ## Safety
 
@@ -54,4 +67,4 @@ Profiles by hand, from the makers' published specs (values marked `# check` unti
 
 ## Not yet
 
-Tried against LaserFoundry's simulated GRBL, not yet on a real laser: the Ortur is the first. The origin is not yet drawn on the work area, and the position shown is the machine's, not the job's.
+Tried on a real Ortur Laser Master 2 Pro S2: homing, jogging, setting the origin and framing. **No burning yet.** The origin is not yet drawn on the work area, and the position shown is the machine's, not the job's.

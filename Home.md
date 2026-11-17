@@ -1,6 +1,6 @@
 Welcome to the Maker Connect wiki!
 
-Maker Connect is one place for all of a maker's machines: 3D printers, lasers, label printers, and later CNC machines, cutting plotters and the rest of a workshop. A small **agent** next to each machine (or the machine's own firmware) connects out to a **hub** you host yourself; the website shows every machine live, sends it files and follows its jobs. No port has to be opened where the machines stand.
+Maker Connect is one place for all of a maker's machines: 3D printers, lasers, label printers, and later CNC machines, cutting plotters and the rest of a workshop. A small **agent** next to each machine (or the machine's own firmware) connects out to a **hub** you host yourself; the website shows every machine live, sends it files and follows its jobs. No port has to be opened where the machines stand. Network cameras (RTSP, ONVIF) connect straight to the hub and show live.
 
 ```mermaid
 flowchart LR
@@ -22,15 +22,15 @@ flowchart LR
 
 ![The machines of a space, grouped by kind and in the same columns: three printers, one printing a cube, a laser and a DYMO label printer](images/machines.png)
 
-The [README](https://github.com/CuriousTimo/Maker-Connect#readme) says what works today, with screenshots. This wiki holds the guides and the designs.
+Every device follows one reference, proved by audits (see [docs/audits](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/audits/README.md)). The [README](https://github.com/CuriousTimo/Maker-Connect#readme) says what works today, with screenshots. This wiki holds the guides and the designs.
 
 ## Guides
 
 - [Getting Started](Getting-Started): the hub, a virtual machine to try, then a real one through an agent
 - [Updates](Updates): the hub and its agents update themselves, signed, with a way back
 - [The Agent](The-Agent): its options, its config file, the platforms, building it
-- [Lasers](Lasers): GRBL lasers, the jog pad, the job's origin, framing and running jobs
-- [Label Printers](Label-Printers): the DYMO LabelManager PnP, the label editor, QR codes and barcodes, tapes, the battery
+- [Lasers](Lasers): GRBL lasers, the jog pad, the origin, loading a job, framing it and starting it at the laser; laser design in the browser (Prepare)
+- [Label Printers](Label-Printers): the DYMO LabelManager PnP (tape) and LabelWriter 450 (labels), the label editor, QR codes and barcodes, tapes and rolls, the battery
 - [Materials](Materials): filament and tapes, spools and cassettes with codes and labels, locations and dry boxes with slots, a barcode scanner, weighing; compatible with Spoolman
 - [Machine Profiles](Machine-Profiles): what a profile says about a model, and adding one
 - [Supported Machines](Supported-Machines): the 305 machines with a profile, by brand, with their firmware
@@ -46,10 +46,10 @@ Protocol notes stay beside the code: [printer protocols](https://github.com/Curi
 
 ## Current focus
 
-1. **Done:** printers (Prusa MINI on its own firmware; Marlin and Prusa 8-bit through the agent, printing files over USB), GRBL lasers through the agent with LaserFoundry (a jog pad, the job's origin), virtual machines of every profile
-2. **Done:** 305 machine profiles of 95 brands, most made from Marlin's examples, 37 from Klipper's printer configurations, and recognised from `M115`, chosen with a searchable picker: see [Supported Machines](Supported-Machines)
+1. **Done:** printers (Prusa MINI on its own firmware; Marlin and Prusa 8-bit through the agent, printing files over USB), GRBL lasers through the agent with LaserFoundry (a jog pad, the origin, loading and framing a job; tried on a real Ortur, no burning yet), virtual machines of every profile
+2. **Done:** 305 machine profiles of 95 brands, most made from Marlin's examples, 37 from Klipper's printer configurations, chosen with a searchable picker: see [Supported Machines](Supported-Machines)
 3. **Done:** files and jobs: G-code read for what the slicer wrote, printed on the machines it fits; the Files page sorted, filtered and cleaned up many at once
-4. **Done:** label printers: the DYMO LabelManager PnP over USB HID on macOS and Windows, a label editor with QR codes and barcodes
+4. **Done:** label printers: the DYMO LabelManager PnP over USB HID on macOS and Windows, the DYMO LabelWriter 450, a label editor with QR codes and barcodes
 5. **Done:** the app: a sidebar with your machines live, a machine list in even columns, ⌘K, saving without reloading; the agent's config file, versions and downloads
 6. **Done:** [materials](Materials), phase 1 of the [stock design](Design:-Consumables-and-Stock): spools and cassettes with codes and QR labels, locations, loading, a scan box for barcode scanners; 271 filaments from PrusaSlicer's profiles, found by typing, weighed with their spool taken off
 7. **Next:** the jobs counting stock down (phase 2), more profile sources (Klipper; PrusaSlicer's other vendors' printers, FFF and SLA), then smart plugs (Shelly, Tasmota) behind the [device tree](Design:-Devices-in-a-Tree)

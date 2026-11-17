@@ -1,22 +1,33 @@
-Label printers are a real maker tool, and almost always awkward because of their software. Maker Connect drives them itself: no vendor software, no driver.
+Label printers are a real maker tool, and almost always awkward because of their software. Maker Connect drives them itself: no vendor software, no driver. Each printer follows one reference, and the agent's port is checked against it.
 
 ## Supported
 
 | Printer | Connection | Status |
 |---|---|---|
-| DYMO LabelManager PnP | USB, through the agent | **Tried**: macOS and Windows, 12 mm tape |
+| DYMO LabelManager PnP (tape) | USB, through the agent, `--mode dymo-pnp` | **Tried**: macOS and Windows, 12 mm tape. Follows labelle |
+| DYMO LabelWriter 450 (die-cut labels) | USB, through the agent, `--mode labelwriter-450` | **Tried** on the real printer. Follows DYMO's CUPS driver 1.4.0, with DYMO Connect's catalogue |
 | Brother QL, PT; other DYMO families | | Next: from [thermal-label](https://thermal-label.github.io/)'s protocol notes |
 
 ## Setting up a DYMO LabelManager PnP
 
 1. Plug it in on the computer with the agent, switch it on. It shows up as a small USB stick ("LM PNP", DYMO's software for Windows): leave that alone, nothing needs installing or switching.
-2. Run the agent with `--kind label` (see [Getting Started](Getting-Started)). It finds the printer on USB by itself.
-3. Add it with its code; its profile (LabelManager PnP) is recognised.
+2. Run the agent with `--kind label --mode dymo-pnp` (see [Getting Started](Getting-Started)). It finds the printer on USB by itself.
+3. Add it with its code, and choose its profile (LabelManager PnP) under **Settings**.
 4. On its **Label** tab, under **Tape loaded**, choose the cassette that is in: its article number is on the cassette (`45013` is 12 mm black on white). The printer only tells whether a cassette is in, not which.
 
 ![A label printer's Overview: cassette, tape with its article number, battery and job](images/label-overview.png)
 
 The PnP has a battery and switches itself off after a while; it then shows as Disconnected and comes back when switched on. A battery that was flat for long may need some time on USB first.
+
+## Setting up a DYMO LabelWriter 450
+
+1. Plug it in on the computer with the agent, and switch it on. No driver is needed.
+2. Run the agent with `--kind label --mode labelwriter-450` (see [Getting Started](Getting-Started)).
+3. On Linux the agent needs access to the USB device, so a udev rule is needed, once. Without it the agent cannot open the printer.
+4. Add it with its code.
+5. It has its own **Label** page. Under the roll loaded, choose your roll from DYMO Connect's 57 rolls, by the number on the box (for example `S0722530`, which holds two labels side by side). The label is drawn at that roll's size.
+
+Labels print on the real printer.
 
 ## The label editor
 
