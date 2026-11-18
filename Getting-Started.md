@@ -13,7 +13,7 @@ From nothing to a machine on the website: the hub first, a virtual machine to tr
 
 ## 1. The hub
 
-One program, one SQLite file, the uploaded files beside it. It runs on your own network: a Pi, an old laptop, a NAS, your own machine to start with.
+One program, one SQLite file, the uploaded files beside it (with [Hub Core v2](Design:-Hub-Core-v2) the store moves to PostgreSQL). It runs on your own network: a Pi, an old laptop, a NAS, your own machine to start with.
 
 The easiest way: download the hub for that computer from the [releases](https://github.com/CuriousTimo/Maker-Connect/releases) (a `hub-v…` release), unpack it, and start it in its folder:
 

@@ -12,6 +12,7 @@
 - [Supported Machines](Supported-Machines)
 
 **Design**
+- [Hub Core v2](Design:-Hub-Core-v2)
 - [Devices in a Tree](Design:-Devices-in-a-Tree)
 - [Multi-Tenant Hub](Design:-Multi-Tenant-Hub)
 - [Consumables and Stock](Design:-Consumables-and-Stock)
