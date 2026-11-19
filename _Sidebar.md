@@ -12,6 +12,7 @@
 - [Supported Machines](Supported-Machines)
 
 **Design**
+- [House Style](Design:-House-Style)
 - [Hub Core v2](Design:-Hub-Core-v2)
 - [Devices in a Tree](Design:-Devices-in-a-Tree)
 - [Multi-Tenant Hub](Design:-Multi-Tenant-Hub)
