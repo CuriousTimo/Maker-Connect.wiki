@@ -52,6 +52,20 @@ These come from the lock's datasheet. A longer pulse burns out the coil.
 - **The switch is the truth.** "Locked" means the blue/white circuit is closed. After a pulse the firmware reports what the switch says, not what it asked for.
 - **At about 2 A per lock**, the power supply must cover every lock that can be pulsed at the same time.
 
+## Security and updates
+
+Because we build and manage the firmware ourselves, it can be kept tighter than ESPHome or Tasmota, if we do it right.
+
+- **Remote updates (OTA), only through the hub.** The controller fetches an update from the hub over its own outgoing, encrypted (TLS) connection, like the agent does. Nobody pushes firmware to it directly.
+- **Only our signed firmware runs.** Images are signed with our own key, like the hub and agent releases. ESP32 Secure Boot v2 makes the board start only signed firmware, also for someone with a cable on the board. Flash encryption keeps the Wi-Fi details and the hub key unreadable. Anti-rollback stops an older version being put back.
+- **A web page, read only, in the Maker Connect house style** (house colour `#93A682` with dark text on it). It shows the state: each lock open or shut, the firmware version, the link to the hub. It has no buttons, no settings and no secrets. Opening a lock and changing anything go through the hub, where the person's rights are checked.
+- **The safety limits are in the code.** The 0.5 s pulse and the 10 s cooldown cannot be changed by any setting or command.
+
+Before we start:
+- Secure Boot and flash encryption are switched on by eFuses, and that is **permanent**. A mistake bricks the board, so test it on one board first.
+- Secure Boot v2 needs ESP32 chip revision 3 or later. Check which ESP32 the KC868-A6 has when it arrives.
+- The controller itself must sit behind a lock: anyone who reaches the wires can put 12 V on a lock.
+
 ## Open questions
 
 - Who may open which locker, and how: a badge, the website, or both?
