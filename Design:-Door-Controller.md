@@ -20,7 +20,9 @@ Electronic lock with feedback, metal, 12 V DC. We have **4**.
 
 Shop: [Tinytronics: Electronic lock with feedback, metal, 12V DC](https://www.tinytronics.nl/en/mechanics-and-actuators/locks/electronic-lock-with-feedback-metal-12v-dc)
 
-<!-- photos: images/lock-xg07c-photo.jpg, images/lock-xg07c-drawing.jpg -->
+![SARY XG-07C-12V lock](images/lock-xg07c-photo.png)
+
+![Dimensions in mm](images/lock-xg07c-drawing.png)
 
 How it works:
 - **Opening:** 12 V on the **red and black** wires (polarity does not matter). The solenoid releases the hook, which springs out.
