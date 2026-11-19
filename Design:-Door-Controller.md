@@ -12,11 +12,13 @@ Lockers and doors are **access** (getting in), not machine **permissions** (who 
 
 An ESP32 board with relays and inputs, ordered 2026-11-19 and not yet arrived. Its exact relay and input ratings are checked when it is in hand.
 
-Plan: one relay per lock (opens it), one input per lock (reads its switch).
+Plan for the lockers: one relay per locker lock (opens it), one input per locker lock (reads its switch).
 
-### The lock: SARY XG-07C-12V
+### The locker lock: SARY XG-07C-12V
 
-Electronic lock with feedback, metal, 12 V DC. We have **4**.
+**For the lockers only.** A small cabinet lock: one per locker door. Room and building doors get their own locks, chosen later.
+
+Electronic lock with feedback, metal, 12 V DC. We have **4**, for 4 lockers.
 
 Shop: [Tinytronics: Electronic lock with feedback, metal, 12V DC](https://www.tinytronics.nl/en/mechanics-and-actuators/locks/electronic-lock-with-feedback-metal-12v-dc)
 
@@ -43,9 +45,9 @@ How it works:
 | Operating range | −20 to 40 °C, 5–90 % RH |
 | In the box | the lock and its hook |
 
-## Rules the firmware must keep
+## Rules the firmware must keep for the locker lock
 
-These come from the lock's datasheet. A longer pulse burns out the coil.
+These come from the XG-07C's datasheet. Other locks get their own limits from their own datasheet. A longer pulse burns out the coil.
 
 - **Opening is a pulse of at most 0.5 s.** The firmware enforces this itself. No setting, command or bug may hold a relay on longer.
 - **At least 10 s between two pulses of the same lock.** An open request inside that time waits or is refused with a reason. It is never sent through.
