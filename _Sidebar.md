@@ -18,6 +18,7 @@
 - [Consumables and Stock](Design:-Consumables-and-Stock)
 - [Print Farm](Design:-Print-Farm)
 - [Door Access](Design:-Door-Access)
+- [Door Controller](Design:-Door-Controller)
 - [The Website](Design:-The-Website)
 - [Roadmap](Roadmap)
 

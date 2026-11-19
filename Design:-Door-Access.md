@@ -2,6 +2,8 @@
 
 Access means **getting in**: doors with locks, door sensors, RFID badges. It is separate from machine **permissions** (who may use which machine). They look alike, a person × a thing × a time, but serve different purposes: being in the building is not the same as being allowed on the laser.
 
+> **2026-11-19:** the hardware gets our own firmware, not ESPHome or Tasmota: see [Door Controller](Design:-Door-Controller).
+
 ## The plan: Home Assistant does the hardware
 
 At first, Home Assistant handles the hardware:
