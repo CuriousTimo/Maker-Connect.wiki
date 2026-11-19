@@ -61,6 +61,8 @@ Because we build and manage the firmware ourselves, it can be kept tighter than 
 - **A web page, read only, in the Maker Connect house style** (house colour `#93A682` with dark text on it). It shows the state: each lock open or shut, the firmware version, the link to the hub. It has no buttons, no settings and no secrets. Opening a lock and changing anything go through the hub, where the person's rights are checked.
 - **The safety limits are in the code.** The 0.5 s pulse and the 10 s cooldown cannot be changed by any setting or command.
 
+**Secure Boot and flash encryption are optional during development.** A board without them runs any firmware and its flash can be read, so the user is warned clearly: on the controller's own page, in the hub next to the device, and in the setup steps. The warning says what is not protected and how to switch it on.
+
 Before we start:
 - Secure Boot and flash encryption are switched on by eFuses, and that is **permanent**. A mistake bricks the board, so test it on one board first.
 - Secure Boot v2 needs ESP32 chip revision 3 or later. Check which ESP32 the KC868-A6 has when it arrives.
