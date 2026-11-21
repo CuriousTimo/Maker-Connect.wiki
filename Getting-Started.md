@@ -25,7 +25,7 @@ The database (PostgreSQL 17, TimescaleDB's image), its roles and the nightly dum
 
 ## 2. Add a machine
 
-![Add machine: what are you adding, then the code it shows](images/add-machine.png)
+![Add machine: a tab per kind (built-in Connect, a machine on USB, a network camera), the settings file for the printer, the code it shows, then who may use it](images/add-machine.png)
 
 Click the **＋ next to "Machines"**. It asks what you are adding:
 
