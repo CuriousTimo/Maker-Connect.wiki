@@ -52,6 +52,7 @@ These come from the XG-07C's datasheet. Other locks get their own limits from th
 - **Opening is a pulse of at most 0.5 s.** The firmware enforces this itself. No setting, command or bug may hold a relay on longer.
 - **At least 10 s between two pulses of the same lock.** An open request inside that time waits or is refused with a reason. It is never sent through.
 - **The switch is the truth.** "Locked" means the blue/white circuit is closed. After a pulse the firmware reports what the switch says, not what it asked for.
+- **Doors without a switch** exist too. The board cannot tell a missing switch from an open door, so it reports what the input reads. In the hub you set per lock whether a switch is fitted; the names of the doors, their room and who may open them are set in the hub too. The board itself has no settings beyond Wi-Fi and the hub's address.
 - **At about 2 A per lock**, the power supply must cover every lock that can be pulsed at the same time.
 
 ## Security and updates
