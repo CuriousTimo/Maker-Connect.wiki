@@ -40,7 +40,7 @@ flowchart LR
 
 ### Locations
 
-A tree like the [device tree](Design:-Devices-in-a-Tree): room → cabinet → shelf → box. Every location gets a **QR label** too. A **machine** is a location: *loaded in*. A dry box with a sensor is a device and a location at once.
+A tree like the [device tree](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Devices-in-a-Tree): room → cabinet → shelf → box. Every location gets a **QR label** too. A **machine** is a location: *loaded in*. A dry box with a sensor is a device and a location at once.
 
 ## The ledger: every change is a movement
 
@@ -96,11 +96,11 @@ A kitchen scale per space, connected: an ESP32 with an HX711 load cell, a USB or
 ## Costs and use
 
 - A **price** per item (or per material), so a job's material cost is known: grams × price per gram; label tape per metre.
-- Use per member and per machine over a period, for a space that charges for material, alongside the energy per job from the [plugs](Design:-Devices-in-a-Tree).
+- Use per member and per machine over a period, for a space that charges for material, alongside the energy per job from the [plugs](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Devices-in-a-Tree).
 
 ## In a multi-tenant hub
 
-Materials of the shared catalogue are shared; a space's own materials, items, locations and movements belong to the space (see [Multi-Tenant Hub](Design:-Multi-Tenant-Hub)). Stock events go over the same bus (`t.<tenant>.stock.*`), so a job's end moves stock in a worker, not in the request.
+Materials of the shared catalogue are shared; a space's own materials, items, locations and movements belong to the space (see [Multi-Tenant Hub](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Multi-Tenant-Hub)). Stock events go over the same bus (`t.<tenant>.stock.*`), so a job's end moves stock in a worker, not in the request.
 
 ## Order of work
 

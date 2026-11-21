@@ -2,7 +2,7 @@
 
 Access means **getting in**: doors with locks, door sensors, RFID badges. It is separate from machine **permissions** (who may use which machine). They look alike, a person × a thing × a time, but serve different purposes: being in the building is not the same as being allowed on the laser.
 
-> **2026-11-19:** the hardware gets our own firmware, not ESPHome or Tasmota: see [Door Controller](Design:-Door-Controller).
+> **2026-11-19:** the hardware gets our own firmware, not ESPHome or Tasmota: see [Door Controller](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Door-Controller).
 
 ## The plan: Home Assistant does the hardware
 
@@ -35,4 +35,4 @@ When the server cannot be reached, Home Assistant goes on with the last list of 
 - Later, without Home Assistant: an ESP32 reader that asks Maker Connect directly.
 - A badge for machines too: tap to start a job, or to unlock a laser's power. That would join access and permissions at the machine.
 
-Related: [Multi-Tenant Hub](Design:-Multi-Tenant-Hub) (roles, machine permissions), [Roadmap](Roadmap).
+Related: [Multi-Tenant Hub](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Multi-Tenant-Hub) (roles, machine permissions), [Roadmap](Roadmap).

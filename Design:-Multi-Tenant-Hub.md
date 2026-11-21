@@ -88,7 +88,7 @@ The seams that let one codebase be both:
 
 | Seam | Self-hosted (today) | Online service |
 |---|---|---|
-| **Store** | PostgreSQL with TimescaleDB and row-level security ([Hub Core v2](Design:-Hub-Core-v2); SQLite until step 2) | The same, larger |
+| **Store** | PostgreSQL with TimescaleDB and row-level security ([Hub Core v2](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Hub-Core-v2); SQLite until step 2) | The same, larger |
 | **Bus** | In the process (a broadcast channel) | NATS JetStream, an account per tenant |
 | **Files** | A folder beside the database | Object storage (S3, MinIO) |
 | **Login** | None (or one local user) | OpenID Connect, memberships, permissions |
@@ -103,7 +103,7 @@ The seams that let one codebase be both:
 - Keep **no state in a server** that the next request needs, apart from the store and the bus (today's in-memory command list and temperature history are the exceptions to move).
 - Keep the agent protocol **versioned** (already so), so a WebSocket transport can come beside polling.
 
-**Moved forward:** PostgreSQL with row-level security, commands kept as records and one event stream are part of [Hub Core v2](Design:-Hub-Core-v2).
+**Moved forward:** PostgreSQL with row-level security, commands kept as records and one event stream are part of [Hub Core v2](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Hub-Core-v2).
 
 **Later (when there is a service to run):** NATS, object storage, login and permissions, gateways, billing.
 

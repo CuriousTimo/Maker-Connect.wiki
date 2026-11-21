@@ -5,22 +5,21 @@ Maker Connect is one place for all of a maker's machines: 3D printers, lasers, l
 ```mermaid
 flowchart LR
     subgraph Space["A makerspace"]
-        P1["Prusa MINI<br/>(its own firmware)"]
-        subgraph PC["Windows laptop"]
-            A1["agent"] --- D["DYMO<br/>LabelManager"]
-        end
+        P1["Prusa MINI<br/>(built-in Connect)"]
         subgraph Pi["Raspberry Pi"]
-            A2["agent"] --- L["GRBL laser"]
-            A2 --- M["MK3S on USB"]
+            A["agent"] --- D["DYMO<br/>LabelManager PnP"]
+            A --- W["DYMO<br/>LabelWriter 450"]
+            A --- M["Marlin printer<br/>on USB"]
         end
+        K["Network camera<br/>(RTSP, ONVIF)"]
     end
     P1 -->|"Prusa Connect"| C["Maker Connect hub<br/>website · API · files"]
-    A1 -->|"HTTPS"| C
-    A2 -->|"HTTPS"| C
+    A -->|"Prusa Connect protocol"| C
+    C -->|"RTSP"| K
     U["Browser"] <-->|"live pages"| C
 ```
 
-![The machines of a space, grouped by kind and in the same columns: three printers, one printing a cube, a laser and a DYMO label printer](images/machines.png)
+![The machines of a space, grouped by kind: an AtomX MK3 on the agent, a Prusa MINI on built-in Connect, and two DYMO label printers](images/machines.png)
 
 Every device follows one reference, proved by audits (see [docs/audits](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/audits/README.md)). The [README](https://github.com/CuriousTimo/Maker-Connect#readme) says what works today, with screenshots. This wiki holds the guides and the designs.
 
@@ -37,10 +36,10 @@ Every device follows one reference, proved by audits (see [docs/audits](https://
 
 ## Design documents
 
-- [Hub Core v2](Design:-Hub-Core-v2): **accepted 2026-11-18; steps 1, 2 and the agent link built**. Every machine a device that says what it can do; commands as records; one event stream; permissions as actions within a Space; Postgres with TimescaleDB; API first, with Prusa Connect's REST paths for 3D printers
-- [Devices in a Tree](Design:-Devices-in-a-Tree): devices behind a plug's channel, and reached through an agent or a broker. **In the store, not yet on screen**
-- [Multi-Tenant Hub](Design:-Multi-Tenant-Hub): **design draft**. Thousands of devices and users, makerspaces that never see each other's data, permissions per device, several hub servers sharing the load over a pub/sub backbone
-- [Consumables and Stock](Design:-Consumables-and-Stock): **phase 1 built** (the [Materials](Materials) page). Filament, tapes and sheets as items with a QR label, loaded into machines, used up by jobs, counted per location, reordered in time; barcode scanners and a scale
+- [Hub Core v2](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Hub-Core-v2): **accepted 2026-11-18; steps 1, 2 and the agent link built**. Every machine a device that says what it can do; commands as records; one event stream; permissions as actions within a Space; Postgres with TimescaleDB; API first, with Prusa Connect's REST paths for 3D printers
+- [Devices in a Tree](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Devices-in-a-Tree): devices behind a plug's channel, and reached through an agent or a broker. **In the store, not yet on screen**
+- [Multi-Tenant Hub](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Multi-Tenant-Hub): **design draft**. Thousands of devices and users, makerspaces that never see each other's data, permissions per device, several hub servers sharing the load over a pub/sub backbone
+- [Consumables and Stock](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Consumables-and-Stock): **phase 1 built** (the [Materials](Materials) page). Filament, tapes and sheets as items with a QR label, loaded into machines, used up by jobs, counted per location, reordered in time; barcode scanners and a scale
 - [Roadmap](Roadmap): what else to connect
 
 Protocol notes stay beside the code: [printer protocols](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/archive/printer-protocols.md), [the printer side of Prusa Connect](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/archive/prusa-connect-protocol.md), [tools and drivers](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/api/integrations.md) (LaserFoundry for lasers, thermal-label for label printers).

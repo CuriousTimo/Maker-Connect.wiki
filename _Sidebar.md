@@ -13,15 +13,15 @@
 - [Supported Machines](Supported-Machines)
 
 **Design**
-- [House Style](Design:-House-Style)
-- [Hub Core v2](Design:-Hub-Core-v2)
-- [Devices in a Tree](Design:-Devices-in-a-Tree)
-- [Multi-Tenant Hub](Design:-Multi-Tenant-Hub)
-- [Consumables and Stock](Design:-Consumables-and-Stock)
-- [Print Farm](Design:-Print-Farm)
-- [Door Access](Design:-Door-Access)
-- [Door Controller](Design:-Door-Controller)
-- [The Website](Design:-The-Website)
+- [House Style](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-House-Style)
+- [Hub Core v2](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Hub-Core-v2)
+- [Devices in a Tree](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Devices-in-a-Tree)
+- [Multi-Tenant Hub](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Multi-Tenant-Hub)
+- [Consumables and Stock](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Consumables-and-Stock)
+- [Print Farm](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Print-Farm)
+- [Door Access](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Door-Access)
+- [Door Controller](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Door-Controller)
+- [The Website](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-The-Website)
 - [Roadmap](Roadmap)
 
 **Code**

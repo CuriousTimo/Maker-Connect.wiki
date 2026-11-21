@@ -12,7 +12,7 @@ is still design.
 It builds on what is there:
 - jobs per machine, with "taken" (the print is off the bed)
 - [Materials](Materials) (which spool is loaded in which machine)
-- organisations, spaces and roles ([Multi-Tenant Hub](Design:-Multi-Tenant-Hub))
+- organisations, spaces and roles ([Multi-Tenant Hub](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Multi-Tenant-Hub))
 - label printers, with codes to scan
 
 Today each machine has its own jobs. Someone picks a file and a machine, and that is all. A
@@ -197,7 +197,7 @@ right: never half a plate.
     show what each needs. PrusaLink was set aside as "a local option", and can come back as
     a bridge in the agent.
 
-How it should look (the Now page, the fleet list, a machine's page, the queue): [The Website](Design:-The-Website).
+How it should look (the Now page, the fleet list, a machine's page, the queue): [The Website](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-The-Website).
 
 ## Order of work
 

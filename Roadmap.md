@@ -14,7 +14,7 @@ Where an idea comes from another project, it says so: ideas only, built our own 
 ## Definitely
 
 **Hub Core v2** (user, 2026-11-18)
-- The hub's core rebuilt in seven steps: see [Hub Core v2](Design:-Hub-Core-v2). It comes first; the items below build on it.
+- The hub's core rebuilt in seven steps: see [Hub Core v2](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Hub-Core-v2). It comes first; the items below build on it.
 
 **Materials, phase 2: jobs counting stock down**
 - **Job history with costs** (from OctoFarm): per job the machine, file, start, end, time, how it ended (done, cancelled, failed) with a reason and a note ("bed adhesion again"), the spool and what it used (m and g), the **material cost** and the **machine cost** (watts × hours × the price of power, plus wear: purchase price over lifetime, and upkeep). Totals on top: longest job, the file printed most, use and cost per machine.
@@ -26,17 +26,17 @@ Where an idea comes from another project, it says so: ideas only, built our own 
 - **PPE before use**: a switch per space (Space → General), off at home and on for a makerspace. Each machine has a list (a laser: laser safety glasses; a CNC: safety glasses and hearing protection). Before using a machine, someone ticks each item off, and that holds for 12 hours. Starting, resuming, framing and commands wait for it; stopping, pausing and switching off never do.
 
 **Access**
-- Getting in, through doors with locks and an RFID or NFC badge per member. Home Assistant does the hardware at first: see [Door Access](Design:-Door-Access). A machine switched on (relay or plug) only after a badge.
+- Getting in, through doors with locks and an RFID or NFC badge per member. Home Assistant does the hardware at first: see [Door Access](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Door-Access). A machine switched on (relay or plug) only after a badge.
 
 **Machines**
 - **More of the Prusa range**: XL tool heads, the Core One's chamber, MMU3, cancel object.
-- **Print farm, the rest**: what is still design in [Print Farm](Design:-Print-Farm), and trying what is built on real printers.
+- **Print farm, the rest**: what is still design in [Print Farm](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Print-Farm), and trying what is built on real printers.
 
 ## Likely
 
 **Bookings** (user, 2026-11-06)
 - Members book a machine for a time slot. Permissions decide who may book what.
-- This touches the queues: a booked machine gets no plates from the dispatcher during the booking, and the schedule ([Print Farm](Design:-Print-Farm), 19) shows bookings and jobs together, so a long print does not run into someone's slot.
+- This touches the queues: a booked machine gets no plates from the dispatcher during the booking, and the schedule ([Print Farm](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Print-Farm), 19) shows bookings and jobs together, so a long print does not run into someone's slot.
 - With bookings come:
   - **A machine out of use tells its bookings** (from a Fabman forum request): taking a machine out of use offers to notify everyone with a booking in a chosen window (today, the next two days, the week).
   - **A gap between bookings**, for cooling down or cleaning, and **a minimum notice** before a booking (from Coworks).
@@ -47,7 +47,7 @@ Where an idea comes from another project, it says so: ideas only, built our own 
 
 **Power, and devices behind it**
 - **Smart plugs and power meters**: Shelly (Gen2+ RPC over HTTP, WebSocket and MQTT), Tasmota (MQTT, HTTP). Switch and measure anything with a plug; the base for most of what follows.
-- **Devices behind a plug**: one or more devices hang behind a plug's channel (a printer, a power strip with a dryer and a lamp). The plug's state explains theirs ("off at the plug", not "disconnected"), a device can be switched on from its own page, and the plug's energy counts for them. See [Devices in a Tree](Design:-Devices-in-a-Tree).
+- **Devices behind a plug**: one or more devices hang behind a plug's channel (a printer, a power strip with a dryer and a lamp). The plug's state explains theirs ("off at the plug", not "disconnected"), a device can be switched on from its own page, and the plug's energy counts for them. See [Devices in a Tree](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Devices-in-a-Tree).
 - **Rules between devices**: the fume extractor on while the laser runs and two minutes after; the dryer on before a planned print; a printer off once it is done and cooled down; the laser's power off when its flame sensor fires.
 
 **Machines**
@@ -58,7 +58,7 @@ Where an idea comes from another project, it says so: ideas only, built our own 
 - **A label for every finished print** (for print farms): when a print ends, a label printer chosen for those machines (a bigger one, such as a DYMO LabelWriter 450) prints a label for the part: when it started and ended, the job or order, the file name, the printer, the filament type, and a QR code that opens everything about the print, its job and its order. The label's layout comes from the label designer. Needs the LabelWriter family first (above).
 
 **Stock**
-- **Sheets and resin** as consumables: see [Consumables and Stock](Design:-Consumables-and-Stock).
+- **Sheets and resin** as consumables: see [Consumables and Stock](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Consumables-and-Stock).
 - **A reorder point** per material, with a notice when stock runs low (from MakerOps).
 - **Still from Spoolman**: labels on paper (A4 sheets with presets, many spools at once; with the label designer), automatic daily backups, other languages.
 
@@ -83,18 +83,18 @@ Where an idea comes from another project, it says so: ideas only, built our own 
   - A manager there approves it and assigns it to a machine. Or refuses it, with a reason.
   - Nothing starts unattended: a request never goes straight to a machine at a place where nobody expects it.
   - The requester follows the status (asked, approved, printing, ready to collect or to send) and gets the result.
-  - This builds on organisations and spaces ([Multi-Tenant Hub](Design:-Multi-Tenant-Hub)) and on projects ([Print Farm](Design:-Print-Farm)).
+  - This builds on organisations and spaces ([Multi-Tenant Hub](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Multi-Tenant-Hub)) and on projects ([Print Farm](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Print-Farm)).
 - **What runs now**, in one strip (from OctoFarm): every running job sorted by time left, with when it ends; in the top bar or on a kiosk page.
 - **Status displays**: a kiosk page (a Pi with a screen, an old tablet) with what runs where and how long it still takes.
 
 **The website**
-- Login, users and rights: see [Multi-Tenant Hub](Design:-Multi-Tenant-Hub).
+- Login, users and rights: see [Multi-Tenant Hub](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Multi-Tenant-Hub).
 - **Files**: filters on material and layer height; labels made in the editor cleaning themselves up after a while, unless kept.
 
 ## Maybe
 
 **Machines**
-- **Bambu Lab** printers (MQTT in LAN mode), as a bridge: see [Print Farm](Design:-Print-Farm), 22.
+- **Bambu Lab** printers (MQTT in LAN mode), as a bridge: see [Print Farm](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Print-Farm), 22.
 - **Resin printers** (Elegoo's SDCP on the network), wash and cure stations.
 - **Cutting plotters** (Graphtec/Silhouette GPGL, Roland HPGL).
 - **Filament dryers** and **fume extractors**: mostly through a plug; dryers with their own Wi-Fi (temperature, humidity, time left) where they have an open protocol.
@@ -131,7 +131,7 @@ Where an idea comes from another project, it says so: ideas only, built our own 
 ## Possible
 
 - **Events** (from Coworks): public or members only, guests tied to the member who invited them, a waiting list. Comes after bookings.
-- **PrusaLink as a way in** (user, 2026-11-08: a future list; our own agent did this before its restart (2026-11-13); its MK3 port of PrusaLink is parked: the MK3 comes over Buddy's 6.4+ protocol, see [Hub Core v2](Design:-Hub-Core-v2)): an MK3 behind PrusaLink pointed at the hub as its Connect. It needs its file tree from `INFO`, files sent with `START_CONNECT_DOWNLOAD` (`/p/teams/<team>/files/<hash>/raw`) and its cameras (`/p/camera`, `/c/snapshot`); see `docs/prusa-connect-protocol.md`.
+- **PrusaLink as a way in** (user, 2026-11-08: a future list; our own agent did this before its restart (2026-11-13); its MK3 port of PrusaLink is parked: the MK3 comes over Buddy's 6.4+ protocol, see [Hub Core v2](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Hub-Core-v2)): an MK3 behind PrusaLink pointed at the hub as its Connect. It needs its file tree from `INFO`, files sent with `START_CONNECT_DOWNLOAD` (`/p/teams/<team>/files/<hash>/raw`) and its cameras (`/p/camera`, `/c/snapshot`); see `docs/prusa-connect-protocol.md`.
 - **Soldering irons** with telemetry: Pinecil (Bluetooth LE).
 - **Embroidery machines.**
 - Small **ESP32 displays** reading the live events.
@@ -144,7 +144,7 @@ Where an idea comes from another project, it says so: ideas only, built our own 
 - **Permissions** (2026-11-06): who may use which machine, per machine or per machine group, as use or operate, until a date. A matrix of people and groups, under Space → Members. For everyone, owners included: managing is not using. Whoever adds a machine may operate it.
 - **Materials**, compatible with [Spoolman](https://github.com/Donkie/Spoolman) (see [Materials](Materials)): QR labels, a barcode scanner and the camera, NFC tags, SpoolmanDB, jobs counting off; locations with dry boxes and their slots, a board with the machines on top, what fits where; duplicating a spool or a filament. The loaded spool on the machine's card: "S-0007 · Galaxy Black · 412 g left".
 - **Label printers**: the DYMO LabelManager PnP.
-- **Print farm, partly**: see [Print Farm](Design:-Print-Farm) for the list, upkeep on printing hours among it.
+- **Print farm, partly**: see [Print Farm](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Print-Farm) for the list, upkeep on printing hours among it.
 - From OctoFarm: **cool enough to take** (a finished print shown cooling, then waiting to be taken), **a machine out of use** with why, **speed and flow** set from Control.
 - **Files**: filters by type and machine, a list view with fixed columns, the storage as a bar, many removed at once.
 

@@ -28,6 +28,8 @@ It needs nothing else on the command line: everything is set on its page.
 
 Open `http://<that computer>:8470` in a browser.
 
+![The agent's page: this agent connected to the hub, a card per device (DYMO LabelManager PnP, LabelWriter 450, Marlin printer) with its link, Turn off and Reset registration, and the hub's address](images/agent.png)
+
 - **Hub**: the hub's address and port (`192.168.1.20`, `8460`), and TLS if the hub is behind HTTPS. Every device on this agent uses this hub.
 - **One card per device**: switch its module **on** for a device that is plugged in. It then registers with the hub and shows a **code**. On the hub, open **Add machine** (the ＋ next to "Machines"), choose *A machine on USB*, and enter that code. From then on the card shows the link's state.
 - **A Marlin printer**: choose its **serial port** and baud rate, and press **Connect**. The agent remembers the USB device behind the port, so it finds the printer again when the port's name changes after a replug.

@@ -5,7 +5,7 @@ logical and clean. Compared, side by side, with:
 - Prusa Connect Farm's printer list and printer page
 - Prusa Connect's queue
 
-Ideas only. The work this serves is on [Print Farm](Design:-Print-Farm).
+Ideas only. The work this serves is on [Print Farm](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Print-Farm).
 
 ## Principles
 

@@ -77,8 +77,8 @@ Every command is written down before it is sent: who asked, what, with which arg
 - Today's levels (view, use, operate, manage) stay as **presets** in the Space's permissions page.
 - **Damaging actions** (raw G-code, starting a laser, a firmware update) are never part of a preset: they are given by name, to a person, on a device. Owning a Space is not the same as having had the laser course.
 - Lists, counts and the event stream only ever contain what you may see, filtered in the database.
-- Spaces are kept apart twice: by the hub's own queries, and by the database itself (row-level security), so a forgotten filter still shows nothing of another Space. See [Multi-Tenant Hub](Design:-Multi-Tenant-Hub).
-- [Door access](Design:-Door-Access) stays separate: a door badge never gives machine permissions, and machine permissions never open doors.
+- Spaces are kept apart twice: by the hub's own queries, and by the database itself (row-level security), so a forgotten filter still shows nothing of another Space. See [Multi-Tenant Hub](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Multi-Tenant-Hub).
+- [Door access](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Door-Access) stays separate: a door badge never gives machine permissions, and machine permissions never open doors.
 
 ## 7. Storage: Postgres with TimescaleDB
 

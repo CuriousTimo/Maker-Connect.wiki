@@ -45,4 +45,4 @@ Contrast on a translucent layer is measured against the lightest and the darkest
 
 ![House style, dark](images/house-style-dark.png)
 
-Also in use: the [Door Controller](Design:-Door-Controller) status page.
+Also in use: the [Door Controller](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Door-Controller) status page.
