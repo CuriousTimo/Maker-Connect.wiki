@@ -1,4 +1,4 @@
-**Status:** idea (2026-11-19). Hardware ordered, nothing built yet.
+**Status:** design (2026-11-21). Hardware ordered. The firmware's logic is built and tested on a computer (issue #121); the ESP32 part is not built yet.
 
 A general **door controller**: our own firmware on a small relay board that opens locks and reports whether they are shut. Its first use is a **locker** function: a few small cabinet doors, each with its own lock. Later the same firmware can drive other doors.
 
@@ -60,13 +60,20 @@ Because we build and manage the firmware ourselves, it can be kept tighter than 
 
 - **Remote updates (OTA), only through the hub.** The controller fetches an update from the hub over its own outgoing, encrypted (TLS) connection, like the agent does. Nobody pushes firmware to it directly.
 - **Only our signed firmware runs.** Images are signed with our own key, like the hub and agent releases. ESP32 Secure Boot v2 makes the board start only signed firmware, also for someone with a cable on the board. Flash encryption keeps the Wi-Fi details and the hub key unreadable. Anti-rollback stops an older version being put back.
-- **A web page, read only, in the Maker Connect house style** (house colour `#93A682` with dark text on it). It shows the state: each lock open or shut, the firmware version, the link to the hub. It has no buttons, no settings and no secrets. Opening a lock and changing anything go through the hub, where the person's rights are checked.
+- **A web page, read only, in the Maker Connect house style** (house colour `#93A682` with dark text on it). It shows the state: each lock open or shut, the firmware version, the link to the hub. Once set up, it has no buttons, no settings and no secrets. Opening a lock and changing anything go through the hub, where the person's rights are checked.
   Mockup of the status page (example data; development board, so the warning shows):
 
   ![Status page on a desktop](images/door-controller-status-desktop.png)
 
   ![Status page on a phone](images/door-controller-status-phone.png)
 
+- **Setting up an empty board.** A new board, or one put back to empty, has no Wi-Fi yet and no screen. It then opens its own Wi-Fi hotspot, `Maker-Door-XXXX` (the last digits of its serial number), protected by a password printed on a sticker on the board. Connect a phone to it and a setup page opens:
+  1. Fill in the Wi-Fi network, its password, and the hub's address. The board saves them and joins the network.
+  2. The board registers with the hub. The page shows a **code**; type it into the hub, as for a Prusa printer. If the hub cannot be reached, the board tries again after a minute with a new code.
+  3. After that the hotspot is off. The page is reachable on the network at `door-xxxx.local`, read only, as described above.
+
+  The setup page is the only page with fields, and only an empty board shows it, on its own hotspot.
+- **Back to empty only by hand.** The Wi-Fi and the link to the hub are erased only with a button on the board itself, never over the network. So nobody on the network can move the board to another hub. Which button is chosen when the board is in hand.
 - **The safety limits are in the code.** The 0.5 s pulse and the 10 s cooldown cannot be changed by any setting or command.
 
 **Secure Boot and flash encryption are optional during development.** A board without them runs any firmware and its flash can be read, so the user is warned clearly: on the controller's own page, in the hub next to the device, and in the setup steps. The warning says what is not protected and how to switch it on.
@@ -79,6 +86,9 @@ Before we start:
 ## Open questions
 
 - Who may open which locker, and how: a badge, the website, or both?
-- What does the controller do when the hub cannot be reached?
-- How does the controller talk to the hub: like the agent, or its own link?
+- Which button on the KC868-A6 puts the board back to empty (check when the board is in hand).
+
+Answered:
+- **When the hub cannot be reached**, no lock opens: a lock opens only on an open command from the hub, and a command that arrives too late is refused.
+- **How it talks to the hub:** itself, with the same Prusa Connect protocol as a Prusa printer (registration by code, then one WebSocket). See issue #121.
 - How many locks may pulse at once, and so how big is the power supply?
