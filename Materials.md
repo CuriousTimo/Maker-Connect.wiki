@@ -1,48 +1,36 @@
 The **Materials** page (in the sidebar) keeps every spool and cassette the space has: what is left, where it is, what is loaded in which machine. It is built on [Spoolman](https://github.com/Donkie/Spoolman)'s model (vendors, filaments, spools) and speaks its API, so what works with a Spoolman works with Maker Connect: Moonraker, OctoPrint's Spoolman plugin, Mainsail, Fluidd, and scales such as SpoolmanScale. See [Spoolman](#spoolman-compatible) below.
 
-![The library: spools grouped by filament, what is left of each, and the chosen spool in the inspector beside it](images/materials.png)
+![Materials, the Filament tab: each filament with its colour, brand, type, its spools and what is left, which spool is on a printer and where each is](images/materials.png)
 
-## The library
+## The list
 
-On the left, the spools **grouped** by filament (or by vendor, location, material, or not at all), each with what is left as a bar and in grams, its location or what it is loaded in. A group shows the total and how many spools, and *low* in red when there are fewer than you keep; a group folds shut. **Search** narrows it (a name, a colour such as *orange*, a location, a lot, `S-0007`); **+ Filter** by material, vendor or location; **Sort** by name, what is left, last used or newest; **Used up** shows the archived ones too.
+The tabs split the stock by kind: **Filament**, **Tapes**, **Label rolls**, **Laser materials**, and **Locations** (the board, below). Above them, what is in stock in all, how many are on a printer, and what is *below its minimum*.
 
-On the right, the **inspector** for what you click:
+Each filament is a row with its colour, brand, type, its spools and what is left of them; below it, each spool by its code (`S-0004`) with what is left and where it is (*RepBox v2.5 → Prusa MINI* when it runs from a dry box into a printer). **Search** (or scan) narrows it, the chips filter (*On a printer*, *Low*, a material, a brand, a location), **+ Filter** adds more, **Sort** and **Group** order it, **Used up** shows the archived ones too. On a row, **+ Spool** adds a spool of that filament and **Assign…** puts one somewhere.
 
-- **A spool**: what is left of what it came with, and its actions:
-  - **Adjust weight**: *Weigh* it (type what the scale says, with its spool: the empty spool is taken off, from the spool, its filament or its vendor), or take off what was *Used*.
-  - **Print label** on your label printer.
-  - **Duplicate**: a new, full spool like this one (same filament, weights, price, lot, location and your fields), as when a second one of the same arrives. It is not loaded and not in a slot: those stay with the original.
-  - **Archive** when it is used up (and back again).
+## Adding stock
 
-  Below, its **Location**, its **Slot** in a dry box and the machine it is **Loaded in**, and its details (lot, weights, price, dates, a note, your own fields): they save as you change them. Its **NFC tags**, and its **history**: every weighing, move, load and job, with when.
-- **A filament** (click its group): its name, vendor, material, colour and colour name, diameter, density, what one spool holds, the empty spool, temperatures, how many to keep at least, its article number or EAN. *Add spools of it*, or **Duplicate** it: a new filament with the same settings, to change only its colour or name (it is your own from then on, not SpoolmanDB's).
-- **A vendor**: its name and the weight of its empty spools, and its filaments.
+![Add stock: "prusament pla galaxy" typed, your own Prusament PLA Galaxy Black on top, SpoolmanDB's Prusament Galaxy filaments below](images/materials-add.png)
 
-On a phone the inspector slides up from below.
-
-## Adding spools
-
-![Add spools: "prusament pla galaxy" typed, SpoolmanDB's Prusament Galaxy filaments found](images/materials-add.png)
-
-**Add spools**, then type what it is: your own filaments, your label printers' tapes, and **SpoolmanDB** (thousands of filaments of their makers, with their colours, weights, empty spools and temperatures) are searched at once. Pick one, then how many, where, what each holds, the empty spool, the lot and the price: each becomes a spool with its number (`S-0012`). Not found? **Make a new filament**: a vendor (an existing one or a new one), a material (picking one from SpoolmanDB's list fills in its density and temperatures), its colour.
+**Add stock**, then type what it is: your own filaments, your label printers' tapes, and **SpoolmanDB** (thousands of filaments of their makers, with their colours, weights, empty spools and temperatures) are searched at once. Pick one, then how many, where, what each holds, the empty spool, the lot and the price: each becomes a spool with its number (`S-0012`). Not found? **Make a new filament**: a vendor (an existing one or a new one), a material (picking one from SpoolmanDB's list fills in its density and temperatures), its colour.
 
 ## Locations, dry boxes, and the board
 
-![The board: the 3D printers and the label printer on top with what each has loaded, below the locations: a cabinet with tapes, a RepBox dry box with its six slots, and spools without a location](images/materials-board.png)
+![The Locations tab: the 3D printers and label printers on top with what each has loaded, below the locations: a cabinet with two DYMO tapes, a RepBox dry box with its slots, and a spool without a location](images/materials-board.png)
 
-**Locations** shows the board. On top, the **machines grouped by kind** (3D printers, label printers), each with the spool or cassette loaded in it; this strip stays in view as you scroll. Below, a column per **location** (a shelf, a cabinet, a dry box: each with a code such as `L-0003`) and one for spools without a location. **Drag** a spool onto a location, a slot or a machine, or tap it and then where it goes.
+The **Locations** tab shows the board. On top, the **machines grouped by kind** (3D printers, label printers), each with the spool or cassette loaded in it; this strip stays in view as you scroll. Below, a column per **location** (a shelf, a cabinet, a dry box: each with a code such as `L-0003`) and one for spools without a location. **Drag** a spool onto a location, a slot or a machine, or tap it and then where it goes.
 
 - **New location**: a name, a description (*under the bench, left*), and what it is. Pick a **dry box** from the list (SUNLU, eSUN, Creality, Bambu Lab, Polymaker, Anycubic, EIBOS, BlueRolls, Repkord's RepBox) and its slots are filled in, or give a number of **slots** yourself.
 - A location with slots is drawn with them: a spool goes in a slot, and an empty slot says so.
 - In a column's head, the **tag icon** prints the location's label (its code as a QR code, scanning it moves the open spool there) and the **pencil** changes its name, description and slots, or removes it (its spools go to *No location*). Hover over either to see what it does.
 
-![Editing a location: a Repkord RepBox v2.5 with 6 slots, its name and description, Save and Remove](images/materials-location.png)
+![Editing a location: what it is (Repkord RepBox v2.5, 6 spools), its name, slots and description, Save and Remove](images/materials-location.png)
 
 **What fits where.** A label tape goes into a label printer, a filament into a 3D printer, and a dry box holds filament only. When you pick a spool, the places it cannot go are greyed out, and dropping it there is refused with a reason.
 
-**Loading from a dry box.** A spool loaded from a dry box keeps its location and slot: the filament runs from the box into the printer, and the printer's Spool tile says *from RepBox v2.5, slot 2*. A spool loaded from a shelf or with no location leaves it: it is on the printer now. Moving a loaded spool to another dry box keeps it loaded; moving it to a shelf takes it off the machine. *Not loaded* in the inspector unloads it.
+**Loading from a dry box.** A spool loaded from a dry box keeps its location and slot: the filament runs from the box into the printer, and the board shows it on the printer *from RepBox v2.5*. A spool loaded from a shelf or with no location leaves it: it is on the printer now. Moving a loaded spool to another dry box keeps it loaded; moving it to a shelf takes it off the machine. *Not loaded* in the inspector unloads it.
 
-![A printer's Overview: the Spool tile with the spool's colour, 1000 g left, S-0001 Prusa Orange PETG from RepBox v2.5, slot 2](images/printer-spool.png)
+![A printer's head: the loaded spool as a chip with its colour and material (PETG)](images/printer-spool.png)
 
 **Board by** groups the board by one of your own fields instead (a choice or a short text: *Drying: open, sealed, in the dryer*), and dragging sets that field.
 
