@@ -26,9 +26,9 @@ Every device follows one reference, proved by audits (see [docs/audits](https://
 
 ## Guides
 
-- [Getting Started](Getting-Started): the hub, a virtual machine to try, then a real one through an agent
-- [Updates](Updates): the hub and its agents update themselves, signed, with a way back
-- [The Agent](The-Agent): its options, its config file, the platforms, building it
+- [Getting Started](Getting-Started): the hub, adding a machine (built-in Connect, the agent, a camera), a machine's page
+- [Updates](Updates): the hub updates itself, signed, with a way back
+- [The Agent](The-Agent): its page, the devices it drives, a Raspberry Pi, building it
 - [Lasers](Lasers): GRBL lasers, the jog pad, the origin, loading a job, framing it and starting it at the laser; laser design in the browser (Prepare)
 - [Label Printers](Label-Printers): the DYMO LabelManager PnP (tape) and LabelWriter 450 (labels), the label editor, QR codes and barcodes, tapes and rolls, the battery
 - [Materials](Materials): filament and tapes, spools and cassettes with codes and labels, locations and dry boxes with slots, a barcode scanner, weighing; compatible with Spoolman
@@ -37,22 +37,21 @@ Every device follows one reference, proved by audits (see [docs/audits](https://
 
 ## Design documents
 
-- [Hub Core v2](Design:-Hub-Core-v2): **accepted 2026-11-18, step 1 under way**. Every machine a device that says what it can do; commands as records; one event stream; permissions as actions within a Space; Postgres with TimescaleDB; API first, with Prusa Connect's REST paths for 3D printers
+- [Hub Core v2](Design:-Hub-Core-v2): **accepted 2026-11-18; steps 1, 2 and the agent link built**. Every machine a device that says what it can do; commands as records; one event stream; permissions as actions within a Space; Postgres with TimescaleDB; API first, with Prusa Connect's REST paths for 3D printers
 - [Devices in a Tree](Design:-Devices-in-a-Tree): devices behind a plug's channel, and reached through an agent or a broker. **In the store, not yet on screen**
 - [Multi-Tenant Hub](Design:-Multi-Tenant-Hub): **design draft**. Thousands of devices and users, makerspaces that never see each other's data, permissions per device, several hub servers sharing the load over a pub/sub backbone
 - [Consumables and Stock](Design:-Consumables-and-Stock): **phase 1 built** (the [Materials](Materials) page). Filament, tapes and sheets as items with a QR label, loaded into machines, used up by jobs, counted per location, reordered in time; barcode scanners and a scale
 - [Roadmap](Roadmap): what else to connect
 
-Protocol notes stay beside the code: [printer protocols](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/archive/printer-protocols.md), [the printer side of Prusa Connect](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/archive/prusa-connect-protocol.md), [tools and drivers](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/integrations.md) (LaserFoundry for lasers, thermal-label for label printers).
+Protocol notes stay beside the code: [printer protocols](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/archive/printer-protocols.md), [the printer side of Prusa Connect](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/archive/prusa-connect-protocol.md), [tools and drivers](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/api/integrations.md) (LaserFoundry for lasers, thermal-label for label printers).
 
 ## Current focus
 
-1. **Done:** printers (the Prusa MINI on its own firmware, checked against Buddy 6.3.0; Marlin printers through the agent, a port of OctoPrint proved against OctoPrint itself, not yet on a real printer; the Prusa MK3 will come over Buddy's 6.4+ protocol), GRBL lasers through the agent with LaserFoundry (a jog pad, the origin, loading and framing a job; tried on a real Ortur, no burning yet), virtual machines of every profile
-2. **Done:** 331 machine profiles of 99 brands, most made from Marlin's examples, 37 from Klipper's printer configurations, chosen with a searchable picker: see [Supported Machines](Supported-Machines)
-3. **Done:** files and jobs: G-code read for what the slicer wrote, printed on the machines it fits; the Files page sorted, filtered and cleaned up many at once
-4. **Done:** label printers: the DYMO LabelManager PnP over USB HID on macOS and Windows, the DYMO LabelWriter 450, a label editor with QR codes and barcodes
-5. **Done:** the app: a sidebar with your machines live, a machine list in even columns, ⌘K, saving without reloading; the agent's config file, versions and downloads
-6. **Done:** [materials](Materials), phase 1 of the [stock design](Design:-Consumables-and-Stock): spools and cassettes with codes and QR labels, locations, loading, a scan box for barcode scanners; 271 filaments from PrusaSlicer's profiles, found by typing, weighed with their spool taken off
-7. **Now:** [Hub Core v2](Design:-Hub-Core-v2), step by step; new features wait until it stands
-8. **After that:** the jobs counting stock down (phase 2), more profile sources (Klipper; PrusaSlicer's other vendors' printers, FFF and SLA), then smart plugs (Shelly, Tasmota) behind the [device tree](Design:-Devices-in-a-Tree)
-9. **Thinking:** the [multi-tenant hub](Design:-Multi-Tenant-Hub), and the choices to make now so it stays possible
+v2 runs on a test hub; nothing of v1 is kept. Built and tried on real hardware:
+
+1. **One protocol for every device**: the printer side of Prusa Connect, the agent a port of Prusa's Connect SDK.
+2. **The Prusa MINI** on its own firmware (Buddy 6.4 and later, tried on 8.0.2), no agent.
+3. **The agent** with three devices side by side: the DYMO LabelManager PnP, the LabelWriter 450, and a Marlin printer (an AtomX MK3): printing, the terminal, its M115 name, **Probe bed** with the mesh as Bed Level Visualizer reads it.
+4. **The hub** on PostgreSQL, the pages after Prusa Connect, [materials](Materials) compatible with Spoolman, network cameras with ONVIF.
+
+Next, in order: the [roadmap](https://github.com/CuriousTimo/Maker-Connect/issues/144): agent updates, lasers, the MK3, scales and USB webcams on the agent, then the first v2 release with this wiki as its manual.

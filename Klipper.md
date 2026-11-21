@@ -6,18 +6,7 @@ A printer on Klipper always has a Linux computer (a Raspberry Pi, or one built i
 
 ## Adding one
 
-1. **＋ next to Machines → A printer on Klipper**, and give it a name.
-2. The wizard shows two lines, with this hub's address filled in:
-
-   ```ini
-   [simplyprint]
-   url: ws://192.168.1.20:8460/simplyprint/<token>
-   ```
-
-3. In Mainsail or Fluidd: **Machine** (or Configuration) → `moonraker.conf`, add the lines, save, and restart Moonraker.
-4. The wizard says **Connected** once it reports. Choose its profile under **Settings → Change profile** (filter on Klipper, or type *voron*): Moonraker does not say which printer it is.
-
-Open the page by this computer's address on the network, not as `localhost`: the printer must reach the address in the line. The lines are also on the printer's **Settings → Connection**.
+The v2 **Add machine** page has no Klipper choice yet: it comes with [#9](https://github.com/CuriousTimo/Maker-Connect/issues/9), with the check of every row against Moonraker. The hub already serves Moonraker's link (`/simplyprint/<token>`).
 
 ## What works
 

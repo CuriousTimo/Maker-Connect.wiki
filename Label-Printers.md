@@ -4,15 +4,15 @@ Label printers are a real maker tool, and almost always awkward because of their
 
 | Printer | Connection | Status |
 |---|---|---|
-| DYMO LabelManager PnP (tape) | USB, through the agent, `--mode dymo-pnp` | **Tried**: macOS and Windows, 12 mm tape. Follows labelle |
-| DYMO LabelWriter 450 (die-cut labels) | USB, through the agent, `--mode labelwriter-450` | **Tried** on the real printer. Follows DYMO's CUPS driver 1.4.0, with DYMO Connect's catalogue |
+| DYMO LabelManager PnP (tape) | USB, through the agent | **Tried** on a Raspberry Pi, 12 mm tape. Follows labelle |
+| DYMO LabelWriter 450 (die-cut labels) | USB, through the agent | **Tried** on the real printer. Follows DYMO's CUPS driver 1.4.0, with DYMO Connect's catalogue |
 | Brother QL, PT; other DYMO families | | Next: from [thermal-label](https://thermal-label.github.io/)'s protocol notes |
 
 ## Setting up a DYMO LabelManager PnP
 
 1. Plug it in on the computer with the agent, switch it on. It shows up as a small USB stick ("LM PNP", DYMO's software for Windows): leave that alone, nothing needs installing or switching.
-2. Run the agent with `--kind label --mode dymo-pnp` (see [Getting Started](Getting-Started)). It finds the printer on USB by itself.
-3. Add it with its code, and choose its profile (LabelManager PnP) under **Settings**.
+2. On the agent's page, switch on the **DYMO LabelManager PnP** (see [The Agent](The-Agent)). It finds the printer on USB by itself.
+3. Add it on the hub with the code the agent's page shows.
 4. On its **Label** tab, under **Tape loaded**, choose the cassette that is in: its article number is on the cassette (`45013` is 12 mm black on white). The printer only tells whether a cassette is in, not which.
 
 ![A label printer's Overview: cassette, tape with its article number, battery and job](images/label-overview.png)
@@ -22,9 +22,9 @@ The PnP has a battery and switches itself off after a while; it then shows as Di
 ## Setting up a DYMO LabelWriter 450
 
 1. Plug it in on the computer with the agent, and switch it on. No driver is needed.
-2. Run the agent with `--kind label --mode labelwriter-450` (see [Getting Started](Getting-Started)).
-3. On Linux the agent needs access to the USB device, so a udev rule is needed, once. Without it the agent cannot open the printer.
-4. Add it with its code.
+2. On the agent's page, switch on the **DYMO LabelWriter 450** (see [The Agent](The-Agent)).
+3. On Linux the agent needs access to the USB device, so a udev rule is needed, once ([The Agent](The-Agent#on-a-raspberry-pi)). Without it the agent cannot open the printer.
+4. Add it on the hub with the code the agent's page shows.
 5. It has its own **Label** page. Under the roll loaded, choose your roll from DYMO Connect's 57 rolls, by the number on the box (for example `S0722530`, which holds two labels side by side). The label is drawn at that roll's size.
 
 Labels print on the real printer.

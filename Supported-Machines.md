@@ -2,29 +2,22 @@
 
 | Devices | How they connect | The one reference | On real hardware |
 |---|---|---|---|
-| **Prusa MINI** (Buddy firmware) | Its own firmware speaks Prusa Connect to the hub: no agent | Buddy 6.3.0 | Yes: a MINI on firmware 6.3.0 |
-| **3D printers on Marlin** | Agent, USB serial, `mode = "marlin"` | OctoPrint 1.11.8 | Not yet: proved against OctoPrint on its virtual printer |
-| **Prusa MK3S, MK2.5S** (8-bit firmware) | Agent, USB or an MK3S's RPi port | PrusaLink (the port is planned: [docs/plans/mk3-port-plan.md](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/plans/mk3-port-plan.md)) | An MK3S through a Pi Zero 2 W with the earlier agent |
-| **3D printers on Klipper** | Moonraker connects by itself: no agent | Moonraker | Not yet |
-| **Lasers on GRBL**: Ortur, Creality Falcon, Sculpfun, xTool, … | Agent, USB serial, `mode = "grbl"` | LaserFoundry v0.5.0 | Yes: an Ortur Laser Master 2 Pro S2 (motion and framing; no burning yet) |
-| **DYMO LabelManager PnP** (tape) | Agent, USB HID, `mode = "dymo-pnp"`: no driver | labelle | Yes |
-| **DYMO LabelWriter 450** (labels) | Agent, USB, `mode = "labelwriter-450"`: no driver | DYMO's CUPS driver 1.4.0, DYMO Connect's catalogue | Yes |
-| **DYMO M-series scale** (weight) | Agent, USB HID, `mode = "dymo-scale"` | usbscale | Not yet |
+| **Prusa MINI** (Buddy 6.4 and later) | Its own firmware, Prusa Connect's WebSocket: no agent | Buddy 6.4.0, Prusa's self-hosted Prusa Connect | Yes: a MINI on Buddy 8.0.2 |
+| **3D printers on Marlin** | Agent, USB serial (Linux and macOS) | OctoPrint 1.11.8; Bed Level Visualizer 1.1.2 for the mesh | Yes: an AtomX MK3 on Marlin 2.1.2.10 |
+| **DYMO LabelManager PnP** (tape) | Agent, USB HID: no driver | labelle | Yes |
+| **DYMO LabelWriter 450** (labels) | Agent, USB: no driver | DYMO's CUPS driver 1.4.0, DYMO Connect's catalogue | Yes |
 | **Network cameras** (RTSP, ONVIF) | Straight to the hub | retina, go2rtc | Yes: an LSC Smart Connect camera |
-| **USB webcams** | Agent, `mode = "cameras"` | nokhwa, FFmpeg's `mjpeg2jpeg` | Yes: a Logitech C270 (a test page for now) |
-| **A virtual one of every profile** | Simulated in the hub | – | – |
+
+Ported and proved, not yet on the agent in v2: **lasers on GRBL** (LaserFoundry v0.5.0, [#89](https://github.com/CuriousTimo/Maker-Connect/issues/89)), **DYMO M-series scales** (usbscale, [#129](https://github.com/CuriousTimo/Maker-Connect/issues/129)), **USB webcams** (nokhwa, [#5](https://github.com/CuriousTimo/Maker-Connect/issues/5)). Still to port: the **Prusa MK3S and MK2.5S** (PrusaLink, [#78](https://github.com/CuriousTimo/Maker-Connect/issues/78)). **Klipper** through Moonraker connects by itself, not yet checked against Moonraker nor tried on a real printer ([#9](https://github.com/CuriousTimo/Maker-Connect/issues/9)).
 
 | The agent runs on | Build | On real hardware |
 |---|---|---|
-| macOS, Apple silicon | `macos-aarch64` | Yes |
-| Windows 10/11, x64 | `windows-x86_64.exe` | Yes |
-| Linux ARM64: Orange Pi Zero3, Raspberry Pi 4 and 5 | `linux-aarch64` | Not yet |
-| Linux ARM 32-bit: any Raspberry Pi on a 32-bit OS (Zero W, Zero 2 W, Pi 1 to 3), Orange Pi PC | `linux-armv6` | Yes: a Pi Zero 2 W on Prusa's PrusaLink image (Raspbian 11), an Orange Pi PC on Armbian (Debian 11) |
-| Linux x86-64: a PC, a NAS | `linux-x86_64` | Not yet |
+| Linux ARM64: Raspberry Pi 4 and 5, Orange Pi Zero3 | `linux-aarch64` | Yes: a Raspberry Pi |
+| macOS, Apple silicon; Windows 10/11, x64 | `macos-aarch64`, `windows-x86_64.exe` | Tried again before the first v2 release ([#141](https://github.com/CuriousTimo/Maker-Connect/issues/141)) |
 
 ## The machines
 
-Every machine Maker Connect has a profile for: 331 machines of 99 brands. When a machine reports its model (a Prusa MINI on Prusa Connect gives its printer type), the hub picks the matching profile; otherwise it is chosen under **Settings → Profile**. The agent itself does not recognise machines: you say what is on its port with `--mode`. A virtual one of each can be added to try it.
+Every machine Maker Connect has a profile for: 331 machines of 99 brands. When a machine reports its model (a Prusa MINI on Prusa Connect gives its printer type), the hub picks the matching profile; otherwise it is chosen on the machine's **Machine** tab. A Marlin printer names itself with `M115`: when exactly one profile has that name, it gets that profile by itself. The agent itself does not recognise machines: you say what is on its port with `--mode`. A virtual one of each can be added to try it.
 
 Most 3D printers come from [Marlin's example configurations](https://github.com/MarlinFirmware/Configurations) (marlin-configurations@ef42fa5), more from [Klipper's printer configurations](https://github.com/Klipper3d/klipper/tree/master/config) (klipper-config@0cee841: those Marlin's do not have; a printer on Klipper is not connected yet); the others were made by hand. Made by `scripts/import-profiles.sh`.
 

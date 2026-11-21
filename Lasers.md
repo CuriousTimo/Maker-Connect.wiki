@@ -1,14 +1,10 @@
-Lasers on GRBL (an Ortur Laser Master, most diode lasers) are driven through the agent (`--mode grbl`), a port of [LaserFoundry](https://github.com/StitchFoundry/laserfoundry) v0.5.0: the same code moves the hub's virtual lasers, so everything here can be tried without one.
+Lasers on GRBL (an Ortur Laser Master, most diode lasers) are driven by a port of [LaserFoundry](https://github.com/StitchFoundry/laserfoundry) v0.5.0. A real laser through the agent is still to come in v2 ([#89](https://github.com/CuriousTimo/Maker-Connect/issues/89)).
 
 ![A laser's Control tab: the work area with the head, the jog pad, the step and speed, the origin buttons](images/laser-control.png)
 
 ## Setting one up
 
-1. Plug the laser into the computer with the agent (USB), and switch it on.
-2. Run the agent with `--kind laser --mode grbl --port <its serial port>` (`maker-connect-agent ports` lists them; see [Getting Started](Getting-Started)). The agent does not recognise machines: `--mode` says it is GRBL.
-3. Add it with its code, and choose its profile under **Settings**: the profile gives the work area.
-
-Or try one first: **＋** next to "Machines", **A virtual one**, *Ortur Laser Master 2 Pro S2*. It runs on LaserFoundry's simulated GRBL.
+A real laser through the agent comes with [#89](https://github.com/CuriousTimo/Maker-Connect/issues/89): it will be set up as the other devices on the agent's page ([The Agent](The-Agent)), then added with its code; its profile gives the work area.
 
 ## The Control tab
 
@@ -61,7 +57,7 @@ A laser can start a fire and hurt eyes. Frame a job and start at low power; wear
 
 A GRBL controller keeps its settings itself: `$130` and `$131` are its travel, `$30` full power, `$32` laser mode. A laser without a profile takes its **work area from its controller**, so its Control draws it and files are checked against it; `$I`'s build info gives its name where the maker put one in, and a profile whose name matches is chosen by itself.
 
-The controller does not know the **module's watts** (S1000 is full power, whether 5 W or 20 W): set them under **Settings → Laser module**. Empty uses the profile's.
+The controller does not know the **module's watts** (S1000 is full power, whether 5 W or 20 W): set them on the laser's **Machine** tab. Empty uses the profile's.
 
 Profiles by hand, from the makers' published specs (values marked `# check` until confirmed on a machine): Ortur Laser Master 2 Pro S2 and Laser Master 3, Creality Falcon2 22W, Sculpfun S30 Pro and S30 Pro Max, Atomstack X20 Pro and S20 Pro, Longer Ray5 10W and 20W, Two Trees TS2. There is no open list of lasers as there is of printers: LightBurn's is its own, and FluidNC's configs describe boards.
 

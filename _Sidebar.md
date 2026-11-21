@@ -7,6 +7,7 @@
 - [Klipper](Klipper)
 - [Lasers](Lasers)
 - [Label Printers](Label-Printers)
+- [Cameras](Cameras)
 - [Materials](Materials)
 - [Machine Profiles](Machine-Profiles)
 - [Supported Machines](Supported-Machines)

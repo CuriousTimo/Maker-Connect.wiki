@@ -1,4 +1,4 @@
-**Status:** design accepted 2026-11-18. Step 1 (the device contract) is being built; nothing below is in a release yet. The full plan, with the reasons and the code it replaces, is in the repository: [hub-core-v2.md](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/plans/hub-core-v2.md).
+**Status:** design accepted 2026-11-18, changed by the owner's later decisions (2026-11-19/20): only Buddy's WebSocket dialect, and the agent link is the Prusa Connect SDK's protocol (sections 2 and 3). Steps 1, 2 and 4 are built and run on a test hub; nothing below is in a release yet. The target design is in the repository's [docs/design](https://github.com/CuriousTimo/Maker-Connect/tree/main/docs/design). The full plan, with the reasons and the code it replaces, is in the repository: [hub-core-v2.md](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/plans/hub-core-v2.md).
 
 The hub's core is rebuilt around one idea: **every machine is a device that says what it can do**. A 3D printer, a laser, a label printer, a scale and a camera all speak the same contract to the hub. The pages show a button because the device declared that command and its current state accepts it, not because a page knows the brand.
 
@@ -55,23 +55,13 @@ Firmware versions are labels; the hub never compares them to decide what to do. 
 
 **The laser rule stays.** A laser starts only from a person on its page, never from the queue or from an API token.
 
-## 2. Prusa printers: both Buddy protocols
+## 2. Prusa printers: Buddy's WebSocket
 
-One Prusa driver in the hub, with two dialects:
-
-- **6.3.0**: the HTTP protocol the owner's MINI runs today, checked against Buddy 6.3.0. Stays supported.
-- **6.4 and later**: registration, then a WebSocket. Built after the device contract, with its own audit against Buddy's sources.
-
-Both offer the same printer commands; a dialect only decides which ones are there.
+One Prusa driver in the hub, for Buddy 6.4 and later: registration, then the WebSocket `/p/ws`, as Prusa's own self-hosted Prusa Connect serves it. Buddy 6.3.0's HTTP protocol is not served (decision 2026-11-19). Tried on a real MINI on Buddy 8.0.2.
 
 ## 3. The agent
 
-The agent keeps every port and its reference as they are. What changes is the link to the hub:
-
-- one session per device, so one agent serves a printer, a label printer and a scale at once;
-- **upstream**: batches posted to the hub with a sequence number; what the hub has not confirmed stays on disk, so nothing is lost when the network drops;
-- **downstream**: a live stream (SSE) per agent, so a command arrives at once instead of on the next poll;
-- agent tokens can only report and fetch, and the hub stores them hashed.
+The agent keeps every port and its reference as they are. What changed is the link to the hub: every device on the agent is its own Prusa Connect printer, linked as the [Prusa Connect SDK](https://github.com/prusa3d/Prusa-Connect-SDK-Printer) does it (registration by code over `/p/register`, then telemetry, events and commands over the WebSocket `/p/ws`), a port of the SDK itself (decision 2026-11-19). One agent serves a label printer, a second one and a Marlin printer at once. What the SDK has no word for is an extension, written part by part in [prusa-sdk-extension.md](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/design/prusa-sdk-extension.md).
 
 ## 4. One event stream
 
@@ -118,12 +108,12 @@ One step at a time; each ends with every test and audit green.
 
 | # | Step | Status |
 |---|---|---|
-| 1 | Device contract, its test kit, and the registries (commands, states, events, actions, error codes, values) | **under way** |
-| 2 | Store on Postgres, Spaces kept apart in the database | next |
+| 1 | Device contract, its test kit, and the registries (commands, states, events, actions, error codes, values) | built |
+| 2 | Store on Postgres, Spaces kept apart in the database | built |
 | 3 | Permissions as actions, the event stream, history in TimescaleDB | |
-| 4 | Commands as records, agent link v2 | |
-| 5 | Prusa driver on the contract: 6.3.0 first, then 6.4+ | |
+| 4 | Commands as records, agent link v2 | agent link built (Prusa Connect SDK) |
+| 5 | Prusa driver on the contract: Buddy's WebSocket only | hub side built, tried on a MINI |
 | 6 | The API: OpenAPI, the Prusa paths, ours, Spoolman's new path | |
 | 7 | The pages on the API | |
 
-**Waiting until then:** Prusa 6.4+ waits for step 5; the MK3 comes over the 6.4+ protocol instead of a PrusaLink port; Klipper waits. Nobody runs the hub in production yet, so old data is not carried over.
+**Later:** the MK3 comes as a port of PrusaLink on its WebSocket branch ([#78](https://github.com/CuriousTimo/Maker-Connect/issues/78)); Klipper waits. Nobody runs the hub in production yet, so old data is not carried over.
