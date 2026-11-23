@@ -1,3 +1,5 @@
+> For makerspaces, in short and with how far each part is: **[maker-connect.xyz/makerspaces](https://maker-connect.xyz/makerspaces/)**.
+
 **Status:** design draft (2026-11-04). No code yet: the point is to make the choices now that keep this possible, so the self-hosted hub of today grows into it without a rewrite.
 
 **The question:** should Maker Connect already be designed for a large online service, with thousands of devices and users, many makerspaces that must never see each other's data, permissions per device, and several hub servers sharing the load? **Yes in the design, not yet in code.** A few seams cost little now and are expensive later; the rest can wait until there is a service to run.

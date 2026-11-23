@@ -1,3 +1,5 @@
+> For makerspaces, in short and with how far each part is: **[maker-connect.xyz/makerspaces](https://maker-connect.xyz/makerspaces/)**.
+
 **Status:** design (2026-11-21). Hardware ordered. The firmware's logic is built and tested on a computer (issue #121); the ESP32 part is not built yet.
 
 A general **door controller**: our own firmware on a small relay board that opens locks and reports whether they are shut. Its first use is a **locker** function: a few small cabinet doors, each with its own lock. Later the same firmware can drive other doors.

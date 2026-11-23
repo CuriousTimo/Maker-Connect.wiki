@@ -1,4 +1,4 @@
-Welcome to the Maker Connect wiki! The website: **[maker-connect.xyz](https://maker-connect.xyz)** (early beta: what works, what does not yet, the roadmap).
+Welcome to the Maker Connect wiki! The website: **[maker-connect.xyz](https://maker-connect.xyz)** (early beta: what works, what does not yet, the roadmap), and its page **[for makerspaces](https://maker-connect.xyz/makerspaces/)** (permissions, several locations, filament with QR and NFC, lockers, doors and badges).
 
 Maker Connect is one place for all of a maker's machines: 3D printers, lasers, label printers, and later CNC machines, cutting plotters and the rest of a workshop. A small **agent** next to each machine (or the machine's own firmware) connects out to a **hub** you host yourself; the website shows every machine live, sends it files and follows its jobs. No port has to be opened where the machines stand. Network cameras (RTSP, ONVIF) connect straight to the hub and show live.
 
