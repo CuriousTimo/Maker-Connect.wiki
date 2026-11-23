@@ -1,0 +1,49 @@
+<!-- Made by scripts/hardware-page.py from docs/hardware.json; do not edit here. -->
+
+What Maker Connect works with, and how each claim is proved. Every row has one status, and the script that makes this page refuses a row without its proof:
+
+- **Verified on hardware**: tested on the real machine, with the date and the commit.
+- **Same driver, not tested**: the reference's own source drives it like a verified model.
+- **Audit done, waiting for hardware**: an audit with result identical.
+- **Planned**: an issue.
+
+The data is [docs/hardware.json](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/hardware.json); [maker-connect.xyz/hardware](https://maker-connect.xyz/hardware/) shows the same.
+
+## 3D printers
+
+| Model | How it connects | Status | Proof | Note |
+|---|---|---|---|---|
+| Prusa MINI | Its own firmware (Buddy 8.0.2), Prusa Connect protocol | **Verified on hardware** | 2026-11-21, [982b2fb](https://github.com/CuriousTimo/Maker-Connect/commit/982b2fb): moving, heating and printing files from the hub | Full Buddy support is not finished ([#87](https://github.com/CuriousTimo/Maker-Connect/issues/87)). |
+| AtomX MK3 (Marlin 2.1.2.10) | Agent, USB serial | **Verified on hardware** | 2026-11-23, [c117d75](https://github.com/CuriousTimo/Maker-Connect/commit/c117d75): a 20 mm test cube (dry-cube-20mm.gcode) run from the hub, with progress and time left on the printer's screen | The printer's own SD card is not supported yet ([#84](https://github.com/CuriousTimo/Maker-Connect/issues/84)). |
+| Prusa MK3, MK3S, MK2.5S | Agent, USB serial (a port of PrusaLink) | **Planned** | [#78](https://github.com/CuriousTimo/Maker-Connect/issues/78) |  |
+| Klipper printers | Moonraker | **Planned** | [#105](https://github.com/CuriousTimo/Maker-Connect/issues/105) | Tested against a simulated printer only. |
+
+## Label printers
+
+| Model | How it connects | Status | Proof | Note |
+|---|---|---|---|---|
+| DYMO LabelManager PnP | Agent, USB (tape) | **Verified on hardware** | 2026-11-21, [982b2fb](https://github.com/CuriousTimo/Maker-Connect/commit/982b2fb): tape printed from the hub |  |
+| DYMO LabelMANAGER PC, LabelMANAGER PC II, LabelPoint 350, LabelManager 280 | Agent, USB (tape) | **Same driver, not tested** | Driven like the DYMO LabelManager PnP: labelle 5e8f1e5, src/labelle/lib/constants.py:37-49 |  |
+| DYMO LabelManager 420P, LabelManager Wireless PnP, MobileLabeler | Agent, USB (tape) | **Same driver, not tested** | Driven like the DYMO LabelManager PnP: labelle 5e8f1e5, src/labelle/lib/constants.py:37-49 | labelle itself calls these unconfirmed. |
+| DYMO LabelWriter 450 | Agent, USB (labels) | **Verified on hardware** | 2026-11-21, [982b2fb](https://github.com/CuriousTimo/Maker-Connect/commit/982b2fb): labels printed from the hub, two side by side on an S0722530 roll |  |
+| DYMO LabelWriter 450 Turbo, LabelWriter 450 DUO (labels) | Agent, USB (labels) | **Same driver, not tested** | Driven like the DYMO LabelWriter 450: dymo-cups-drivers 1.4.0, src/lw/raster2dymolw.cpp:92-98 |  |
+
+## Lasers
+
+| Model | How it connects | Status | Proof | Note |
+|---|---|---|---|---|
+| Ortur Laser Master 2 Pro S2 | Agent, USB serial (GRBL, LaserFoundry) | **Verified on hardware** | 2026-11-23, [132e4f8](https://github.com/CuriousTimo/Maker-Connect/commit/132e4f8): homing, jogging, setting the origin and framing, with the laser off | Nothing engraved yet; a job is only ever started by someone at the laser. |
+| Other GRBL 1.1 lasers | Agent, USB serial (GRBL, LaserFoundry) | **Same driver, not tested** | Driven like the Ortur Laser Master 2 Pro S2: gnea/grbl wiki 86e8ecd; LaserFoundry v0.6.0 (8f07f98) | What was measured on the Ortur (grblHAL) is in [#165](https://github.com/CuriousTimo/Maker-Connect/issues/165). |
+
+## Cameras
+
+| Model | How it connects | Status | Proof | Note |
+|---|---|---|---|---|
+| LSC Smart Connect indoor camera (Action), firmware 4.0.6 | Straight to the hub, RTSP and ONVIF | **Verified on hardware** | 2026-11-17, [39e6e05](https://github.com/CuriousTimo/Maker-Connect/commit/39e6e05): live view in the browser | Only after rooting it with the SD-card method; out of the box it has no RTSP. |
+| Logitech C270 (USB webcam) | Agent, USB | **Verified on hardware** | 2026-11-23, [c117d75](https://github.com/CuriousTimo/Maker-Connect/commit/c117d75): a still every 30 seconds in Space → Cameras | Live view is to come ([#96](https://github.com/CuriousTimo/Maker-Connect/issues/96)). |
+
+## Scales
+
+| Model | How it connects | Status | Proof | Note |
+|---|---|---|---|---|
+| DYMO M-series scales | Agent, USB | **Planned** | [#131](https://github.com/CuriousTimo/Maker-Connect/issues/131) | The driver is ported (usbscale); not on the agent yet. |

@@ -11,6 +11,7 @@
 - [Materials](Materials)
 - [Machine Profiles](Machine-Profiles)
 - [Supported Machines](Supported-Machines)
+- [Hardware](Hardware)
 
 **Design**
 - [House Style](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-House-Style)
