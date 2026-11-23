@@ -1,6 +1,6 @@
 Network cameras connect straight to the hub: no agent is needed. The hub opens the camera's video stream and shows it live, to everyone who may see it. A camera can hang above a machine (it then shows on that machine's **Camera** tab) or watch a room.
 
-USB webcams will go through the agent; that is still to come in v2 ([#5](https://github.com/CuriousTimo/Maker-Connect/issues/5)).
+USB webcams go through the agent. On the agent's page, open the **Cameras** tab, switch it on and enter its code on the hub's Add machine page, as for any device of the agent. Each webcam it finds then appears here, under **Space → Cameras**: name it and link it to a machine or a room, like a network camera. A USB webcam sends a still every 30 seconds (the Prusa Connect SDK's camera protocol, as PrusaLink does); the hub keeps the newest one. Its live view is still to come ([#96](https://github.com/CuriousTimo/Maker-Connect/issues/96)).
 
 ## Adding a camera
 

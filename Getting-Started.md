@@ -32,6 +32,7 @@ Click the **＋ next to "Machines"**. It asks what you are adding:
 - **A printer with built-in Connect** (a Prusa MINI on Buddy 8.0.2): the page gives a settings file with this hub's address for the printer's USB stick. The printer shows a **code** on its screen; enter it on the page.
 - **A machine on USB**: the page offers the agent for the computer the machine is plugged into. Start it there, open its page (`http://<that computer>:8470`), give it the hub's address and switch on the device that is plugged in: a DYMO LabelManager PnP, a LabelWriter 450, or a Marlin printer with its serial port. It shows a **code**; enter it on the hub's page. See [The Agent](The-Agent).
 - **A network camera**: added under **Space → Cameras**, no code ([Cameras](Cameras)).
+- **A USB webcam**: on the agent's **Cameras** tab, switched on with a code like a machine on USB; the webcam then appears under **Space → Cameras** ([Cameras](Cameras)).
 
 Then say who may use it, in **Space → Permissions**.
 
