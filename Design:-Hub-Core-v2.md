@@ -57,7 +57,7 @@ Firmware versions are labels; the hub never compares them to decide what to do. 
 
 ## 2. Prusa printers: Buddy's WebSocket
 
-One Prusa driver in the hub, for Buddy 8.0.2, the current release (owner, 2026-11-23: older versions are not supported): registration, then the WebSocket `/p/ws`, as Prusa's own self-hosted Prusa Connect serves it. Buddy 6.3.0's HTTP protocol is not served (decision 2026-11-19), and 6.4.0 is no longer supported (owner, 2026-11-23). Tried on a real MINI on Buddy 8.0.2.
+One Prusa driver in the hub, for Buddy 6.4 and later: registration, then the WebSocket `/p/ws`, as Prusa's own self-hosted Prusa Connect serves it. Buddy 6.3.0's HTTP protocol is not served (decision 2026-11-19). Tried on a real MINI on Buddy 8.0.2.
 
 ## 3. The agent
 
