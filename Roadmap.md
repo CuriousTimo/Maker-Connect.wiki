@@ -70,7 +70,7 @@ Where an idea comes from another project, it says so: ideas only, built our own 
 - **Alerts on events** (from OctoFarm): a trigger (done, failed, offline, attention), the machines it is for, and what to do (ntfy, Telegram, Home Assistant, a webhook).
 - **Home Assistant**, through MQTT discovery: every device as entities.
 
-**For a makerspace**
+**For a makerspace** (an overview with how far each part is: [maker-connect.xyz/makerspaces](https://maker-connect.xyz/makerspaces/))
 - **Chat** (user, 2026-11-06): between members, with fixed topics instead of free channels, so messages stay findable and quiet:
   - **My jobs**: a personal job status, for example "your print is done" or "the plate waits for you to confirm it".
   - **Waiting for a machine**: "tell me when the laser is free". The message comes when the machine you wanted becomes available, and goes only to whoever asked.
