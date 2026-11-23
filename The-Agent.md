@@ -31,10 +31,21 @@ Open `http://<that computer>:8470` in a browser.
 
 ![The agent's page: this agent connected to the hub, a card per device (DYMO LabelManager PnP, LabelWriter 450, Marlin printer) with its link, Turn off and Reset registration, and the hub's address](images/agent.png)
 
-- **Hub**: the hub's address and port (`192.168.1.20`, `8460`), and TLS if the hub is behind HTTPS. Every device on this agent uses this hub.
+The page has three tabs: **Devices**, **Settings** and **About**. (The Settings tab is on the branch `wip/191-192` until it is released; before it, the hub's address was on Devices.)
+
+**Devices**
+
 - **One card per device**: switch its module **on** for a device that is plugged in. It then registers with the hub and shows a **code**. On the hub, open **Add machine** (the ＋ next to "Machines"), choose *A machine on USB*, and enter that code. From then on the card shows the link's state.
 - **A Marlin printer or a laser**: while it is off, choose its **serial port** (and, for a Marlin, the baud rate), then press **Turn on**: the port opens with the module. To choose another port, turn it off first. The agent remembers the USB device behind the port, so it finds the printer again when the port's name changes after a replug.
 - **Reset the registration**: the device forgets its token, and is no longer known at the hub until it is added again with a new code.
+
+**Settings**
+
+- **Hub**: the hub's address and port (`192.168.1.20`, `8460`), and TLS if the hub is behind HTTPS. Every device on this agent uses this hub.
+- **WireGuard**, under it: an optional tunnel of the agent's own to reach the hub; see [WireGuard](#wireguard-work-in-progress) below.
+
+**About**
+
 - **This agent**, **Load** and **Computer**: which build it is, how busy it is, and what it runs on.
 
 ## A Stream Deck (idea, work in progress)
@@ -49,9 +60,39 @@ An Elgato Stream Deck plugged into the agent's computer shows this agent's devic
 - **On Linux** the deck needs udev rules to be opened without root: deckhand's `40-streamdeck.rules` (not tried yet). **Windows**: not tried.
 - Tried on a Stream Deck Original V2 on macOS. Unplugging it while it runs: not tried.
 
+## WireGuard (work in progress)
+
+> Not in a release yet: on the branch `wip/191-192`; see [#194](https://github.com/CuriousTimo/Maker-Connect/issues/194). Tried on 2026-11-23: a Windows agent at an office reached a hub at home through a MikroTik.
+
+The agent can reach the hub through a **WireGuard tunnel of its own**, with **no VPN app** on the computer and no admin rights: useful when the agent is somewhere else than the hub (another building, a member's home, an office) and the hub sits behind a router.
+
+How it works: while the tunnel is on, the agent forwards a local port (`127.0.0.1:18460`) through the tunnel to the hub's address on **Settings → Hub**, and every device on the agent reaches the hub that way. Nothing else on the computer goes through the tunnel. Underneath: Cloudflare's [boringtun](https://github.com/cloudflare/boringtun) for WireGuard, [smoltcp](https://github.com/smoltcp-rs/smoltcp) for TCP inside the agent, and the glue between them ported from [onetun](https://github.com/aramperes/onetun) v0.3.10.
+
+**On the agent** (Settings):
+
+1. **Hub**: the hub's **IP address on the far side** (a name like `hub.local` cannot be looked up from elsewhere) and its port, then **Save**.
+2. **WireGuard**: copy **This agent's public key** (the agent makes its own key pair once; the private key never leaves its folder).
+3. Fill in the **Endpoint** (the WireGuard server's name or IP and port, for example a router's DDNS name and `13231`), **The server's public key**, **This agent's tunnel address** (for example `10.10.10.2`), and if the agent is behind NAT a **Keepalive** of `25` seconds. **Save**, then **Turn on**.
+4. The card shows the tunnel: *Connected* once a handshake came back, the last handshake and the bytes sent and received. The endpoint's name is looked up when the tunnel starts; if the server's address changed, **Turn off** and **Turn on** looks it up again.
+
+**On a MikroTik** (RouterOS 7), as the WireGuard server, for example:
+
+```
+/interface wireguard add name=wg-agents listen-port=13231
+/ip address add address=10.10.10.1/24 interface=wg-agents
+/interface wireguard peers add interface=wg-agents allowed-address=10.10.10.2/32 public-key="<the agent's public key>"
+/ip firewall filter add chain=input protocol=udp dst-port=13231 action=accept place-before=0
+/ip firewall filter add chain=forward in-interface=wg-agents action=accept place-before=0
+/interface wireguard print
+```
+
+The last line shows the router's **public key**, for the agent's *The server's public key*. One peer per agent, each with its own tunnel address. The firewall rules must come before the router's drop rules (`place-before=0` puts them first). These steps were used on the owner's router; they are not checked against MikroTik's own documentation, so adapt them to yours.
+
+**When it says "No handshake yet"**: the agent's handshakes do not get an answer. On the MikroTik, `/ip firewall filter print stats` shows whether they arrive (the UDP rule counts 176-byte packets): if they do, the router does not know the agent: add it as a peer with **the agent's** public key (not the router's own), and check that the agent has the router's public key (not its private key). If nothing arrives, the network on the way blocks UDP to that port, or the router has no public address of its own.
+
 ## What it keeps
 
-In `--dir`, one folder per device (`dymo`, `labelwriter-450`, `marlin`), each with a `prusa_printer_settings.ini` as PrusaLink keeps it: the hub's address, the device's token and serial number, whether its module is on, and for a Marlin printer its serial port. A Marlin printer's files are in `marlin/gcodes/`.
+In `--dir`, one folder per device (`dymo`, `labelwriter-450`, `marlin`), each with a `prusa_printer_settings.ini` as PrusaLink keeps it: the hub's address, the device's token and serial number, whether its module is on, and for a Marlin printer its serial port. A Marlin printer's files are in `marlin/gcodes/`. WireGuard keeps its settings and the agent's key pair in `wireguard/wireguard.ini` (readable by the agent's user only); the Stream Deck whether it is on, in `streamdeck/deck.ini`.
 
 Keep the folder: it is the devices' pairing with the hub.
 
