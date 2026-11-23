@@ -45,7 +45,7 @@ Grouped by what someone comes to do. In the sidebar, top to bottom:
 | — | **Now** (the home page: what runs, what waits for someone, what ends next) | new; today the home page is the machine list |
 | Work | **Machines**, **Queue** (projects and parts; the timeline) | Machines exists; Queue comes with the farm |
 | Stock | **Files**, **Materials** | as now |
-| — | the machines, live (as now) | as now |
+| — | the machines, live: each with its state; a printing one's row fills with its progress, as its cell on Now | the progress was a number only |
 | Bottom | the user menu: spaces, **Space** (members, access, tokens, audit), sign out | Space moves down here |
 
 **Downloads** leaves the main list: the agent is fetched when a machine is added (the add
@@ -135,10 +135,14 @@ any tab.
   - **Statistics:** success rate, filament used, hours printing, failures with their
     reasons.
   - **Live values:** nozzle, bed, speed, Z, nozzle size, sheet. These are the tiles there
-    are now.
+    are now. A value the machine does not tell is left out, not shown as "–"; a field to
+    set it starts empty, never at a guessed 100 %.
   - **Material:**
     - the loaded spool with its material and temperatures
     - *Change* and *Unload*, which heat and run the firmware's own load or unload
+    - while it prints, both are off and *Filament change* takes their place: the loaded
+      spool belongs to the job ([Consumables and Stock](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Consumables-and-Stock),
+      "While a machine prints")
     - the spool chosen from Materials
   - **Job history** replaces "Latest commands", which move to Control:
     - the picture and file name

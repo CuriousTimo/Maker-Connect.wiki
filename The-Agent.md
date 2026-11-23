@@ -31,7 +31,7 @@ Open `http://<that computer>:8470` in a browser.
 
 ![The agent's page: this agent connected to the hub, a card per device (DYMO LabelManager PnP, LabelWriter 450, Marlin printer) with its link, Turn off and Reset registration, and the hub's address](images/agent.png)
 
-The page has three tabs: **Devices**, **Settings** and **About**. (The Settings tab is on the branch `wip/191-192` until it is released; before it, the hub's address was on Devices.)
+The page has four tabs: **Devices**, **Cameras** (when the agent has the cameras device: its card; a camera itself is set up in the hub, under Space → Cameras), **Settings** and **About**. (The Settings tab is on the branch `wip/191-192` until it is released; before it, the hub's address was on Devices.)
 
 **Devices**
 

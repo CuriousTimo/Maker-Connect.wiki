@@ -57,6 +57,14 @@ Stock is never edited in place; every change is a **movement** with who, when an
 
 This gives history per item (where it went, what it printed), usage per machine and per member, and a correct total at any moment.
 
+### While a machine prints, what is loaded is locked
+
+The item loaded in a machine belongs to its job: the job's use is taken from it. So while the machine prints (or is paused):
+
+- **No unload, no other item chosen**, on the machine's page or by a scan. Both say why: "printing; use Filament change".
+- **The one way to swap is the machine's own filament change**: *Filament change* on the machine's page (`M600` on Marlin; on a Prusa its own change, from its screen or from here). The print pauses, the old filament comes out, and the person chooses or scans the new item. The ledger gets *unloaded* for the old item and *loaded* for the new one at that moment, and the job's use is split between them.
+- **When the job ends** (finished, stopped or failed), the lock is gone.
+
 ## The jobs do the counting
 
 - **3D printers:** the slicer writes the filament a file uses (`filament used [g]`, already read); when the job ends, that is taken from the item loaded. A stopped job takes its share (by progress). Several extruders: per tool.
