@@ -15,6 +15,23 @@
 | Linux ARM64: Raspberry Pi 4 and 5, Orange Pi Zero3 | `linux-aarch64` | Yes: a Raspberry Pi |
 | macOS, Apple silicon; Windows 10/11, x64 | `macos-aarch64`, `windows-x86_64.exe` | Both run (2026-11-23). Windows: a Marlin printer connected and answering, files not yet ([#184](https://github.com/CuriousTimo/Maker-Connect/issues/184), [#185](https://github.com/CuriousTimo/Maker-Connect/issues/185)); a release for both: [#141](https://github.com/CuriousTimo/Maker-Connect/issues/141) |
 
+### Marlin firmware settings
+
+What a Marlin printer's firmware needs for Maker Connect, and what the agent does with each option. The agent follows OctoPrint 1.11.8: it reads the `Cap:` lines of `M115` and uses a feature only when the printer says it has it. The settings of the AtomX MK3 are in the fork [CuriousTimo/Marlin, `MyBuilds---AtomX-MK3s`](https://github.com/CuriousTimo/Marlin/tree/MyBuilds---AtomX-MK3s), on Marlin 2.1.2.10.
+
+| Option (`Configuration_adv.h`) | `M115` says | What Maker Connect does with it |
+|---|---|---|
+| `AUTO_REPORT_POSITION` | `Cap:AUTOREPORT_POS:1` | Asks the printer to report the head's position by itself (`M154 S…`, as OctoPrint does). Without it, the Controls tab offers to read X, Y and Z with `M114`. |
+| `AUTO_REPORT_SD_STATUS` | `Cap:AUTOREPORT_SD_STATUS:1` | Asks for the SD card's print progress by itself (`M27 S…`, as OctoPrint does). It is used for prints from the printer's own SD card, and those are not supported yet ([#84](https://github.com/CuriousTimo/Maker-Connect/issues/84)). |
+| `EMERGENCY_PARSER` | `Cap:EMERGENCY_PARSER:1` | Lets the printer act on `M112`, `M108` and `M410` at once, even while it is busy. The agent sends these three ahead of its queue whether the printer has this option or not (OctoPrint's `serial.emergencyCommands`). Without the option, a busy printer only reads them when it gets to them. |
+| `HOST_ACTION_COMMANDS` | `Cap:HOST_ACTION_COMMANDS:1` | Lets the printer ask for something with `//action:` lines, such as `start`, `cancel`, `pause` or `resume` from its own screen. The agent handles these lines as OctoPrint does. |
+| `LONG_FILENAME_HOST_SUPPORT` | `Cap:LONG_FILENAME:1` | Gives the long names of files on the printer's SD card (`M33`). It is used for the SD card, which is not supported yet ([#84](https://github.com/CuriousTimo/Maker-Connect/issues/84)). |
+| `M115_GEOMETRY_REPORT` | `area:{…}` | The bed's size. It is not used yet: [#152](https://github.com/CuriousTimo/Maker-Connect/issues/152). |
+| `SET_PROGRESS_MANUALLY` with `SET_PROGRESS_PERCENT` and `SET_REMAINING_TIME` | `Cap:BUILD_PERCENT:1` | Shows the progress and the time left that the agent sends, on the printer's screen (`M73 P… R…`, sent the way PrusaLink sends it, [#187](https://github.com/CuriousTimo/Maker-Connect/issues/187)). OctoPrint sends no `M73`; this is the one exception the owner allowed for Marlin. |
+| `SHOW_REMAINING_TIME` | | Puts that time left on the screen. |
+
+The AtomX MK3 also has `HEATER_0_MINTEMP` and `BED_MINTEMP` set to 1 °C (`Configuration.h`). The workshop is about 5 °C in winter, and with the usual 5 °C limit Marlin stopped with MINTEMP before it could heat. This is a setting for that room, not something Maker Connect needs.
+
 ## The machines
 
 Every machine Maker Connect has a profile for: 331 machines of 99 brands. When a machine reports its model (a Prusa MINI on Prusa Connect gives its printer type), the hub picks the matching profile; otherwise it is chosen on the machine's **Machine** tab. A Marlin printer names itself with `M115`: when exactly one profile has that name, it gets that profile by itself. The agent itself does not recognise machines: on its page you turn on the device's card and, for a Marlin printer or a laser, choose its serial port. A virtual one of each can be added to try it.
