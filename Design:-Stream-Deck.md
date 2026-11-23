@@ -34,6 +34,44 @@ Spool scanned, steady | Saved: 231 g booked on Timo | A new spool, QR label prin
 ---|---|---
 ![weigh](images/streamdeck-demo-7-weigh.png) | ![saved](images/streamdeck-demo-8-weigh-saved.png) | ![new](images/streamdeck-demo-9-new-spool.png)
 
+## Idea: a Stream Deck Mini beside a printer or a shelf
+
+> **Idea only**: pictures drawn by the demo's program with made-up data; nothing of this is built. The owner chose these four ideas for pictures (2026-11-23).
+
+The Mini has 6 keys (3 × 2, 80 × 80 px). A whole row for navigation would leave too little, so **one fixed key, bottom left**, says where you are (the house colour) and stays there; the other five are the content and change with what the printer does.
+
+### 1. The remote of one printer
+
+The Mini stands beside one printer. The top-left key is always its state; the actions change with it.
+
+Printing: Pause, Light, Cancel (press twice) | Done: one big green "Plate taken" | Idle: preheat, the next job
+---|---|---
+![printing](images/streamdeck-mini-1a-printing.png) | ![done](images/streamdeck-mini-1b-done.png) | ![idle](images/streamdeck-mini-1c-idle.png)
+
+"Plate taken" is the step the hub already asks for after a print ("say it was taken first"); then the printer is ready for the next job.
+
+### 2. A shelf of two or three printers (a print farm)
+
+A key per printer; press one to choose it (the selected tint and a bar on the left), and the bottom row gives its actions. A printer that is done lights up green across the room: take the plate, press **Plate taken**, and the next job in the queue can start (for a printer; a laser starts only by a person).
+
+![shelf](images/streamdeck-mini-2-shelf.png)
+
+### 3. A signal light
+
+Dimmed and calm while all is well; when a printer wants someone (done, an error, filament out, a plate waiting) the deck gets bright and that key lights up, visible from the desk.
+
+All fine, dimmed | The XL wants you
+---|---
+![calm](images/streamdeck-mini-3a-calm.png) | ![attention](images/streamdeck-mini-3b-attention.png)
+
+### 4. Filament at the printer
+
+The loaded spool on a key, orange when the job needs more than is left; Unload, Load and Resume for a filament change in a pause (ties in with the weigh station above: weigh and scan the spool).
+
+![filament](images/streamdeck-mini-4-filament.png)
+
+Open for all four: **who may press** (per deck rights in the hub, e.g. pause and "plate taken" but no cancel; or a badge); more printers than fit (the fixed key as "next group"); whether deckhand drives the Mini well (upstream lists the Mini and Mini Mk2; not tried).
+
 ## House style
 
 The deck is black, so the keys use the dark colours of the [House Style](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-House-Style): every key is a card with the one 45° cut corner top right, status colours are their own and never translucent, the house colour `#93A682` carries dark text.
