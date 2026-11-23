@@ -1,6 +1,6 @@
 > **Idea, work in progress.** Nothing here is built into Maker Connect yet: the screenshots are a demo with made-up data that talks to no hub. Decisions and the discussion: [#190](https://github.com/CuriousTimo/Maker-Connect/issues/190).
 
-An Elgato Stream Deck beside the machines: small screens as keys, showing what the machines do and letting you act on them where you stand. It would be a device of the agent, like the DYMO printers, plugged into the computer beside it.
+An Elgato Stream Deck for quick management and overview: small screens as keys, showing at a glance what the machines do and letting you act on them in one press. It would be a device of the agent, like the DYMO printers, plugged into the computer beside it.
 
 ![Printers: a key per machine, its state in its own colour, the bottom row for navigation](images/streamdeck-demo-1-printers.png)
 
