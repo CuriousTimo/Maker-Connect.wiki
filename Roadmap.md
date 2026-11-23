@@ -125,6 +125,9 @@ Where an idea comes from another project, it says so: ideas only, built our own 
 **Scales**
 - Scales that speak to a Spoolman work here: [SpoolmanScale](https://github.com/Niko11111/SpoolmanScale) (ESP32, NFC, touch display). Others to look at: [Filament-Scale-Database](https://github.com/TheoCominotto/Filament-Scale-Database) (ESP32 and RFID), [spoolscale](https://github.com/arslansadiq87/spoolscale) (ESP32-C3 and HX711). Next: a scale of our own reading a spool's QR code or barcode as well as NFC; FilaMan and BamBuddy as peers.
 
+**At the machine**
+- **A Stream Deck beside the machines** (idea, work in progress; [#190](https://github.com/CuriousTimo/Maker-Connect/issues/190)): keys that show the machines and act on them, the lockers, and a weigh station at the desk that books filament per member with their badge. A demo with made-up data runs on a deck: see [Stream Deck](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Stream-Deck).
+
 **The website**
 - A G-code viewer. Binary G-code (`.bgcode`) is read since 2026-11-06.
 

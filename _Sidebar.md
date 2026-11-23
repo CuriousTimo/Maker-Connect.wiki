@@ -22,6 +22,7 @@
 - [Door Access](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Door-Access)
 - [Door Controller](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Door-Controller)
 - [The Website](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-The-Website)
+- [Stream Deck](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Stream-Deck) (idea, WIP)
 - [Roadmap](Roadmap)
 
 **Code**
