@@ -1,4 +1,4 @@
-**[Home](Home)**
+**[Home](Home)** · [maker-connect.xyz](https://maker-connect.xyz)
 
 **Guides**
 - [Getting Started](Getting-Started)
