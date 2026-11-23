@@ -38,6 +38,10 @@ Spool scanned, steady | Saved: 231 g booked on Timo | A new spool, QR label prin
 
 The deck is black, so the keys use the dark colours of the [House Style](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-House-Style): every key is a card with the one 45° cut corner top right, status colours are their own and never translucent, the house colour `#93A682` carries dark text.
 
+## Built so far (work in progress)
+
+On the branch `wip/191-192`, not in a release: **the agent drives the deck** (see [The Agent](The-Agent#a-stream-deck-idea-work-in-progress)). It shows the agent's own devices as their cards on the agent's page show them, read only, in this style, with the bottom row as navigation; a card on the agent's page turns it on and off. It does not talk to the hub yet: the groups and pages of machines, the lockers and the weigh station above need the hub and a new part of the agent's protocol (to be written).
+
 ## Still open
 
 - How the deck talks to the hub: keys in, what each key shows out (a new part of the agent's protocol).

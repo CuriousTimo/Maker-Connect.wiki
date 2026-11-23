@@ -36,6 +36,18 @@ Open `http://<that computer>:8470` in a browser.
 - **Reset the registration**: the device forgets its token, and is no longer known at the hub until it is added again with a new code.
 - **This agent**, **Load** and **Computer**: which build it is, how busy it is, and what it runs on.
 
+## A Stream Deck (idea, work in progress)
+
+> Not in a release yet: on the branch `wip/191-192`; see [Stream Deck](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Stream-Deck) and [#190](https://github.com/CuriousTimo/Maker-Connect/issues/190).
+
+An Elgato Stream Deck plugged into the agent's computer shows this agent's devices on its keys. It is **local to the agent**: it does not register at the hub and sends nothing there yet.
+
+- Its card on the agent's page: **Turn on** / **Turn off**, as every card; while on, the agent looks for a deck once a second and connects when one is there. The card says which deck, or why none is connected.
+- On the deck, **read only**: the top row shows each device as its card here shows it (state in its colour, its status line) and the hub's link; press a device for its page (state, hub, status, registered). The bottom row is always navigation: Back, and in the middle where you are (press it to go home).
+- **Close the Elgato app** first: it holds the deck (not tried what the card says then).
+- **On Linux** the deck needs udev rules to be opened without root: deckhand's `40-streamdeck.rules` (not tried yet). **Windows**: not tried.
+- Tried on a Stream Deck Original V2 on macOS. Unplugging it while it runs: not tried.
+
 ## What it keeps
 
 In `--dir`, one folder per device (`dymo`, `labelwriter-450`, `marlin`), each with a `prusa_printer_settings.ini` as PrusaLink keeps it: the hub's address, the device's token and serial number, whether its module is on, and for a Marlin printer its serial port. A Marlin printer's files are in `marlin/gcodes/`.
