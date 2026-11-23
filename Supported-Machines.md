@@ -3,7 +3,7 @@
 | Devices | How they connect | The one reference | On real hardware |
 |---|---|---|---|
 | **Prusa MINI** (Buddy 6.4 and later) | Its own firmware, Prusa Connect's WebSocket: no agent | Buddy 6.4.0, Prusa's self-hosted Prusa Connect | Yes: a MINI on Buddy 8.0.2 |
-| **3D printers on Marlin** | Agent, USB serial (Linux and macOS) | OctoPrint 1.11.8; Bed Level Visualizer 1.1.2 for the mesh | Yes: an AtomX MK3 on Marlin 2.1.2.10 |
+| **3D printers on Marlin** | Agent, USB serial (Linux, macOS and Windows; on Windows no files yet, [#184](https://github.com/CuriousTimo/Maker-Connect/issues/184); the printer's SD card not yet, [#84](https://github.com/CuriousTimo/Maker-Connect/issues/84)) | OctoPrint 1.11.8; Bed Level Visualizer 1.1.2 for the mesh | Yes: an AtomX MK3 on Marlin 2.1.2.10 |
 | **DYMO LabelManager PnP** (tape) | Agent, USB HID: no driver | labelle | Yes |
 | **DYMO LabelWriter 450** (labels) | Agent, USB: no driver | DYMO's CUPS driver 1.4.0, DYMO Connect's catalogue | Yes |
 | **Network cameras** (RTSP, ONVIF) | Straight to the hub | retina, go2rtc | Yes: an LSC Smart Connect camera |
