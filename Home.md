@@ -50,7 +50,7 @@ v2 runs on a test hub; nothing of v1 is kept. Built and tried on real hardware:
 
 1. **One protocol for every device**: the printer side of Prusa Connect, the agent a port of Prusa's Connect SDK.
 2. **The Prusa MINI** on its own firmware (Buddy 6.4 and later, tried on 8.0.2), no agent.
-3. **The agent** with three devices side by side: the DYMO LabelManager PnP, the LabelWriter 450, and a Marlin printer (an AtomX MK3): printing, the terminal, its M115 name, **Probe bed** with the mesh as Bed Level Visualizer reads it.
+3. **The agent** with four devices side by side: the DYMO LabelManager PnP, the LabelWriter 450, a Marlin printer (an AtomX MK3: printing, the terminal, its M115 name, **Probe bed** with the mesh as Bed Level Visualizer reads it) and a GRBL laser (reporting only so far). On Linux; on Windows a Marlin printer connected and answered (files not yet), and it runs on macOS.
 4. **The hub** on PostgreSQL, the pages after Prusa Connect, [materials](Materials) compatible with Spoolman, network cameras with ONVIF.
 
 Next, in order: the [roadmap](https://github.com/CuriousTimo/Maker-Connect/issues/144): agent updates, lasers, the MK3, scales and USB webcams on the agent, then the first v2 release with this wiki as its manual.

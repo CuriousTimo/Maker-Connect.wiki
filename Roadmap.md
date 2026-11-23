@@ -146,7 +146,7 @@ Where an idea comes from another project, it says so: ideas only, built our own 
 
 - **Permissions** (2026-11-06): who may use which machine, per machine or per machine group, as use or operate, until a date. A matrix of people and groups, under Space → Members. For everyone, owners included: managing is not using. Whoever adds a machine may operate it.
 - **Materials**, compatible with [Spoolman](https://github.com/Donkie/Spoolman) (see [Materials](Materials)): QR labels, a barcode scanner and the camera, NFC tags, SpoolmanDB, jobs counting off; locations with dry boxes and their slots, a board with the machines on top, what fits where; duplicating a spool or a filament. The loaded spool on the machine's card: "S-0007 · Galaxy Black · 412 g left".
-- **Label printers**: the DYMO LabelManager PnP.
+- **Label printers**: the DYMO LabelManager PnP and the LabelWriter 450.
 - **Print farm, partly**: see [Print Farm](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Print-Farm) for the list, upkeep on printing hours among it.
 - From OctoFarm: **cool enough to take** (a finished print shown cooling, then waiting to be taken), **a machine out of use** with why, **speed and flow** set from Control.
 - **Files**: filters by type and machine, a list view with fixed columns, the storage as a bar, many removed at once.

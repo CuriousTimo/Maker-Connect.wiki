@@ -8,16 +8,16 @@
 | **DYMO LabelWriter 450** (labels) | Agent, USB: no driver | DYMO's CUPS driver 1.4.0, DYMO Connect's catalogue | Yes |
 | **Network cameras** (RTSP, ONVIF) | Straight to the hub | retina, go2rtc | Yes: an LSC Smart Connect camera |
 
-Ported and proved, not yet on the agent in v2: **lasers on GRBL** (LaserFoundry v0.5.0, [#89](https://github.com/CuriousTimo/Maker-Connect/issues/89)), **DYMO M-series scales** (usbscale, [#129](https://github.com/CuriousTimo/Maker-Connect/issues/129)), **USB webcams** (nokhwa, [#5](https://github.com/CuriousTimo/Maker-Connect/issues/5)). Still to port: the **Prusa MK3S and MK2.5S** (PrusaLink, [#78](https://github.com/CuriousTimo/Maker-Connect/issues/78)). **Klipper** through Moonraker connects by itself, not yet checked against Moonraker nor tried on a real printer ([#9](https://github.com/CuriousTimo/Maker-Connect/issues/9)).
+**Lasers on GRBL** (LaserFoundry v0.6.0) are on the agent, reporting only so far ([#163](https://github.com/CuriousTimo/Maker-Connect/issues/163); buttons and jobs: [#164](https://github.com/CuriousTimo/Maker-Connect/issues/164)). Ported and proved, not yet on the agent in v2: **DYMO M-series scales** (usbscale, [#129](https://github.com/CuriousTimo/Maker-Connect/issues/129)), **USB webcams** (nokhwa, [#5](https://github.com/CuriousTimo/Maker-Connect/issues/5)). Still to port: the **Prusa MK3S and MK2.5S** (PrusaLink, [#78](https://github.com/CuriousTimo/Maker-Connect/issues/78)). **Klipper** through Moonraker connects by itself, not yet checked against Moonraker nor tried on a real printer ([#9](https://github.com/CuriousTimo/Maker-Connect/issues/9)).
 
 | The agent runs on | Build | On real hardware |
 |---|---|---|
 | Linux ARM64: Raspberry Pi 4 and 5, Orange Pi Zero3 | `linux-aarch64` | Yes: a Raspberry Pi |
-| macOS, Apple silicon; Windows 10/11, x64 | `macos-aarch64`, `windows-x86_64.exe` | Tried again before the first v2 release ([#141](https://github.com/CuriousTimo/Maker-Connect/issues/141)) |
+| macOS, Apple silicon; Windows 10/11, x64 | `macos-aarch64`, `windows-x86_64.exe` | Both run (2026-11-23). Windows: a Marlin printer connected and answering, files not yet ([#184](https://github.com/CuriousTimo/Maker-Connect/issues/184), [#185](https://github.com/CuriousTimo/Maker-Connect/issues/185)); a release for both: [#141](https://github.com/CuriousTimo/Maker-Connect/issues/141) |
 
 ## The machines
 
-Every machine Maker Connect has a profile for: 331 machines of 99 brands. When a machine reports its model (a Prusa MINI on Prusa Connect gives its printer type), the hub picks the matching profile; otherwise it is chosen on the machine's **Machine** tab. A Marlin printer names itself with `M115`: when exactly one profile has that name, it gets that profile by itself. The agent itself does not recognise machines: you say what is on its port with `--mode`. A virtual one of each can be added to try it.
+Every machine Maker Connect has a profile for: 331 machines of 99 brands. When a machine reports its model (a Prusa MINI on Prusa Connect gives its printer type), the hub picks the matching profile; otherwise it is chosen on the machine's **Machine** tab. A Marlin printer names itself with `M115`: when exactly one profile has that name, it gets that profile by itself. The agent itself does not recognise machines: on its page you turn on the device's card and, for a Marlin printer or a laser, choose its serial port. A virtual one of each can be added to try it.
 
 Most 3D printers come from [Marlin's example configurations](https://github.com/MarlinFirmware/Configurations) (marlin-configurations@ef42fa5), more from [Klipper's printer configurations](https://github.com/Klipper3d/klipper/tree/master/config) (klipper-config@0cee841: those Marlin's do not have; a printer on Klipper is not connected yet); the others were made by hand. Made by `scripts/import-profiles.sh`.
 

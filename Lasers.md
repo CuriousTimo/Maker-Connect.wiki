@@ -1,10 +1,10 @@
-Lasers on GRBL (an Ortur Laser Master, most diode lasers) are driven by a port of [LaserFoundry](https://github.com/StitchFoundry/laserfoundry) v0.5.0. A real laser through the agent is still to come in v2 ([#89](https://github.com/CuriousTimo/Maker-Connect/issues/89)).
+Lasers on GRBL (an Ortur Laser Master, most diode lasers) are driven by a port of [LaserFoundry](https://github.com/StitchFoundry/laserfoundry) v0.6.0. In v2 the laser is a device of the agent, **reporting only so far** ([#163](https://github.com/CuriousTimo/Maker-Connect/issues/163)); its buttons and jobs through the agent come with [#164](https://github.com/CuriousTimo/Maker-Connect/issues/164).
 
 ![A laser's Control tab: the work area with the head, the jog pad, the step and speed, the origin buttons](images/laser-control.png)
 
 ## Setting one up
 
-A real laser through the agent comes with [#89](https://github.com/CuriousTimo/Maker-Connect/issues/89): it will be set up as the other devices on the agent's page ([The Agent](The-Agent)), then added with its code; its profile gives the work area.
+On the agent's page ([The Agent](The-Agent)) choose the laser's serial port on its card and turn it on; then add it on the hub with the code it shows. Its profile gives the work area. So far the agent reports the laser's state; the buttons below and jobs through the agent come with [#164](https://github.com/CuriousTimo/Maker-Connect/issues/164), framing on a real laser through it with [#91](https://github.com/CuriousTimo/Maker-Connect/issues/91).
 
 ## The Control tab
 

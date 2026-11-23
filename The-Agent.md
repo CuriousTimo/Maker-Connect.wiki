@@ -7,8 +7,9 @@ The agent is the small program on a computer beside your machines: a Raspberry P
 | DYMO LabelManager PnP (tape) | USB HID, no driver | [labelle](https://github.com/labelle-org/labelle) |
 | DYMO LabelWriter 450 (labels) | USB, no driver | DYMO's CUPS driver 1.4.0, with DYMO Connect's catalogue of rolls |
 | A 3D printer on Marlin | USB serial | OctoPrint 1.11.8's serial layer |
+| A laser on GRBL (reporting only so far) | USB serial | the gnea/grbl wiki, and LaserFoundry v0.6.0 where it is silent |
 
-Each device's port is proved against its reference by an audit: see [docs/audits](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/audits/README.md). Ported and proved but not yet on the agent: GRBL lasers (LaserFoundry), DYMO scales (usbscale) and USB webcams (nokhwa). A Prusa MK3 (PrusaLink) is still to be ported. The [roadmap](https://github.com/CuriousTimo/Maker-Connect/issues/144) has the order.
+Each device's port is proved against its reference by an audit: see [docs/audits](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/audits/README.md). A GRBL laser is on the agent, reporting only so far ([#164](https://github.com/CuriousTimo/Maker-Connect/issues/164) brings its buttons and jobs). Ported and proved but not yet on the agent: DYMO scales (usbscale) and USB webcams (nokhwa). A Prusa MK3 (PrusaLink) is still to be ported. The [roadmap](https://github.com/CuriousTimo/Maker-Connect/issues/144) has the order.
 
 ## Starting it
 
@@ -100,7 +101,7 @@ The agent runs on a Pi with a 64-bit OS (Raspberry Pi 4 or 5, Raspberry Pi OS 64
 
    `systemctl --user enable --now maker-connect-agent`, and `sudo loginctl enable-linger $USER` so it runs without anyone logged in. Its log: `journalctl --user -u maker-connect-agent -f`.
 
-Windows and macOS builds exist; for v2 they are tried again before the first release ([#141](https://github.com/CuriousTimo/Maker-Connect/issues/141)).
+The Windows and macOS builds run too (2026-11-23): on Windows a Marlin printer connected and answered, but the agent cannot be sent a file there yet ([#184](https://github.com/CuriousTimo/Maker-Connect/issues/184)); a release for both: [#141](https://github.com/CuriousTimo/Maker-Connect/issues/141).
 
 ## Building it
 
