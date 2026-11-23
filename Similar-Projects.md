@@ -8,7 +8,7 @@ Many projects manage 3D printers, and a few manage makerspaces with machine acce
 
 | Project | Licence | Written in | Last push | What it does |
 |---|---|---|---|---|
-| [OctoPrint](https://github.com/OctoPrint/OctoPrint) | AGPL-3.0 | Python | 2026-11 | One printer per install, with many plugins |
+| [OctoPrint](https://github.com/OctoPrint/OctoPrint) | AGPL-3.0 | Python | 2026-11 | One printer per instance, with many plugins; several instances on one server work but are not supported ([forum](https://community.octoprint.org/t/multiple-printers-per-server-megathread/7778)) |
 | [Obico](https://github.com/TheSpaghettiDetective/obico-server) | AGPL-3.0 | Python, Vue | 2026-11 | Self-hosted; spots failing prints from the camera |
 | [Moonraker](https://github.com/Arksine/moonraker) | GPL-3.0 | Python | 2026-10 | The API in front of Klipper |
 | [Mainsail](https://github.com/mainsail-crew/mainsail), [Fluidd](https://github.com/fluidd-core/fluidd) | GPL-3.0 | Vue, TypeScript | 2026-11 | Web pages for one Klipper printer |
