@@ -2,12 +2,13 @@ Label printers are a real maker tool, and almost always awkward because of their
 
 ## Supported
 
-| Printer | Connection | Status |
-|---|---|---|
-| DYMO LabelManager PnP (tape) | USB, through the agent | **Tried** on a Raspberry Pi, 12 mm tape. Follows labelle |
-| DYMO LabelWriter 450 (die-cut labels) | USB, through the agent | **Tried** on the real printer. Follows DYMO's CUPS driver 1.4.0, with DYMO Connect's catalogue |
-| DYMO LabelWriter 320 (die-cut labels) | USB, through the agent | **Tried** on the real printer. Follows DYMO's CUPS driver 1.4.0, with the label sizes of its PPD. Where the print sits across the label is still open ([#25](https://github.com/CuriousTimo/Maker-Connect/issues/25)) |
-| Brother QL, PT; other DYMO families | | Next: from [thermal-label](https://thermal-label.github.io/)'s protocol notes |
+| Printer | Connection | Reference | Status |
+|---|---|---|---|
+| DYMO LabelManager PnP (tape) | USB, through the agent | labelle | **Tried** on a Raspberry Pi, 12 mm tape |
+| DYMO LabelWriter 450 (die-cut labels) | USB, through the agent | DYMO's CUPS driver 1.4.0 with `lw450.ppd` (DYMO Connect 1.6.4.18); the rolls from DYMO Connect's catalogue | **Tried** on the real printer |
+| DYMO LabelWriter 320 (die-cut labels) | USB, through the agent | DYMO's CUPS driver 1.4.0 with `lw320.ppd` (DYMO Connect 1.6.4.18); the rolls are that PPD's label sizes | **Tried** on the real printer. Where the print sits across the label is still open ([#25](https://github.com/CuriousTimo/Maker-Connect/issues/25)) |
+| Other DYMO LabelWriters | | One per PPD that DYMO Connect 1.6.4.18 has. The PPDs we have decide what we can support | Planned: the checklist of every PPD is [#232](https://github.com/CuriousTimo/Maker-Connect/issues/232). The 550, 5XL and Wireless only if hardware is donated ([#231](https://github.com/CuriousTimo/Maker-Connect/issues/231)) |
+| Brother QL, PT; other DYMO families | | | Next: from [thermal-label](https://thermal-label.github.io/)'s protocol notes |
 
 ## Setting up a DYMO LabelManager PnP
 
