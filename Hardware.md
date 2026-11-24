@@ -27,6 +27,10 @@ The data is [docs/hardware.json](https://github.com/CuriousTimo/Maker-Connect/bl
 | DYMO LabelManager 420P, LabelManager Wireless PnP, MobileLabeler | Agent, USB (tape) | **Same driver, not tested** | Driven like the DYMO LabelManager PnP: labelle 5e8f1e5, src/labelle/lib/constants.py:37-49 | labelle itself calls these unconfirmed. |
 | DYMO LabelWriter 450 | Agent, USB (labels) | **Verified on hardware** | 2026-11-21, [982b2fb](https://github.com/CuriousTimo/Maker-Connect/commit/982b2fb): labels printed from the hub, two side by side on an S0722530 roll |  |
 | DYMO LabelWriter 450 Turbo, LabelWriter 450 DUO (labels) | Agent, USB (labels) | **Same driver, not tested** | Driven like the DYMO LabelWriter 450: dymo-cups-drivers 1.4.0, src/lw/raster2dymolw.cpp:92-98 |  |
+| DYMO LabelWriter 400, LabelWriter 400 Turbo, LabelWriter DUO (labels) | Agent, USB (labels) | **Same driver, not tested** | Driven like the DYMO LabelWriter 450: dymo-cups-drivers 1.4.0, src/lw/raster2dymolw.cpp:92-98 | Their label sizes differ from the 450's: their own PPD data (DYMO Connect 1.6.4.18) is not in the agent yet. |
+| DYMO LabelWriter 320, LabelWriter 330, LabelWriter 330 Turbo | Agent, USB (labels) | **Planned** | [#25](https://github.com/CuriousTimo/Maker-Connect/issues/25) | DYMO's filter drives them with its base class, not the 450's. |
+| DYMO LabelWriter 4XL, LabelWriter 300, 310, 315, LabelWriter SE450 | Agent, USB (labels) | **Planned** | [#216](https://github.com/CuriousTimo/Maker-Connect/issues/216) | Another print width than the 450's. |
+| DYMO LabelWriter Twin Turbo, LabelWriter 450 Twin Turbo | Agent, USB (labels) | **Planned** | [#217](https://github.com/CuriousTimo/Maker-Connect/issues/217) | Two rolls. |
 
 ## Lasers
 
