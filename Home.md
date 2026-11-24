@@ -29,7 +29,7 @@ Every device follows one reference, proved by audits (see [docs/audits](https://
 - [Updates](Updates): the hub updates itself, signed, with a way back
 - [The Agent](The-Agent): its page, the devices it drives, a Raspberry Pi, building it
 - [Lasers](Lasers): GRBL lasers, the jog pad, the origin, loading a job, framing it and starting it at the laser; laser design in the browser (Prepare)
-- [Label Printers](Label-Printers): the DYMO LabelManager PnP (tape) and LabelWriter 450 (labels), the label editor, QR codes and barcodes, tapes and rolls, the battery
+- [Label Printers](Label-Printers): the DYMO LabelManager PnP (tape) and LabelWriters 450 and 320 (labels), the label editor, QR codes and barcodes, tapes and rolls, the battery
 - [Materials](Materials): filament and tapes, spools and cassettes with codes and labels, locations and dry boxes with slots, a barcode scanner, weighing; compatible with Spoolman
 - [Machine Profiles](Machine-Profiles): what a profile says about a model, and adding one
 - [Supported Machines](Supported-Machines): the 331 machines with a profile, by brand, with their firmware

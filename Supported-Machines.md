@@ -6,6 +6,7 @@
 | **3D printers on Marlin** | Agent, USB serial (Linux, macOS and Windows; on Windows no files yet, [#184](https://github.com/CuriousTimo/Maker-Connect/issues/184); the printer's SD card not yet, [#84](https://github.com/CuriousTimo/Maker-Connect/issues/84)) | OctoPrint 1.11.8; Bed Level Visualizer 1.1.2 for the mesh | Yes: an AtomX MK3 on Marlin 2.1.2.10 |
 | **DYMO LabelManager PnP** (tape) | Agent, USB HID: no driver | labelle | Yes |
 | **DYMO LabelWriter 450** (labels) | Agent, USB: no driver | DYMO's CUPS driver 1.4.0, DYMO Connect's catalogue | Yes |
+| **DYMO LabelWriter 320** (labels) | Agent, USB: no driver | DYMO's CUPS driver 1.4.0, its PPD's label sizes | Yes |
 | **Network cameras** (RTSP, ONVIF) | Straight to the hub | retina, go2rtc | Yes: an LSC Smart Connect camera |
 
 **Lasers on GRBL** (LaserFoundry v0.6.0) are on the agent, reporting only so far ([#163](https://github.com/CuriousTimo/Maker-Connect/issues/163); buttons and jobs: [#164](https://github.com/CuriousTimo/Maker-Connect/issues/164)). Ported and proved, not yet on the agent in v2: **DYMO M-series scales** (usbscale, [#129](https://github.com/CuriousTimo/Maker-Connect/issues/129)), **USB webcams** (nokhwa, [#5](https://github.com/CuriousTimo/Maker-Connect/issues/5)). Still to port: the **Prusa MK3S and MK2.5S** (PrusaLink, [#78](https://github.com/CuriousTimo/Maker-Connect/issues/78)). **Klipper** through Moonraker connects by itself, not yet checked against Moonraker nor tried on a real printer ([#9](https://github.com/CuriousTimo/Maker-Connect/issues/9)).
@@ -34,7 +35,7 @@ The AtomX MK3 also has `HEATER_0_MINTEMP` and `BED_MINTEMP` set to 1 °C (`Confi
 
 ## The machines
 
-Every machine Maker Connect has a profile for: 331 machines of 99 brands. When a machine reports its model (a Prusa MINI on Prusa Connect gives its printer type), the hub picks the matching profile; otherwise it is chosen on the machine's **Machine** tab. A Marlin printer names itself with `M115`: when exactly one profile has that name, it gets that profile by itself. The agent itself does not recognise machines: on its page you turn on the device's card and, for a Marlin printer or a laser, choose its serial port. A virtual one of each can be added to try it.
+Every machine Maker Connect has a profile for: 332 machines of 99 brands. When a machine reports its model (a Prusa MINI on Prusa Connect gives its printer type), the hub picks the matching profile; otherwise it is chosen on the machine's **Machine** tab. A Marlin printer names itself with `M115`: when exactly one profile has that name, it gets that profile by itself. The agent itself does not recognise machines: on its page you turn on the device's card and, for a Marlin printer or a laser, choose its serial port. A virtual one of each can be added to try it.
 
 Most 3D printers come from [Marlin's example configurations](https://github.com/MarlinFirmware/Configurations) (marlin-configurations@ef42fa5), more from [Klipper's printer configurations](https://github.com/Klipper3d/klipper/tree/master/config) (klipper-config@0cee841: those Marlin's do not have; a printer on Klipper is not connected yet); the others were made by hand. Made by `scripts/import-profiles.sh`.
 
@@ -235,6 +236,7 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 | Model | Kind | Size | Firmware | From |
 |---|---|---|---|---|
 | LabelManager PnP | Label printer | 6, 9, 12 mm tape | dymo-d1 | by hand |
+| LabelWriter 320 | Label printer |  mm tape | dymo-lw | by hand |
 | LabelWriter 450 | Label printer |  mm tape | dymo-lw | by hand |
 
 ### Dagoma
@@ -549,7 +551,7 @@ Most 3D printers come from [Marlin's example configurations](https://github.com/
 
 | Model | Kind | Size | Firmware | From |
 |---|---|---|---|---|
-| Laser Master 2 Pro S2 | Laser | 400 × 400 mm | grbl | by hand |
+| Laser Master 2 Pro S2 (10W module) | Laser | 400 × 400 mm | grbl | by hand |
 | Laser Master 3 (10W module) | Laser | 400 × 400 mm | grbl | by hand |
 | Laser Master 3 LE 5W | Laser | 400 × 400 mm | grbl | by hand |
 

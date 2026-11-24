@@ -6,6 +6,7 @@ Label printers are a real maker tool, and almost always awkward because of their
 |---|---|---|
 | DYMO LabelManager PnP (tape) | USB, through the agent | **Tried** on a Raspberry Pi, 12 mm tape. Follows labelle |
 | DYMO LabelWriter 450 (die-cut labels) | USB, through the agent | **Tried** on the real printer. Follows DYMO's CUPS driver 1.4.0, with DYMO Connect's catalogue |
+| DYMO LabelWriter 320 (die-cut labels) | USB, through the agent | **Tried** on the real printer. Follows DYMO's CUPS driver 1.4.0, with the label sizes of its PPD. Where the print sits across the label is still open ([#25](https://github.com/CuriousTimo/Maker-Connect/issues/25)) |
 | Brother QL, PT; other DYMO families | | Next: from [thermal-label](https://thermal-label.github.io/)'s protocol notes |
 
 ## Setting up a DYMO LabelManager PnP
@@ -28,6 +29,15 @@ The PnP has a battery and switches itself off after a while; it then shows as Di
 5. It has its own **Label** page. Under the roll loaded, choose your roll from DYMO Connect's 57 rolls, by the number on the box (for example `S0722530`, which holds two labels side by side). The label is drawn at that roll's size.
 
 Labels print on the real printer.
+
+## Setting up a DYMO LabelWriter 320
+
+The same steps as for the 450, with two differences:
+
+- On the agent's page, switch on the **DYMO LabelWriter 320**.
+- DYMO Connect's catalogue does not list the 320. Its rolls are the label sizes in DYMO's PPD for it (`lw320.ppd`), each with the number on DYMO's box and its name, for example `11353 Multi-Purpose`.
+
+If the print sits to one side, move it with the shift controls on the Label page. They are kept per printer and roll.
 
 ## The label editor
 
