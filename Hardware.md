@@ -13,7 +13,7 @@ The data is [docs/hardware.json](https://github.com/CuriousTimo/Maker-Connect/bl
 
 | Model | How it connects | Status | Proof | Note |
 |---|---|---|---|---|
-| Prusa MINI | Its own firmware (Buddy 8.0.2), Prusa Connect protocol | **Verified on hardware** | 2026-11-21, [982b2fb](https://github.com/CuriousTimo/Maker-Connect/commit/982b2fb): moving and heating | Sending files from the hub to a MINI on Buddy 8.0.2 still needs fixing ([#212](https://github.com/CuriousTimo/Maker-Connect/issues/212)). Full Buddy support is not finished ([#87](https://github.com/CuriousTimo/Maker-Connect/issues/87)). |
+| Prusa MINI | Its own firmware (Buddy 8.0.2), Prusa Connect protocol | **Verified on hardware** | 2026-11-24, [e1d2d5b](https://github.com/CuriousTimo/Maker-Connect/commit/e1d2d5b): moving and heating (2026-11-21); files sent from the hub's Files page to its USB stick, and a file already on the stick left alone (#212) | Full Buddy support is not finished ([#87](https://github.com/CuriousTimo/Maker-Connect/issues/87)). |
 | AtomX MK3 (Marlin 2.1.2.10) | Agent, USB serial | **Verified on hardware** | 2026-11-23, [c117d75](https://github.com/CuriousTimo/Maker-Connect/commit/c117d75): a 20 mm test cube (dry-cube-20mm.gcode) run from the hub, with progress and time left on the printer's screen | The printer's own SD card is not supported yet ([#84](https://github.com/CuriousTimo/Maker-Connect/issues/84)). |
 | Prusa MK3, MK3S, MK2.5S | Agent, USB serial (a port of PrusaLink) | **Planned** | [#78](https://github.com/CuriousTimo/Maker-Connect/issues/78) |  |
 | Klipper printers | Moonraker | **Planned** | [#105](https://github.com/CuriousTimo/Maker-Connect/issues/105) | Tested against a simulated printer only. |
