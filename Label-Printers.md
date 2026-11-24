@@ -7,6 +7,7 @@ Label printers are a real maker tool, and almost always awkward because of their
 | DYMO LabelManager PnP (tape) | USB, through the agent | labelle | **Tried** on a Raspberry Pi, 12 mm tape |
 | DYMO LabelWriter 450 (die-cut labels) | USB, through the agent | DYMO's CUPS driver 1.4.0 with `lw450.ppd` (DYMO Connect 1.6.4.18); the rolls from DYMO Connect's catalogue | **Tried** on the real printer |
 | DYMO LabelWriter 320 (die-cut labels) | USB, through the agent | DYMO's CUPS driver 1.4.0 with `lw320.ppd` (DYMO Connect 1.6.4.18); the rolls are that PPD's label sizes | **Tried** on the real printer. Where the print sits across the label is still open ([#233](https://github.com/CuriousTimo/Maker-Connect/issues/233)) |
+| DYMO LabelWriter 400 (die-cut labels) | USB, through the agent | DYMO's CUPS driver 1.4.0 with `lw400.ppd` (DYMO Connect 1.6.4.18); the rolls from DYMO Connect's catalogue, as the 450's | **Not tried** on a printer yet: checked against DYMO's own driver only ([audit](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/audits/dymo-labelwriter-400.md)) |
 | Other DYMO LabelWriters | | One per PPD that DYMO Connect 1.6.4.18 has. The PPDs we have decide what we can support | Planned: the checklist of every PPD, in steps, is [#232](https://github.com/CuriousTimo/Maker-Connect/issues/232). The 550, 5XL and Wireless only if hardware is donated ([#231](https://github.com/CuriousTimo/Maker-Connect/issues/231)) |
 | Brother QL, PT; other DYMO families | | | Next: from [thermal-label](https://thermal-label.github.io/)'s protocol notes |
 
@@ -39,6 +40,12 @@ The same steps as for the 450, with two differences:
 - DYMO Connect's catalogue does not list the 320. Its rolls are the label sizes in DYMO's PPD for it (`lw320.ppd`), each with the number on DYMO's box and its name, for example `11353 Multi-Purpose`.
 
 If the print sits to one side, move it with the shift controls on the Label page. They are kept per printer and roll.
+
+## Setting up a DYMO LabelWriter 400
+
+The same steps as for the 450, with one difference: on the agent's page, switch on the **DYMO LabelWriter 400**. Its rolls are DYMO Connect's, the same as the 450's, on the 400's own label sizes (for example `30321 Large Address`).
+
+Not tried on a printer yet. If you have a 400 and it works or does not, please say so in [#230](https://github.com/CuriousTimo/Maker-Connect/issues/230).
 
 ## The label editor
 
