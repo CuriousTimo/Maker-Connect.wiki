@@ -73,3 +73,36 @@ Inside the container:
 ## Agents
 
 Machines on USB stay on the computer they are plugged into, with the [agent](The-Agent) there. On the agent's page, set the hub's address to the container's new address.
+
+## Moving an existing hub here
+
+From a hub whose database runs in TimescaleDB's container (as in [docs/pi-hub.md](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/pi-hub.md)). Both must run the same TimescaleDB version (2.32.0).
+
+1. **Stop the old hub**, so nothing new comes in while you move it.
+2. **On the new container**, stop its hub: `systemctl stop maker-connect-hub`.
+3. **A full dump** of the old database, straight into the new container (from a computer that can reach both):
+   ```sh
+   ssh <old> 'docker exec maker-connect-db pg_dump -U postgres -Fc maker_connect' \
+     | ssh root@<new> 'cat > /root/maker_connect.dump'
+   ```
+4. **Restore it in the new container**, in place of its fresh database. Leave out the extension itself; TimescaleDB's own steps go around the restore:
+   ```sh
+   cd /root && chmod 644 maker_connect.dump && chmod 755 /root
+   pg_restore -l maker_connect.dump | grep -v -E " EXTENSION | COMMENT - EXTENSION " > toc.txt
+   P="runuser -u postgres -- psql -X -v ON_ERROR_STOP=1"
+   $P -c "DROP DATABASE maker_connect WITH (FORCE)"
+   $P -c "CREATE DATABASE maker_connect OWNER maker_connect_owner"
+   $P -d maker_connect -c "CREATE EXTENSION timescaledb" -c "SELECT timescaledb_pre_restore()"
+   runuser -u postgres -- pg_restore -d maker_connect -L toc.txt --exit-on-error maker_connect.dump
+   $P -d maker_connect -c "SELECT timescaledb_post_restore()" -c "ANALYZE"
+   chmod 700 /root && rm maker_connect.dump toc.txt
+   ```
+5. **The uploaded files**: copy the old hub's `maker-connect-files/` to `/var/lib/maker-connect/maker-connect-files/` and give it to the hub: `chown -R maker-connect:maker-connect /var/lib/maker-connect/maker-connect-files`.
+6. **Start the hub**: `systemctl start maker-connect-hub`. It asks for no setup code: the accounts came along.
+7. **Point the agents and printers at the new address.** For an agent, the `hostname` in each device's `prusa_printer_settings.ini`; then restart it.
+
+Keep the old database until the new hub has run well for a while.
+
+## Uninstall
+
+In the **Proxmox shell**: `pct stop <id> && pct destroy <id>`. That removes the container with the hub, its database and its files. Keep a dump first if you want the data.
