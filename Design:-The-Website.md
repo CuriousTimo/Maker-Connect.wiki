@@ -127,7 +127,7 @@ any tab.
   |---|---|---|
   | **Overview** | statistics, live values, material, its job | |
   | **Control** | moving, heating, the jog pad, the terminal below it | Control and Terminal together |
-  | **Files** | the files on the machine | its USB stick: today a tab only for a Prusa |
+  | **Files** | the files on the machine, per storage | a Prusa's USB stick; a Marlin printer's agent storage and SD card |
   | **Data** | temperatures over time, the bed mesh | Telemetry and Bed level together |
   | **Settings** | as now | |
 
@@ -150,6 +150,16 @@ any tab.
     - the filament, the state
     - the project or order, with a link
     - pause or stop on the running one
+- **On Files:**
+  - **A choice of storage**, when the printer has more than one: a Marlin printer's agent
+    storage and its SD card. The first keeps its name ("agent's storage", "USB stick"),
+    another is named by its mountpoint ("SD Card"). The
+    storages are the ones the printer names: in its INFO (`storages`), and added or taken
+    away as the SDK says a medium came or went (MEDIUM_INSERTED, MEDIUM_EJECTED). A card
+    taken out goes from the choice; the folder shown goes back to the first storage.
+  - **A read-only storage** (the SD card, as PrusaLink attaches it) lists its files and
+    prints them. It has no *Send here*, *New folder* or *Delete*; the hub refuses those
+    there too.
 
 ## Queue
 
