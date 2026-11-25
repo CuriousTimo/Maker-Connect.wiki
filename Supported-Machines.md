@@ -3,7 +3,7 @@
 | Devices | How they connect | The one reference | On real hardware |
 |---|---|---|---|
 | **Prusa MINI** (Buddy 8.0.2) | Its own firmware, Prusa Connect's WebSocket: no agent | Buddy 8.0.2, Prusa's self-hosted Prusa Connect | Yes: a MINI on Buddy 8.0.2 |
-| **3D printers on Marlin** | Agent, USB serial (Linux, macOS and Windows; on Windows no files yet, [#184](https://github.com/CuriousTimo/Maker-Connect/issues/184); the printer's SD card not yet, [#84](https://github.com/CuriousTimo/Maker-Connect/issues/84)) | OctoPrint 1.11.8; Bed Level Visualizer 1.1.2 for the mesh | Yes: an AtomX MK3 on Marlin 2.1.2.10 |
+| **3D printers on Marlin** | Agent, USB serial (Linux, macOS and Windows; on Windows files are tested in CI, not yet with a printer, [#185](https://github.com/CuriousTimo/Maker-Connect/issues/185); the printer's SD card listed and printed, read only, [#84](https://github.com/CuriousTimo/Maker-Connect/issues/84)) | OctoPrint 1.11.8; Bed Level Visualizer 1.1.2 for the mesh | Yes: an AtomX MK3 on Marlin 2.1.2.10 |
 | **DYMO LabelManager PnP** (tape) | Agent, USB HID: no driver | labelle | Yes |
 | **DYMO LabelWriter 450** (labels) | Agent, USB: no driver | DYMO's CUPS driver 1.4.0, DYMO Connect's catalogue | Yes |
 | **DYMO LabelWriter 320** (labels) | Agent, USB: no driver | DYMO's CUPS driver 1.4.0, its PPD's label sizes | Yes |
@@ -14,7 +14,7 @@
 | The agent runs on | Build | On real hardware |
 |---|---|---|
 | Linux ARM64: Raspberry Pi 4 and 5, Orange Pi Zero3 | `linux-aarch64` | Yes: a Raspberry Pi |
-| macOS, Apple silicon; Windows 10/11, x64 | `macos-aarch64`, `windows-x86_64.exe` | Both run (2026-11-23). Windows: a Marlin printer connected and answering, files not yet ([#184](https://github.com/CuriousTimo/Maker-Connect/issues/184), [#185](https://github.com/CuriousTimo/Maker-Connect/issues/185)); a release for both: [#141](https://github.com/CuriousTimo/Maker-Connect/issues/141) |
+| macOS, Apple silicon; Windows 10/11, x64 | `macos-aarch64`, `windows-x86_64.exe` | Both run (2026-11-23). Windows: a Marlin printer connected and answering; files tested in CI, not yet with a printer ([#185](https://github.com/CuriousTimo/Maker-Connect/issues/185)); a release for both: [#141](https://github.com/CuriousTimo/Maker-Connect/issues/141) |
 
 ### Marlin firmware settings
 
