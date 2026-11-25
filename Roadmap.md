@@ -150,6 +150,7 @@ Where an idea comes from another project, it says so: ideas only, built our own 
 - **Print farm, partly**: see [Print Farm](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Print-Farm) for the list, upkeep on printing hours among it.
 - From OctoFarm: **cool enough to take** (a finished print shown cooling, then waiting to be taken), **a machine out of use** with why, **speed and flow** set from Control.
 - **Files**: filters by type and machine, a list view with fixed columns, the storage as a bar, many removed at once.
+- **The hub on Proxmox VE** (2026-11-25): one line in the Proxmox shell makes a container with the hub and its database, with an `update` command, the way the community-scripts work. See [Proxmox](Proxmox).
 
 ## Not taken
 
