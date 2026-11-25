@@ -2,6 +2,7 @@
 
 **Guides**
 - [Getting Started](Getting-Started)
+- [Proxmox](Proxmox)
 - [The Agent](The-Agent)
 - [Updates](Updates)
 - [Klipper](Klipper)

@@ -21,6 +21,8 @@ Download the hub for that computer from the [releases](https://github.com/Curiou
 
 The database (PostgreSQL 17, TimescaleDB's image), its roles and the nightly dumps are in the [README](https://github.com/CuriousTimo/Maker-Connect#try-it); a Raspberry Pi set up that way, step by step: [docs/pi-hub.md](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/pi-hub.md).
 
+**On Proxmox VE:** one line in the Proxmox shell makes a container with the hub and its database in it, and an `update` command: see [Proxmox](Proxmox).
+
 > **First start:** the hub prints a **setup code** in its log. Open it in a browser and make the first account with that code: it runs the server and owns the first space. Others come in by an invite link from the **Space** page, with a role (owner, admin, member, guest).
 
 ## 2. Add a machine
