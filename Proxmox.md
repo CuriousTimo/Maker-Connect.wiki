@@ -19,6 +19,7 @@ It asks a few questions. Press Enter to keep a default:
 | Disk | 16 GB |
 | Network bridge | `vmbr0` |
 | Address | DHCP, or a static address with gateway and DNS server (default: the Proxmox host's) |
+| Root password | none: the container's console then logs in as root by itself |
 | Storage | for the container's disk, and for the Debian template |
 
 Then it does the rest by itself, in a few minutes:
