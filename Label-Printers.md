@@ -6,7 +6,7 @@ Label printers are a real maker tool, and almost always awkward because of their
 |---|---|---|---|
 | DYMO LabelManager PnP (tape) | USB, through the agent | labelle | **Tried** on a Raspberry Pi, 12 mm tape |
 | DYMO LabelWriter 450 (die-cut labels) | USB, through the agent | DYMO's CUPS driver 1.4.0 with `lw450.ppd` (DYMO Connect 1.6.4.18); the rolls from DYMO Connect's catalogue | **Tried** on the real printer |
-| DYMO LabelWriter 320 (die-cut labels) | USB, through the agent | DYMO's CUPS driver 1.4.0 with `lw320.ppd` (DYMO Connect 1.6.4.18); the rolls are that PPD's label sizes | **Tried** on the real printer. Where the print sits across the label is still open ([#233](https://github.com/CuriousTimo/Maker-Connect/issues/233)) |
+| DYMO LabelWriter 320 (die-cut labels) | USB, through the agent | DYMO's CUPS driver 1.4.0 with `lw320.ppd` (DYMO Connect 1.6.4.18); the rolls from DYMO Connect's catalogue, as the 450's | **Tried** on the real printer. Where the print sits across the label is still open ([#233](https://github.com/CuriousTimo/Maker-Connect/issues/233)) |
 | DYMO LabelWriter 400 (die-cut labels) | USB, through the agent | DYMO's CUPS driver 1.4.0 with `lw400.ppd` (DYMO Connect 1.6.4.18); the rolls from DYMO Connect's catalogue, as the 450's | **Not tried** on a printer yet: checked against DYMO's own driver only ([audit](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/audits/dymo-labelwriter-400.md)) |
 | Other DYMO LabelWriters | | One per PPD that DYMO Connect 1.6.4.18 has. The PPDs we have decide what we can support | Planned: the checklist of every PPD, in steps, is [#232](https://github.com/CuriousTimo/Maker-Connect/issues/232). The 550, 5XL and Wireless only if hardware is donated ([#231](https://github.com/CuriousTimo/Maker-Connect/issues/231)) |
 | Brother QL, PT; other DYMO families | | | Next: from [thermal-label](https://thermal-label.github.io/)'s protocol notes |
@@ -37,9 +37,11 @@ Labels print on the real printer.
 The same steps as for the 450, with two differences:
 
 - On the agent's page, switch on the **DYMO LabelWriter 320**.
-- DYMO Connect's catalogue does not list the 320. Its rolls are the label sizes in DYMO's PPD for it (`lw320.ppd`), each with the number on DYMO's box and its name, for example `11353 Multi-Purpose`.
+- DYMO Connect itself does not list the 320, but its catalogue's rolls are all label sizes of the 320's PPD (`lw320.ppd`). So the 320 has the same 57 rolls as the 450, by the number on the box: `S0722530` (sold as 11353) holds two labels side by side.
 
 If the print sits to one side, move it with the shift controls on the Label page. They are kept per printer and roll.
+
+On every LabelWriter, the **Turn** starts where DYMO Connect has it for the roll (`DefaultOrientation` in its catalogue): turned 90° for most rolls, upright for square and small ones such as `30332 1 in x 1 in`. A turn you choose is kept per printer and roll.
 
 ## Setting up a DYMO LabelWriter 400
 

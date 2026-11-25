@@ -28,6 +28,12 @@ Where an idea comes from another project, it says so: ideas only, built our own 
 **Access**
 - Getting in, through doors with locks and an RFID or NFC badge per member. Home Assistant does the hardware at first: see [Door Access](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Door-Access). A machine switched on (relay or plug) only after a badge.
 
+**OpenPrintTag** (user, 2026-11-25: "ik wil OpenPrintTag 100% gebruiken"; [#275](https://github.com/CuriousTimo/Maker-Connect/issues/275))
+- Reading a spool's tag as Spoolman v0.27.1 does (the spool made from it), then Spoolman's label codes both ways, then all of [OpenPrintTag](https://openprinttag.org): every field, writing back to the tag, a Prusa printer's own reader, and its open material database (Devil Design among its 140 brands). It does not replace Spoolman: the tag travels with the spool, Materials keeps the stock.
+
+**Binary G-code for every printer** (user, 2026-11-25; [#279](https://github.com/CuriousTimo/Maker-Connect/issues/279))
+- The hub takes a `.bgcode` for any printer. A Prusa on its own Connect gets it as it is; a Marlin or a MK3 gets it converted to plain G-code, byte for byte as Prusa's libbgcode converts it.
+
 **Machines**
 - **More of the Prusa range**: XL tool heads, the Core One's chamber, MMU3, cancel object.
 - **Print farm, the rest**: what is still design in [Print Farm](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Print-Farm), and trying what is built on real printers.
@@ -129,7 +135,7 @@ Where an idea comes from another project, it says so: ideas only, built our own 
 - **A Stream Deck for quick management and overview** (idea, work in progress; [#190](https://github.com/CuriousTimo/Maker-Connect/issues/190)): keys that show the machines and act on them, the lockers, and a weigh station at the desk that books filament per member with their badge. A demo with made-up data runs on a deck: see [Stream Deck](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Stream-Deck).
 
 **The website**
-- A G-code viewer. Binary G-code (`.bgcode`) is read since 2026-11-06.
+- A G-code viewer. Binary G-code (`.bgcode`) is read since 2026-11-06; converting it for a Marlin or a MK3 is under Definitely.
 
 ## Possible
 

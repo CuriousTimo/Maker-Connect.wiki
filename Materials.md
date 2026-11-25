@@ -41,7 +41,7 @@ Type or scan into the search box, or anywhere on the page (a USB or Bluetooth ba
 - `S-0007` opens that spool; a link from a label (`…/stock#S-0007`) does too, and so do Spoolman's own labels (`WEB+SPOOLMAN:S-7`, `…/spool/show/7`): labels printed before moving here still work.
 - `L-0002` (a location's label) moves the open spool there, or shows what is there.
 - An **EAN** finds the filament it is the article number of, and starts adding spools of it.
-- An **NFC tag's UID** opens the spool it is linked to.
+- An **NFC tag's UID** opens the spool it is linked to. Reading what is on an [OpenPrintTag](https://openprinttag.org) (Prusa's open standard for a spool's tag), as Spoolman does, is planned: [#275](https://github.com/CuriousTimo/Maker-Connect/issues/275).
 - The camera button reads a **QR code or a barcode** with the camera (Chrome and Edge; the browser allows the camera on https or on localhost). A phone's own camera app opens a label's QR code directly.
 
 ## Jobs count it off
