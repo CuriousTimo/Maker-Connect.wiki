@@ -102,7 +102,7 @@ A job from the hub is downloaded into the agent's storage, then printed from the
 
 - **Pause** stops sending between two lines; **Resume** goes on; **Stop** ends the print.
 - The **terminal** on the machine's page sends G-code and shows what the printer answers.
-- The printer names itself with `M115`. When that name belongs to exactly one profile, the hub gives the printer that profile by itself; otherwise choose one on the machine's **Machine** tab.
+- The printer names itself with `M115`. When that name belongs to exactly one profile, the hub gives the printer that profile by itself; otherwise choose one on the machine's **Machine** tab, which shows the name beside the choice ("This printer calls itself: …"). A choice made for a name no profile knows is kept, so the name can join that profile ([Machine Profiles](Machine-Profiles#learned-from-real-printers)).
 - When the printer's firmware can level its bed (`Cap:AUTOLEVEL` in its `M115`), **Probe bed** on the machine's page measures it (`G28`, `G29`, `M420 V`), and the hub reads and draws the mesh as OctoPrint's Bed Level Visualizer does. To use that mesh when printing, the slicer's start G-code turns it on (`M420 S1` after `G28`), or measures again before each print (`G29` after `G28`).
 
 ## On a Raspberry Pi

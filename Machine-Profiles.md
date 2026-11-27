@@ -15,6 +15,15 @@ A profile is what Maker Connect knows of a machine model: its size, its firmware
 - **Hand-made wins**: a profile without the `source = "marlin-configurations@…"` line is never overwritten; delete that line from a made one to take it over. When both know a machine, the hand-made one is recognised first.
 - Run it now and then: Marlin updates its examples with each release.
 
+## Learned from real printers
+
+A printer's stock firmware names itself as its maker chooses, not as Marlin's examples do (an Ender 5 Pro says `Ender 5 Pro`, the examples `Ender-5 Pro`), and no reference keeps a list of these names ([#148](https://github.com/CuriousTimo/Maker-Connect/issues/148)). So the printers themselves are the source, never a forum:
+
+- **Seen:** the machine's **Machine** tab shows the name the printer gives itself in `M115` (`MACHINE_TYPE`) beside the profile choice.
+- **Kept:** when someone chooses a profile for a Marlin printer whose name no profile knows, the hub keeps the name, the profile chosen, the firmware it said (`FIRMWARE_NAME`) and when.
+- **Added:** `scripts/learned-names.sh` reads what a hub kept and adds each name to `profiles/learned.toml`: the name, the profile, the firmware and the day it was seen. That file is apart from the profiles, so making them again from Marlin's examples never loses a name; the hub adds each name to its profile's names (`[detect] machine_types`). From the next release on, every hub recognises it.
+- **Not for custom builds** (an AtomX, a Prutender): they match no model, so no profile is chosen for them and nothing is kept.
+
 ## By hand
 
 The Prusas (with their own recognition), the DYMO with its tapes, the **Vorons** (0.2, Trident and 2.4 in 250, 300 and 350, Switchwire, Legacy: from the stock configs in [VoronDesign](https://github.com/VoronDesign)'s repositories, GPL-3.0), and **ten diode lasers** from their makers' published specs (see [Lasers](Lasers)). A machine without a profile is drawn as one of its kind.
