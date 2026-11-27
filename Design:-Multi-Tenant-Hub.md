@@ -74,7 +74,7 @@ Plus tests that try to leak: one tenant's token against another's devices, files
 | **Membership** | A user in a tenant, with a role: *owner*, *admin*, *member*, *guest* |
 | **Permission** | Per device (or group of devices): *view*, *use* (run jobs, print labels), *operate* (move, heat, stop), *manage* (settings, remove) |
 | **Permission** | Given by an admin after a training (the laser course); some devices require it before *use*. In the code: *induction*. |
-| **Machine group** | Machines given permission on together ("3D printers FFF"), also those added later. A member gets the most of their permissions per machine and per group. New machines need permission. |
+| **Machine group** | (2026-11-27: becomes a *group* that also holds door locks, with time windows: [Devices and Rights](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Devices-and-Rights).) Machines given permission on together ("3D printers FFF"), also those added later. A member gets the most of their permissions per machine and per group. New machines need permission. |
 | **Booking** | A time slot on a device; outside it, *use* is refused to others |
 | **Audit** | Who did what on which device, kept per tenant |
 

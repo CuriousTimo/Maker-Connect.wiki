@@ -70,13 +70,13 @@ Because we build and manage the firmware ourselves, it can be kept tighter than 
 
   ![Status page on a phone](images/door-controller-status-phone.png)
 
-- **Setting up an empty board.** A new board, or one put back to empty, has no Wi-Fi yet and no screen. It then opens its own Wi-Fi hotspot, `Maker-Door-XXXX` (the last digits of its serial number), protected by a password printed on a sticker on the board. Connect a phone to it and a setup page opens:
+- **Setting up an empty board.** A new board, or one put back to empty, has no Wi-Fi yet and no screen. It then opens its own Wi-Fi hotspot, `Maker-Door-XXXX` (the last digits of its serial number), protected by one short password, the same on every board: `makerdoor`. Connect a phone to it and a setup page opens:
   1. Fill in the Wi-Fi network, its password, and the hub's address. The board saves them and joins the network.
   2. The board registers with the hub. The page shows a **code**; type it into the hub, as for a Prusa printer. If the hub cannot be reached, the board tries again after a minute with a new code.
   3. After that the hotspot is off. The page is reachable on the network at `door-xxxx.local`, read only, as described above.
 
   The setup page is the only page with fields, and only an empty board shows it, on its own hotspot.
-- **Back to empty only by hand.** The Wi-Fi and the link to the hub are erased only with a button on the board itself, never over the network. So nobody on the network can move the board to another hub. Which button is chosen when the board is in hand.
+- **Back to empty only by hand.** The Wi-Fi and the link to the hub are erased only with a button on the board itself, never over the network. So nobody on the network can move the board to another hub. On the KC868-A6 that is button **S2** (on GPIO0; S1 is reset and the firmware cannot read it), held down for **10 seconds**. To be checked on the board when it is in hand.
 - **The safety limits are in the code.** The 0.5 s pulse and the 10 s cooldown cannot be changed by any setting or command.
 
 **Secure Boot and flash encryption are optional during development.** A board without them runs any firmware and its flash can be read, so the user is warned clearly: on the controller's own page, in the hub next to the device, and in the setup steps. The warning says what is not protected and how to switch it on.
@@ -89,7 +89,7 @@ Before we start:
 ## Open questions
 
 - Who may open which locker, and how: a badge, the website, or both?
-- Which button on the KC868-A6 puts the board back to empty (check when the board is in hand).
+- Check on the board in hand that S2 (GPIO0) can be read after start-up, for putting the board back to empty.
 
 Answered:
 - **When the hub cannot be reached**, no lock opens: a lock opens only on an open command from the hub, and a command that arrives too late is refused.

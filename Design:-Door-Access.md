@@ -1,5 +1,7 @@
 > For makerspaces, in short and with how far each part is: **[maker-connect.xyz/makerspaces](https://maker-connect.xyz/makerspaces/)**.
 
+> **2026-11-27, superseded in part:** door rights are no longer apart from machine permissions, and there is no separate Access tab. See [Devices and Rights](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Devices-and-Rights): groups hold machines and locks, with time windows, opening hours and closed days; the door controller is a device under Space → Devices.
+
 **Status:** design (2026-11-06). A placeholder is in the website (Space → Access) with example rows; nothing works yet.
 
 Access means **getting in**: doors with locks, door sensors, RFID badges. It is separate from machine **permissions** (who may use which machine). They look alike, a person × a thing × a time, but serve different purposes: being in the building is not the same as being allowed on the laser.

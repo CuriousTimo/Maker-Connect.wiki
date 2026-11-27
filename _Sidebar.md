@@ -22,6 +22,7 @@
 - [Multi-Tenant Hub](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Multi-Tenant-Hub)
 - [Consumables and Stock](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Consumables-and-Stock)
 - [Print Farm](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Print-Farm)
+- [Devices and Rights](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Devices-and-Rights)
 - [Door Access](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Door-Access)
 - [Door Controller](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Door-Controller)
 - [The Website](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-The-Website)
