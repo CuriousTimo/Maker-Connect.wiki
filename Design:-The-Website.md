@@ -160,6 +160,17 @@ any tab.
   - **A read-only storage** (the SD card, as PrusaLink attaches it) lists its files and
     prints them. It has no *Send here*, *New folder* or *Delete*; the hub refuses those
     there too.
+  - **From this computer…**, beside *A file from Files…*, in a storage that can be written: a
+    file from the browser straight into the folder that is open, as Prusa Connect Local does
+    (`sends.svelte.ts`, `incoming.go`). It does not go into the space's Files:
+    - the browser uploads it to the hub as a temporary copy that no list shows
+      (`.pcl-incoming/<time>-<id>/` at Prusa): a row "Uploading to the hub" with a bar for the
+      bytes sent and a *Cancel* (Prusa: "Uploading to the server", "Cancel");
+    - then the hub sends it to the printer the way *Send here* does, with that transfer's bar;
+    - sent, already there, or stopped by someone: the copy goes at once;
+    - failed at the printer: the hub keeps the copy an hour (Prusa's `incomingKeep`), then the
+      sweep takes it (every 10 minutes, and at start). There is no *Send again* on it, as at
+      Prusa: to try again, the file is uploaded again.
 
 ## Queue
 
