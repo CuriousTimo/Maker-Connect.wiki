@@ -43,7 +43,7 @@ Grouped by what someone comes to do. In the sidebar, top to bottom:
 | Group | Pages | Now |
 |---|---|---|
 | — | **Now** (the home page: what runs, what waits for someone, what ends next) | new; today the home page is the machine list |
-| Work | **Machines**, **Queue** (projects and parts; the timeline) | Machines exists; Queue comes with the farm |
+| Work | **Machines**, **Queue** (projects and parts; the timeline), **Jobs** (every job that ran) | Machines exists; Queue comes with the farm; Jobs with [#71](https://github.com/CuriousTimo/Maker-Connect/issues/71) |
 | Stock | **Files**, **Materials** | as now |
 | — | the machines, live: each with its state; a printing one's row fills with its progress, as its cell on Now | the progress was a number only |
 | Bottom | the user menu: spaces, **Space** (members, access, tokens, audit), sign out | Space moves down here |
@@ -188,6 +188,17 @@ From Prusa Connect's queue and print-farm-manager's schedule:
   - move, duplicate, remove
 - **On a part: why it does not go out**, in words ("nothing with PETG loaded").
 
+## Jobs
+
+Every job of the space that ran, on every machine: prints, labels and burns ([#71](https://github.com/CuriousTimo/Maker-Connect/issues/71)). From Prusa Connect's Jobs screen (`reference/prusa-connect` `2e8c62b`, `packages/svelte/src/shell/jobs/jobs-screen.svelte`), read from `GET /api/v1/jobs` (Connect's list with our additions: `docs/design/api.md`, "The jobs list").
+
+- **Its columns**, as Connect's (`jobs-screen.svelte:87-95`): the file (it links to the file in Files; a label's is its name only, its picture is gone), the machine (it links to its page), the state, when it started, how long it took (empty while it runs), the progress (a bar while it runs). Ours beside them: who started it, and what kind (print, label, burn).
+- **Filters**: the machine, the person, the kind, how it ended (done, stopped, failed), and when it ended (from, to). Unlike Connect's screen, which reads the newest pages and filters them in the browser ("Showing the newest … prints", `frontend/src/locales/en.json:31`), each filter goes to the hub, so an older job is found too. A filter change starts at the newest again.
+- **Newest first**, 50 at a time; **Older** shows the next 50 (the answer's `cursor`).
+- **Empty**: "No jobs yet." With filters: "No jobs match these filters", and a button to clear them.
+- **Only reads.** Nothing is started, stopped or printed again from here: that stays on the machine's page (a laser's burn is never started from a list).
+- **Who sees what**: a job only on a machine the person may view.
+
 ## Smaller
 
 - **The space in the sidebar:** Farm shows the active organisation at the bottom-left
@@ -216,3 +227,4 @@ From Prusa Connect's queue and print-farm-manager's schedule:
 | 3 | A machine's page: the head, fewer tabs, statistics, job history, the material card |
 | 4 | Now (the home page) and the wall screen |
 | 5 | Queue and its timeline (with the farm's dispatcher) |
+| 6 | Jobs: every job of the space, with its filters ([#71](https://github.com/CuriousTimo/Maker-Connect/issues/71)) |
