@@ -1,4 +1,4 @@
-**Status:** design (2026-11-27), decided by the owner; not built yet. It replaces the separate Access area of [Door Access](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Door-Access) and widens machine groups in [Multi-Tenant Hub](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Multi-Tenant-Hub).
+**Status:** design (2026-11-27), decided by the owner. Built: Space → Devices, Add device, Instance (devices per space, door controllers, agents); groups with locks and Permissions per type with doors. Not built yet: the times. It replaces the separate Access area of [Door Access](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Door-Access) and widens machine groups in [Multi-Tenant Hub](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Multi-Tenant-Hub).
 
 The hub knows two kinds of things, and one set of rights over them.
 
