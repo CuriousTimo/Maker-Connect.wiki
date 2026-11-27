@@ -95,7 +95,8 @@ Where an idea comes from another project, it says so: ideas only, built our own 
 
 **The website**
 - Login, users and rights: see [Multi-Tenant Hub](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Multi-Tenant-Hub).
-- **Files**: filters on material and layer height; labels made in the editor cleaning themselves up after a while, unless kept.
+- **Files**: filters on material and layer height.
+- **Label templates**: a label kept as a template, to print again. Until then, a printed label is not kept.
 
 ## Maybe
 

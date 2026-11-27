@@ -59,7 +59,7 @@ The **Label** tab draws the label as SVG at the tape's size, and the preview sho
 - **Frame** and **Inverted** (white on a burned background).
 - **Code**: a **QR code**, **Code 128** or **EAN-13**, before the text. *What it encodes* defaults to the text.
 - **Drawing**: an SVG (or PNG) placed before the text at the tape's height.
-- **Print** sends the label as a PNG, one pixel a dot; it lands in **Files** as well, to print again.
+- **Print** sends the label as a PNG, one pixel a dot. A label is printed once and done: it is not kept in **Files**, and the hub removes its picture when the job ends. Saved templates may come later as their own feature.
 
 ### Codes that scan
 
