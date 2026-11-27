@@ -1,4 +1,4 @@
-**Status:** design (2026-11-27). Nothing is built yet. Issue [#210](https://github.com/CuriousTimo/Maker-Connect/issues/210).
+**Status:** first version built (2026-11-27, commit b50991a). Issue [#210](https://github.com/CuriousTimo/Maker-Connect/issues/210). Not built yet: the "Write guides" permission (only an admin edits now), guides on the machine pages, and drag to reorder (steps move with up/down buttons).
 
 **Guides** are step-by-step instructions for the machines in a space, such as "Changing the filament on the MINI" or "Changing the tape on the DYMO". Each step holds one action, with a large photo and, where needed, a warning.
 
