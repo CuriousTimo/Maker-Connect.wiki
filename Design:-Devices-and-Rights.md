@@ -34,6 +34,8 @@ Owner, 2026-11-27: Instance is "waar alle hubs en door controller … verschijne
 - **Add to space** does what pairing with the code does in that space (the same one statement); the code stays the way a space admin adds a device in their own space.
 - **Move** is the move a machine's page has ([decision](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/design/decisions/20261119-device-move.md)), with its confirm, refused while a job is open.
 - The **Agents** card stays below: per agent its release, computer, connection and its own page.
+- **An agent is placed as a whole.** Owner, 2026-11-27: "een agent in een space plaatsen moet al zijn devices ook in die space zetten, want die hangen er onder en hebben geen keuze". The select is on the agent's row; its devices show which agent they hang under and have no select of their own. *Place in space* takes every device of the agent: a waiting one is added, one in another space is moved; one with a job open stays where it is, and the page says which. A device on its own (a Prusa printer, a door controller) keeps its own select.
+- **A device's own management is on Instance, not in the space.** Owner, 2026-11-27, of the door controller's card (connection, firmware, locks, its page, update): "hoort niet in space/access maar in instance". Firmware and its update, the link to the device's page and its connection are the instance admin's; the space keeps what its people use (the locks, Open).
 
 ## Rights: one model for machines and doors
 
