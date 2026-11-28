@@ -1,10 +1,10 @@
 > For makerspaces, in short and with how far each part is: **[maker-connect.xyz/makerspaces](https://maker-connect.xyz/makerspaces/)**.
 
-**Status:** built (2026-11-27). The firmware runs on the KC868-A6 (issue #122): setup hotspot, the SDK's register and websocket, relay guard and watchdog, updates from the hub. The hub side is built too (issue #123). Still open: the tests with the four locks on the bench (issue #124).
+**Status:** built (2026-11-27) and tried on the bench (2026-11-28): the four locks open from the hub (issue #124). The firmware runs on the KC868-A6 (issue #122): setup hotspot, the SDK's register and websocket, relay guard and watchdog, updates from the hub. The hub side is built too (issue #123).
 
 A general **door controller**: our own firmware on a small relay board that opens locks and reports whether they are shut. Its first use is a **locker** function: a few small cabinet doors, each with its own lock. Later the same firmware can drive other doors.
 
-The firmware is our own, written for Maker Connect. Deliberately **not** ESPHome or Tasmota. This changes the first plan in [Door Access](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Door-Access), where Home Assistant drove the hardware.
+The firmware is our own, written for Maker Connect, and **in Rust** like the hub and the agent: native Rust on the ESP32 (`esp-idf-svc`, the `esp` toolchain), in `firmware/door-controller-esp32`, over the host-tested `firmware/door-controller`. Deliberately **not** ESPHome or Tasmota. This changes the first plan in [Door Access](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Door-Access), where Home Assistant drove the hardware.
 
 Lockers and doors are **access** (getting in), not machine **permissions** (who may use which machine). See [Door Access](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Door-Access).
 

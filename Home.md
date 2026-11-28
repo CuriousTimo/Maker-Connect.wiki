@@ -2,6 +2,8 @@ Welcome to the Maker Connect wiki! The website: **[maker-connect.xyz](https://ma
 
 Maker Connect is one place for all of a maker's machines: 3D printers, lasers, label printers, and later CNC machines, cutting plotters and the rest of a workshop. A small **agent** next to each machine (or the machine's own firmware) connects out to a **hub** you host yourself; the website shows every machine live, sends it files and follows its jobs. No port has to be opened where the machines stand. Network cameras (RTSP, ONVIF) connect straight to the hub and show live.
 
+Everything is **native Rust**: the hub, the agent, every device driver (ported from the software each machine already works with, not wrapped around it) and the firmware of our door controller on its ESP32.
+
 ```mermaid
 flowchart LR
     subgraph Space["A makerspace"]
