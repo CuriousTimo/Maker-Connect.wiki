@@ -13,6 +13,7 @@
 - [Machine Profiles](Machine-Profiles)
 - [Supported Machines](Supported-Machines)
 - [Hardware](Hardware)
+- [For Manufacturers](For-Manufacturers)
 - [Similar Projects](Similar-Projects)
 
 **Design**
