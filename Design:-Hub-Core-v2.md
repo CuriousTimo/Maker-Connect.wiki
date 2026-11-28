@@ -61,7 +61,7 @@ One Prusa driver in the hub, for Buddy 8.0.2, the current release (owner, 2026-1
 
 ## 3. The agent
 
-The agent keeps every port and its reference as they are. What changed is the link to the hub: every device on the agent is its own Prusa Connect printer, linked as the [Prusa Connect SDK](https://github.com/prusa3d/Prusa-Connect-SDK-Printer) does it (registration by code over `/p/register`, then telemetry, events and commands over the WebSocket `/p/ws`), a port of the SDK itself (decision 2026-11-19). One agent serves a label printer, a second one and a Marlin printer at once. What the SDK has no word for is an extension, written part by part in [prusa-sdk-extension.md](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/design/prusa-sdk-extension.md).
+The agent keeps every port and its reference as they are. What changed is the link to the hub: every device on the agent is its own Prusa Connect printer, linked as the [Prusa Connect SDK](https://github.com/prusa3d/Prusa-Connect-SDK-Printer) does it (registration by code over `/p/register`, then telemetry, events and commands over the WebSocket `/p/ws`), a port of the SDK itself (decision 2026-11-19). One agent serves a label printer, a second one and a Marlin printer at once. What the SDK has no word for is an extension, written part by part in [prusa-sdk-extension.md](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/design/prusa-sdk-extension.md) (in short: [Prusa SDK Extension](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Prusa-SDK-Extension)).
 
 ## 4. One event stream
 
