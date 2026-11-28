@@ -26,7 +26,7 @@ Where an idea comes from another project, it says so: ideas only, built our own 
 - **PPE before use**: a switch per space (Space → General), off at home and on for a makerspace. Each machine has a list (a laser: laser safety glasses; a CNC: safety glasses and hearing protection). Before using a machine, someone ticks each item off, and that holds for 12 hours. Starting, resuming, framing and commands wait for it; stopping, pausing and switching off never do.
 
 **Access**
-- Getting in, through doors with locks and an RFID or NFC badge per member. Home Assistant does the hardware at first: see [Door Access](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Door-Access). A machine switched on (relay or plug) only after a badge.
+- Getting in, through doors with locks and an RFID or NFC badge per member, on our own door controller: see [Door Access](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Door-Access) and [Door Controller](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Door-Controller). The lockers are built (below); badges and building doors are next. A machine switched on (relay or plug) only after a badge.
 
 **OpenPrintTag** (user, 2026-11-25: "ik wil OpenPrintTag 100% gebruiken"; [#275](https://github.com/CuriousTimo/Maker-Connect/issues/275))
 - Reading a spool's tag as Spoolman v0.27.1 does (the spool made from it), then Spoolman's label codes both ways, then all of [OpenPrintTag](https://openprinttag.org): every field, writing back to the tag, a Prusa printer's own reader, and its open material database (Devil Design among its 140 brands). It does not replace Spoolman: the tag travels with the spool, Materials keeps the stock.
@@ -157,6 +157,8 @@ Where an idea comes from another project, it says so: ideas only, built our own 
 - **Print farm, partly**: see [Print Farm](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Print-Farm) for the list, upkeep on printing hours among it.
 - From OctoFarm: **cool enough to take** (a finished print shown cooling, then waiting to be taken), **a machine out of use** with why, **speed and flow** set from Control.
 - **Files**: filters by type and machine, a list view with fixed columns, the storage as a bar, many removed at once.
+- **Lockers** (2026-11-27): our own firmware on a KC868-A6 relay board as a door controller, on the Prusa Connect protocol; under Space → Devices a name per lock, who may open it through the same groups as the machines, Open from the hub, and a Door log. The bench test with the four locks is still open. See [Door Controller](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Door-Controller).
+- **Stream Deck** (2026-11-23): a module of the agent that shows its devices on the deck's keys, read-only. See [Stream Deck](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Stream-Deck).
 - **The hub on Proxmox VE** (2026-11-25): one line in the Proxmox shell makes a container with the hub and its database, with an `update` command, the way the community-scripts work. See [Proxmox](Proxmox).
 
 ## Not taken

@@ -1,4 +1,4 @@
-> **Idea, work in progress.** Nothing here is built into Maker Connect yet: the screenshots are a demo with made-up data that talks to no hub. Decisions and the discussion: [#190](https://github.com/CuriousTimo/Maker-Connect/issues/190).
+> **Status:** built in the agent (2026-11-23) as a local module, read-only: the deck shows what the agent's own page shows of its devices, and no key acts on a machine yet. It does not talk to the hub: the protocol has no input device yet (part 10 of the SDK extension, still to be written). Tried only on a Stream Deck Original V2 on macOS. The screenshots below are the earlier demo with made-up data. Decisions and the discussion: [#190](https://github.com/CuriousTimo/Maker-Connect/issues/190).
 
 An Elgato Stream Deck for quick management and overview: small screens as keys, showing at a glance what the machines do and letting you act on them in one press. It would be a device of the agent, like the DYMO printers, plugged into the computer beside it.
 

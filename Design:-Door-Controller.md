@@ -1,6 +1,6 @@
 > For makerspaces, in short and with how far each part is: **[maker-connect.xyz/makerspaces](https://maker-connect.xyz/makerspaces/)**.
 
-**Status:** design (2026-11-21). Hardware ordered. The firmware's logic is built and tested on a computer (issue #121); the ESP32 part is not built yet.
+**Status:** built (2026-11-27). The firmware runs on the KC868-A6 (issue #122): setup hotspot, the SDK's register and websocket, relay guard and watchdog, updates from the hub. The hub side is built too (issue #123). Still open: the tests with the four locks on the bench (issue #124).
 
 A general **door controller**: our own firmware on a small relay board that opens locks and reports whether they are shut. Its first use is a **locker** function: a few small cabinet doors, each with its own lock. Later the same firmware can drive other doors.
 
