@@ -9,6 +9,8 @@
 - [Lasers](Lasers)
 - [Label Printers](Label-Printers)
 - [Cameras](Cameras)
+- [Power Supplies](Power-Supplies)
+- [Cell Testers](Cell-Testers)
 - [Materials](Materials)
 - [Machine Profiles](Machine-Profiles)
 - [Supported Machines](Supported-Machines)

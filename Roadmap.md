@@ -107,7 +107,8 @@ Where an idea comes from another project, it says so: ideas only, built our own 
 - **Filament dryers** and **fume extractors**: mostly through a plug; dryers with their own Wi-Fi (temperature, humidity, time left) where they have an open protocol.
 
 **The electronics bench**
-- **Riden RD6006W** (and the RD60xx family): bench power supply, Modbus RTU over USB serial through the agent; its Wi-Fi module connects out to a server, so the hub can be that server, as with the Prusa MINI. Volts, amps, watts live, output on and off, limits.
+- **Riden RD6006W**: built over USB through the agent, see [Power Supplies](Power-Supplies). Next: its Wi-Fi dongle with the Modbus firmware (Modbus TCP), and the rest of the RD60xx family ([#294](https://github.com/CuriousTimo/Maker-Connect/issues/294)).
+- **Battery cell testers**: the MegaCell Charger is built, read only, see [Cell Testers](Cell-Testers). Next: tests started from the hub, a capacity report per cell ([#295](https://github.com/CuriousTimo/Maker-Connect/issues/295)).
 - **Instruments over SCPI** (LAN, USBTMC): oscilloscopes, multimeters, electronic loads (Rigol, Siglent, OWON).
 
 **For a makerspace**

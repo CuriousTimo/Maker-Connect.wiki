@@ -27,6 +27,8 @@ The printer side of the Prusa Connect SDK, extended for devices that are not Pru
 | [7](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/design/prusa-sdk-extension.md#part-7-a-door-controller-maker-connect-door-controller) | a door controller: its type, `locks` and `OPEN_LOCK` | `maker-connect.door-controller` | written |
 | [8](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/design/prusa-sdk-extension.md#part-8-a-usb-scale-dymo-m-scale) | a DYMO M-series scale: its type and three telemetry keys | `dymo.m-scale` | written |
 | [9](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/design/prusa-sdk-extension.md#part-9-a-marlin-printer-marlin-fdm) | a Marlin printer: its type only; the rest is PrusaLink's use of the SDK | `marlin.fdm` | written |
+| [11](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/design/prusa-sdk-extension.md#part-11-a-bench-power-supply-ridenrd6006) | a bench power supply (the Riden RD6006) | `riden.rd6006` | written |
+| [12](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/design/prusa-sdk-extension.md#part-12-a-cell-tester-megacellcharger) | a multi-slot cell tester (the MegaCell Charger first) | `megacell.charger` | proposal, questions open |
 
 "written" is the document's own word for a part's state; the page as a whole is a proposal.
 
@@ -41,5 +43,8 @@ The printer side of the Prusa Connect SDK, extended for devices that are not Pru
 - **Part 7: [a door controller](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/design/prusa-sdk-extension.md#part-7-a-door-controller-maker-connect-door-controller).** The type `maker-connect.door-controller`, the `INFO` kwargs `lock_count` and `extensions`, the telemetry key `locks` (with `lock`, `door`, `resting_s`), and the command `OPEN_LOCK` (`lock`, `expires_at`) with the machine reasons `NO_SUCH_LOCK`, `LOCK_RESTING`, `EXPIRED` and `NO_TIME`.
 - **Part 8: [a USB scale](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/design/prusa-sdk-extension.md#part-8-a-usb-scale-dymo-m-scale).** The telemetry keys `weight`, `weight_unit` and `scale_status`; the scale is read only, and every printer command is answered `REJECTED` "Not Implemented".
 - **Part 9: [a Marlin printer](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/design/prusa-sdk-extension.md#part-9-a-marlin-printer-marlin-fdm).** The type `marlin.fdm`, the `INFO` kwargs `firmware_info`, `firmware_capabilities` and `firmware_area` (beside the SDK's own `firmware`), and the event field `gcode_output` in the `data` of the `FINISHED` of a `GCODE` command.
+
+- **Part 11: [a bench power supply](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/design/prusa-sdk-extension.md#part-11-a-bench-power-supply-ridenrd6006).** The type `riden.rd6006` and eleven telemetry keys (set and measured voltage and current, power, input voltage, output on, mode, protection, OVP, OCP). Values are set with the SDK's own `SET_VALUE`, one kwarg per command with the telemetry key's name, as Buddy sets a switched output; no new command.
+- **Part 12: [a cell tester](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/design/prusa-sdk-extension.md#part-12-a-cell-tester-megacellcharger).** The type `megacell.charger` and the telemetry key `cells`, the charger's slots as it sends them. Read only for now: how a test is started (the SDK's `SLOT_ACTION` or a new command) and generic slot keys for other testers are open questions.
 
 Planned: part 10, an input device (a Stream Deck on the agent).

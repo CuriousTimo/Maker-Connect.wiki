@@ -1,6 +1,6 @@
 Welcome to the Maker Connect wiki! The website: **[maker-connect.xyz](https://maker-connect.xyz)** (early beta: what works, what does not yet, the roadmap), and its page **[for makerspaces](https://maker-connect.xyz/makerspaces/)** (permissions, several locations, filament with QR and NFC, lockers, doors and badges).
 
-Maker Connect is one place for all of a maker's machines: 3D printers, lasers, label printers, and later CNC machines, cutting plotters and the rest of a workshop. A small **agent** next to each machine (or the machine's own firmware) connects out to a **hub** you host yourself; the website shows every machine live, sends it files and follows its jobs. No port has to be opened where the machines stand. Network cameras (RTSP, ONVIF) connect straight to the hub and show live.
+Maker Connect is one place for all of a maker's machines: 3D printers, lasers, label printers, bench power supplies, battery cell testers, and later CNC machines, cutting plotters and the rest of a workshop. A small **agent** next to each machine (or the machine's own firmware) connects out to a **hub** you host yourself; the website shows every machine live, sends it files and follows its jobs. No port has to be opened where the machines stand. Network cameras (RTSP, ONVIF) connect straight to the hub and show live.
 
 Everything is **native Rust**: the hub, the agent, every device driver (ported from the software each machine already works with, not wrapped around it) and the firmware of our door controller on its ESP32.
 
@@ -32,6 +32,8 @@ Every device follows one reference, proved by audits (see [docs/audits](https://
 - [The Agent](The-Agent): its page, the devices it drives, a Raspberry Pi, building it
 - [Lasers](Lasers): GRBL lasers, the jog pad, the origin, loading a job, framing it and starting it at the laser; laser design in the browser (Prepare)
 - [Label Printers](Label-Printers): the DYMO LabelManager PnP (tape) and LabelWriters 450 and 320 (labels), the label editor, QR codes and barcodes, tapes and rolls, the battery
+- [Power Supplies](Power-Supplies): the Riden RD6006W over USB: live volts, amps and watts with a graph, set voltage, current limit, OVP and OCP, output on and off
+- [Cell Testers](Cell-Testers): the MegaCell Charger on the network: all 16 slots live, read only for now
 - [Materials](Materials): filament and tapes, spools and cassettes with codes and labels, locations and dry boxes with slots, a barcode scanner, weighing; compatible with Spoolman
 - [Machine Profiles](Machine-Profiles): what a profile says about a model, and adding one
 - [Supported Machines](Supported-Machines): the 331 machines with a profile, by brand, with their firmware
