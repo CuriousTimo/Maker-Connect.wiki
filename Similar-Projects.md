@@ -2,7 +2,7 @@ Other projects that manage 3D printers or makerspaces, and how Maker Connect dif
 
 ## In short
 
-Many projects manage 3D printers, and a few manage makerspaces with machine access. Almost none do both, and none we found drives lasers, label printers and cameras as well. Maker Connect aims at that whole: one open hub you host yourself for every machine in a space, with members and permissions, and one protocol (Prusa Connect's, to the letter) for every device. Where Maker Connect stands today is on [Hardware](Hardware) and the [Roadmap](Roadmap).
+Many projects manage 3D printers, and a few manage makerspaces with machine access. Almost none do both, and none we found drives lasers, label printers and cameras as well. Maker Connect aims at that whole, the machines a maker actually uses rather than printers alone: one open hub you host yourself for every machine on the bench and in a space, with members and permissions, and one protocol (Prusa Connect's, to the letter) for every device. Where Maker Connect stands today is on [Hardware](Hardware) and the [Roadmap](Roadmap).
 
 ## Open projects for 3D printers
 
@@ -40,7 +40,7 @@ Many projects manage 3D printers, and a few manage makerspaces with machine acce
 
 | | Maker Connect | Most of the others |
 |---|---|---|
-| Kinds of machine | 3D printers, lasers, label printers, cameras; lockers and doors planned | 3D printers only |
+| Kinds of machine | 3D printers, label printers, cameras, a bench power supply, a battery cell tester and lockers; lasers almost; CNC routers and cutting plotters on the list | 3D printers only |
 | Drives the machine and manages who may use it | Both, in one hub | One or the other: OctoPrint and Obico drive, Fabman and MemberMatters manage access |
 | Protocol | Prusa Connect's, to the letter, for every device | Each its own |
 | Hosting | Self-hosted, AGPL-3.0 | Often cloud or commercial |
