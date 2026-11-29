@@ -14,7 +14,7 @@ A bench power supply on the hub: its live volts, amps and watts next to your oth
 
 1. Connect its USB port to the computer with the agent. It shows up as a serial port (a CH340, `/dev/ttyUSB0` on a Raspberry Pi).
 2. On the agent's page, under **Riden RD6006 power supply**, choose the port and the baud rate the supply is set to in its own menu, then **Turn on** (see [The Agent](The-Agent)). With no baud rate chosen the agent uses riden-dongle's default, 9600.
-3. Add it on the hub with the code the agent's page shows. It appears under its own kind, **Power supply**.
+3. Add it on the hub with the code the agent's page shows. It appears under its own kind, **Bench power supply**.
 
 ## Its page
 

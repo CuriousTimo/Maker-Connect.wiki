@@ -66,7 +66,7 @@ The data is [docs/hardware.json](https://github.com/CuriousTimo/Maker-Connect/bl
 |---|---|---|---|---|
 | Kincony KC868-A6 (our firmware) | Straight to the hub, Prusa Connect protocol | **Verified on hardware** | 2026-11-28, [27ff0f8](https://github.com/CuriousTimo/Maker-Connect/commit/27ff0f8): each of four cabinet locks opened from the hub on the bench, on our ESP32 firmware 0.1.4 (#124) | Firmware and hub side: [#122](https://github.com/CuriousTimo/Maker-Connect/issues/122), [#123](https://github.com/CuriousTimo/Maker-Connect/issues/123). RFID badges at the door are not built yet. |
 
-## Power supplies
+## Bench power supplies
 
 | Model | How it connects | Status | Proof | Note |
 |---|---|---|---|---|

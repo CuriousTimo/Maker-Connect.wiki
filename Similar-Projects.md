@@ -1,4 +1,4 @@
-Other projects that manage 3D printers or makerspaces, and how Maker Connect differs. Checked on 2026-11-23, and for power supplies and cell testers on 2026-11-29: licences, languages and last activity come from each project's GitHub page. What commercial products do is taken from their own pages, so read it as what they say about themselves.
+Other projects that manage 3D printers or makerspaces, and how Maker Connect differs. Checked on 2026-11-23, and for bench power supplies and cell testers on 2026-11-29: licences, languages and last activity come from each project's GitHub page. What commercial products do is taken from their own pages, so read it as what they say about themselves.
 
 ## In short
 
