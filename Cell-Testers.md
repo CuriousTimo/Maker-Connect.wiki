@@ -53,7 +53,7 @@ A measurement downloads as **[Battery Data Format](https://github.com/battery-da
 - The extension is `.bdf.csv`: BDF's own library, batterydf 0.2.0, saves and recognises only that.
 - Checked with BDF's own validator (batterydf 0.2.0, `bdf validate`) on a real capacity test, in CI; BDF's `bdf.read` reads both files back.
 
-What the TmP column measures on the charger is not checked; it is exported as Surface Temperature, as sent.
+TmP is the cell's temperature (owner); it is not accurate yet, so it is exported as Surface Temperature as sent, and calibration is still to come.
 
 ## Not yet
 
