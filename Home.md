@@ -21,7 +21,7 @@ flowchart LR
     U["Browser"] <-->|"live pages"| C
 ```
 
-![The machines of a space, grouped by kind: an AtomX MK3 on the agent, a Prusa MINI on built-in Connect, and two DYMO label printers](images/machines.png)
+![The Now page of one hub: 3D printers, a laser, label printers, a Riden power supply and a MegaCell cell tester, each in its own group](images/hub-workbench.png)
 
 Every device follows one reference, proved by audits (see [docs/audits](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/audits/README.md)). The [README](https://github.com/CuriousTimo/Maker-Connect#readme) says what works today, with screenshots. This wiki holds the guides and the designs.
 
