@@ -1,8 +1,8 @@
-Other projects that manage 3D printers or makerspaces, and how Maker Connect differs. Checked on 2026-11-23: licences, languages and last activity come from each project's GitHub page. What commercial products do is taken from their own pages, so read it as what they say about themselves.
+Other projects that manage 3D printers or makerspaces, and how Maker Connect differs. Checked on 2026-11-23, and for power supplies and cell testers on 2026-11-29: licences, languages and last activity come from each project's GitHub page. What commercial products do is taken from their own pages, so read it as what they say about themselves.
 
 ## In short
 
-Many projects manage 3D printers, and a few manage makerspaces with machine access. Almost none do both, and none we found drives lasers, label printers and cameras as well. Maker Connect aims at that whole, the machines a maker actually uses rather than printers alone: one open hub you host yourself for every machine on the bench and in a space, with members and permissions, and one protocol (Prusa Connect's, to the letter) for every device. Where Maker Connect stands today is on [Hardware](Hardware) and the [Roadmap](Roadmap).
+Many projects manage 3D printers, and a few manage makerspaces with machine access. Almost none do both, and none we found drives lasers, label printers and cameras as well, nor a bench power supply or a battery cell tester. Maker Connect aims at that whole, the machines a maker actually uses rather than printers alone: one open hub you host yourself for every machine on the bench and in a space, with members and permissions, and one protocol (Prusa Connect's, to the letter) for every device. Where Maker Connect stands today is on [Hardware](Hardware) and the [Roadmap](Roadmap).
 
 ## Open projects for 3D printers
 
