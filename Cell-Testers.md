@@ -2,6 +2,8 @@ A battery cell tester on the hub: every slot live, next to your other machines. 
 
 For now it is **read only**: tests, charging and discharging are still started on the charger itself ([#295](https://github.com/CuriousTimo/Maker-Connect/issues/295)).
 
+![The MegaCell Charger's page: 16 slots with their state, voltage, current, capacity, ESR, temperature, runtime and cycles; slot 1 charging, with its graphs of voltage, current and temperature](images/cell-tester.png)
+
 ## Supported
 
 | Tester | Connection | Reference | Status |

@@ -1,5 +1,7 @@
 A bench power supply on the hub: its live volts, amps and watts next to your other machines, and its output switched and set from the browser. The first one is the **Riden RD6006W**, on the agent over USB. The driver is a port of [riden-dongle](https://github.com/morgendagen/riden-dongle) (MIT), checked against riden-dongle's own code ([audit](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/audits/riden.md): 69 of 71 cases identical; the other 2 are the RD6012P, which is not ported).
 
+![The Riden RD6006's page: live voltage, current and power, a graph of the last 40 seconds, the set values, OVP and OCP, and the output switched on](images/power-supply.png)
+
 ## Supported
 
 | Supply | Connection | Reference | Status |
@@ -18,7 +20,7 @@ A bench power supply on the hub: its live volts, amps and watts next to your oth
 
 - **Live values**, once a second: the output's voltage, current and power, the input voltage, the mode (constant voltage or constant current), and the supply's firmware.
 - **A graph** of voltage and current, with the windows All, 1h, 5m and 30s, as riden-dongle's own page has. It holds what the open page has seen; the hub keeps no history of the supply yet.
-- **Set**: the voltage (0 to 60 V) and the current limit (0 to 6 A), and the over-voltage and over-current protection (OVP, OCP).
+- **Set**: the voltage (0 to 60 V) and the current limit (0 to 6 A), tried on the real supply. The over-voltage and over-current protection (OVP, OCP) are shown and can be set too; setting those is built but not tried on the supply yet.
 - **Output on and off.** On asks for a confirmation first, because it puts voltage on whatever is connected. Who may do either follows the machine's permissions.
 - **Protection**: which one tripped, OVP, OCP or OTP.
 
