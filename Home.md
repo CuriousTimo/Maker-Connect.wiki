@@ -2,6 +2,8 @@ Welcome to the Maker Connect wiki! The website: **[maker-connect.xyz](https://ma
 
 **Your whole workbench, not just your printers.** Print farm apps manage printers; Maker Connect brings together the machines a maker actually uses. Working now: 3D printers, DYMO label printers, cameras, a bench power supply ([Bench Power Supplies](Power-Supplies)) and a battery cell tester ([Cell Testers](Cell-Testers)). Almost there: GRBL lasers ([Lasers](Lasers)). On the list: CNC routers and cutting plotters, and the rest of a workshop ([Roadmap](Roadmap)). A small **agent** next to each machine (or the machine's own firmware) connects out to a **hub** you host yourself; the website shows every machine live, sends it files and follows its jobs. No port has to be opened where the machines stand. Network cameras (RTSP, ONVIF) connect straight to the hub and show live.
 
+**Keep the software you know.** Maker Connect speaks the language your programs already use, so they reach the machines on your hub without a plugin. First up: PrusaSlicer uploads to your printers as if the hub were OctoPrint ([PrusaSlicer](PrusaSlicer)).
+
 Everything is **native Rust**: the hub, the agent, every device driver (ported from the software each machine already works with, not wrapped around it) and the firmware of our door controller on its ESP32.
 
 ```mermaid
@@ -30,6 +32,7 @@ Every device follows one reference, proved by audits (see [docs/audits](https://
 - [Getting Started](Getting-Started): the hub, adding a machine (built-in Connect, the agent, a camera), a machine's page
 - [Updates](Updates): the hub updates itself, signed, with a way back
 - [The Agent](The-Agent): its page, the devices it drives, a Raspberry Pi, building it
+- [PrusaSlicer](PrusaSlicer): send from PrusaSlicer to a printer on the hub as to OctoPrint, no plugin: Upload, or Upload and print; a name already on the printer's USB stick
 - [Lasers](Lasers): GRBL lasers, the jog pad, the origin, loading a job, framing it and starting it at the laser; laser design in the browser (Prepare)
 - [Label Printers](Label-Printers): the DYMO LabelManager PnP (tape) and LabelWriters 450 and 320 (labels), the label editor, QR codes and barcodes, tapes and rolls, the battery
 - [Bench Power Supplies](Power-Supplies): the Riden RD6006W over USB: live volts, amps and watts with a graph, set voltage, current limit, OVP and OCP, output on and off

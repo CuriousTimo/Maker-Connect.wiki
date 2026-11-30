@@ -6,6 +6,7 @@
 - [The Agent](The-Agent)
 - [Updates](Updates)
 - [Klipper](Klipper)
+- [PrusaSlicer](PrusaSlicer)
 - [Lasers](Lasers)
 - [Label Printers](Label-Printers)
 - [Cameras](Cameras)
