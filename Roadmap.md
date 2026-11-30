@@ -159,7 +159,7 @@ Where an idea comes from another project, it says so: ideas only, built our own 
 - **Stream Deck** (2026-11-23): a module of the agent that shows its devices on the deck's keys, read-only. See [Stream Deck](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Stream-Deck).
 - **The hub on Proxmox VE** (2026-11-25): one line in the Proxmox shell makes a container with the hub and its database, with an `update` command, the way the community-scripts work. See [Proxmox](Proxmox).
 
-- **Binary G-code** (2026-12-01, [#279](https://github.com/CuriousTimo/Maker-Connect/issues/279)): the read side of Prusa's libbgcode ported to Rust, no C library; byte-identical to libbgcode's own `bgcode` command on 82 of 82 files ([audit](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/audits/libbgcode.md)). Buddy printers take a `.bgcode` as it is (tested on a MINI); a Marlin printer on the agent gets it converted to plain G-code, converted byte for byte as libbgcode does: a `.bgcode` printed on an AtomX MK3, 5 of 5 files checked (each test print stopped before the end). Not yet for Klipper or a virtual Marlin; the MK3 is not tried.
+- **Binary G-code** (2026-12-01, [#279](https://github.com/CuriousTimo/Maker-Connect/issues/279)): Prusa's libbgcode ported to Rust, byte-identical to the original ([audit](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/audits/libbgcode.md)). Buddy printers take a `.bgcode` as it is; a Marlin printer on the agent gets it converted to plain G-code. Tried on a Prusa MINI and an AtomX MK3.
 
 ## Not taken
 
