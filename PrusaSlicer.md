@@ -6,7 +6,7 @@
 |---|---|
 | **Upload**: the file goes to the hub's Files | **Tried** on a Prusa MINI (Buddy 8.0.2) |
 | **Upload and print**: the file goes onto the printer's USB stick and the print starts | **Tried** on a Prusa MINI (Buddy 8.0.2) |
-| `.bgcode` (binary G-code) | **Tried** on a Prusa MINI |
+| `.bgcode` (binary G-code) | **Tried** on a Prusa MINI, which takes it as it is, and on an AtomX MK3 on the agent (Marlin 2.1.2.10, PrusaSlicer 2.9.7), which gets it converted to plain G-code, byte for byte as Prusa's libbgcode converts it |
 | A busy printer: the job goes into its queue | Built and tested, not yet tried on a printer |
 | **Open printer URL** | Opens the printer's page on the hub |
 

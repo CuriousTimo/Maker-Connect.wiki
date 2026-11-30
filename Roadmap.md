@@ -31,9 +31,6 @@ Where an idea comes from another project, it says so: ideas only, built our own 
 **OpenPrintTag** (user, 2026-11-25: "ik wil OpenPrintTag 100% gebruiken"; [#275](https://github.com/CuriousTimo/Maker-Connect/issues/275))
 - Reading a spool's tag as Spoolman v0.27.1 does (the spool made from it), then Spoolman's label codes both ways, then all of [OpenPrintTag](https://openprinttag.org): every field, writing back to the tag, a Prusa printer's own reader, and its open material database (Devil Design among its 140 brands). It does not replace Spoolman: the tag travels with the spool, Materials keeps the stock.
 
-**Binary G-code for every printer** (user, 2026-11-25; [#279](https://github.com/CuriousTimo/Maker-Connect/issues/279))
-- The hub takes a `.bgcode` for any printer. A Prusa on its own Connect gets it as it is; a Marlin or a MK3 gets it converted to plain G-code, byte for byte as Prusa's libbgcode converts it.
-
 **Machines**
 - **More of the Prusa range**: XL tool heads, the Core One's chamber, MMU3, cancel object.
 - **Print farm, the rest**: what is still design in [Print Farm](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Print-Farm), and trying what is built on real printers.
@@ -137,7 +134,7 @@ Where an idea comes from another project, it says so: ideas only, built our own 
 - **A Stream Deck for quick management and overview** (idea, work in progress; [#190](https://github.com/CuriousTimo/Maker-Connect/issues/190)): keys that show the machines and act on them, the lockers, and a weigh station at the desk that books filament per member with their badge. A demo with made-up data runs on a deck: see [Stream Deck](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Stream-Deck).
 
 **The website**
-- A G-code viewer. Binary G-code (`.bgcode`) is read since 2026-11-06; converting it for a Marlin or a MK3 is under Definitely.
+- A G-code viewer. Binary G-code (`.bgcode`) is read since 2026-11-06; converted for a Marlin on the agent since 2026-12-01 (see Already built).
 
 ## Possible
 
@@ -161,6 +158,8 @@ Where an idea comes from another project, it says so: ideas only, built our own 
 - **Lockers** (2026-11-27): our own firmware on a KC868-A6 relay board as a door controller, on the Prusa Connect protocol; under Space → Devices a name per lock, who may open it through the same groups as the machines, Open from the hub, and a Door log. Firmware in Rust. Tried on the bench (2026-11-28): the four locks open from the hub. See [Door Controller](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Door-Controller).
 - **Stream Deck** (2026-11-23): a module of the agent that shows its devices on the deck's keys, read-only. See [Stream Deck](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Stream-Deck).
 - **The hub on Proxmox VE** (2026-11-25): one line in the Proxmox shell makes a container with the hub and its database, with an `update` command, the way the community-scripts work. See [Proxmox](Proxmox).
+
+- **Binary G-code** (2026-12-01, [#279](https://github.com/CuriousTimo/Maker-Connect/issues/279)): the read side of Prusa's libbgcode ported to Rust, no C library; byte-identical to libbgcode's own `bgcode` command on 82 of 82 files ([audit](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/audits/libbgcode.md)). Buddy printers take a `.bgcode` as it is (tested on a MINI); a Marlin printer on the agent gets it converted to plain G-code, byte-identical to libbgcode's conversion (tried on an AtomX MK3, three times out of three). Not yet for Klipper or a virtual Marlin; the MK3 is not tried.
 
 ## Not taken
 
