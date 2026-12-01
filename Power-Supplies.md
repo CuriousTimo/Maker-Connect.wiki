@@ -20,7 +20,7 @@ A bench power supply on the hub: its live volts, amps and watts next to your oth
 
 - **Live values**, once a second: the output's voltage, current and power, the input voltage, the mode (constant voltage or constant current), and the supply's firmware.
 - **A graph** of voltage and current, with the windows All, 1h, 5m and 30s, as riden-dongle's own page has. It holds what the open page has seen; the hub keeps no history of the supply yet.
-- **Set**: the voltage (0 to 60 V) and the current limit (0 to 6 A), tried on the real supply. The over-voltage and over-current protection (OVP, OCP) are shown and can be set too; setting those is built but not tried on the supply yet.
+- **Set**: the voltage (0 to 60 V) and the current limit (0 to 6 A), tried on the real supply. The over-voltage and over-current protection (OVP, OCP) are shown.
 - **Output on and off.** On asks for a confirmation first, because it puts voltage on whatever is connected. Who may do either follows the machine's permissions.
 - **Protection**: which one tripped, OVP, OCP or OTP.
 

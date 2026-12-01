@@ -56,9 +56,9 @@ An Elgato Stream Deck plugged into the agent's computer shows this agent's devic
 
 - Its card on the agent's page: **Turn on** / **Turn off**, as every card; while on, the agent looks for a deck once a second and connects when one is there. The card says which deck, or why none is connected.
 - On the deck, **read only**: the top row shows each device as its card here shows it (state in its colour, its status line) and the hub's link; press a device for its page (state, hub, status, registered). The bottom row is always navigation: Back, and in the middle where you are (press it to go home).
-- **Close the Elgato app** first: it holds the deck (the owner's note of 2026-11-23, from trying deckhand). What the card says while it runs: not tried.
-- **On Linux** the deck needs udev rules to be opened without root: deckhand's `40-streamdeck.rules` (not tried yet). **Windows**: not tried.
-- Tried on a Stream Deck Original V2 on macOS. Unplugging it while it runs: not tried.
+- **Close the Elgato app** first: it holds the deck.
+- **On Linux** the deck needs udev rules to be opened without root: deckhand's `40-streamdeck.rules`.
+- Tried on a Stream Deck Original V2 on macOS.
 
 ## WireGuard (work in progress)
 
@@ -142,7 +142,7 @@ The agent runs on a Pi with a 64-bit OS (Raspberry Pi 4 or 5, Raspberry Pi OS 64
 
    `systemctl --user enable --now maker-connect-agent`, and `sudo loginctl enable-linger $USER` so it runs without anyone logged in. Its log: `journalctl --user -u maker-connect-agent -f`.
 
-The Windows and macOS builds run too (2026-11-23): on Windows a Marlin printer connected and answered, but the agent cannot be sent a file there yet ([#184](https://github.com/CuriousTimo/Maker-Connect/issues/184)); a release for both: [#141](https://github.com/CuriousTimo/Maker-Connect/issues/141).
+The Windows and macOS builds run too (2026-11-23): on Windows a Marlin printer connected and answered, and files to it are tested in CI; a print on a printer there is next ([#185](https://github.com/CuriousTimo/Maker-Connect/issues/185)); a release for both: [#141](https://github.com/CuriousTimo/Maker-Connect/issues/141).
 
 ## Building it
 
