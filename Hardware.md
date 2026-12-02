@@ -15,7 +15,7 @@ The data is [docs/hardware.json](https://github.com/CuriousTimo/Maker-Connect/bl
 |---|---|---|---|---|
 | Prusa MINI | Its own firmware (Buddy 8.0.2), Prusa Connect protocol | **Verified on hardware** | 2026-11-24, [e1d2d5b](https://github.com/CuriousTimo/Maker-Connect/commit/e1d2d5b): moving and heating (2026-11-21); files sent from the hub's Files page to its USB stick, and a file already on the stick left alone (#212) | Full Buddy support is not finished ([#87](https://github.com/CuriousTimo/Maker-Connect/issues/87)). |
 | AtomX MK3 (Marlin 2.1.2.10) | Agent, USB serial | **Verified on hardware** | 2026-11-28, [ebda110](https://github.com/CuriousTimo/Maker-Connect/commit/ebda110): a 20 mm test cube (dry-cube-20mm.gcode) run from the hub: time left from the start (18 min, the slicer's estimate, #186), progress and time left on the printer's screen; the hub restarted at 57 % and the print ran on and ended as finished | The printer's own SD card is not supported yet ([#84](https://github.com/CuriousTimo/Maker-Connect/issues/84)). |
-| Prusa MK3, MK3S, MK2.5S | Agent, USB serial (a port of PrusaLink) | **Planned** | [#78](https://github.com/CuriousTimo/Maker-Connect/issues/78) |  |
+| Prusa MK3, MK3S, MK2.5S | Agent, USB serial (a port of PrusaLink) | **Planned** | [#78](https://github.com/CuriousTimo/Maker-Connect/issues/78) | PrusaLink's own code is ported and compared with PrusaLink (docs/audits/prusalink-port.md); not on the agent yet ([#79](https://github.com/CuriousTimo/Maker-Connect/issues/79)). |
 | Klipper printers | Moonraker | **Planned** | [#105](https://github.com/CuriousTimo/Maker-Connect/issues/105) | Tested against a simulated printer only. |
 
 ## Label printers
@@ -52,7 +52,14 @@ The data is [docs/hardware.json](https://github.com/CuriousTimo/Maker-Connect/bl
 
 | Model | How it connects | Status | Proof | Note |
 |---|---|---|---|---|
-| DYMO M-series scales | Agent, USB | **Planned** | [#131](https://github.com/CuriousTimo/Maker-Connect/issues/131) | The driver is ported (usbscale); not on the agent yet. |
+| DYMO M5 | Agent, USB (usbscale) | **Verified on hardware** | 2026-12-02, [ae251d5](https://github.com/CuriousTimo/Maker-Connect/commit/ae251d5): its weight live on the hub |  |
+| DYMO M1, M2, M10 | Agent, USB (usbscale) | **Same driver, not tested** | Driven like the DYMO M5: USB HID Scale Device (HID Point of Sale Usage Tables 1.02, pos1_02.txt:1073), read on usage page 0x8D (crates/engine/src/ports/usbscale/hid.rs:9); M10: DYMO's guide (download.dymo.com/UserManuals/digitalscales/W008021_USBPostalScales_NA.pdf), Technical Specifications, "USB 2.0 Low Speed HID Scale Device"; M2: "Connect via USB" on its product page (amazon.com/clp/B004HCZYX0); M1: owner, 2026-12-02 | Older M1 and M2 units run on batteries only and have no USB; only the USB models connect. |
+
+## Cutting plotters
+
+| Model | How it connects | Status | Proof | Note |
+|---|---|---|---|---|
+| Silhouette Portrait 4, Cameo 4 and the other models inkscape-silhouette drives | Agent, USB (mc-silhouette, inkscape-silhouette d3c97e4) | **Audit done, waiting for hardware** | [silhouette.md](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/audits/silhouette.md) | Not tried on a real cutter yet ([#297](https://github.com/CuriousTimo/Maker-Connect/issues/297)). |
 
 ## Input devices
 

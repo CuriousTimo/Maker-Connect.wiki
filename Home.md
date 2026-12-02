@@ -37,7 +37,7 @@ Every device follows one reference, proved by audits (see [docs/audits](https://
 - [Label Printers](Label-Printers): the DYMO LabelManager PnP (tape) and LabelWriters 450 and 320 (labels), the label editor, QR codes and barcodes, tapes and rolls, the battery
 - [Bench Power Supplies](Power-Supplies): the Riden RD6006W over USB: live volts, amps and watts with a graph, set voltage, current limit, OVP and OCP, output on and off
 - [Cell Testers](Cell-Testers): the MegaCell Charger on the network: all 16 slots live, read only for now
-- [Materials](Materials): filament and tapes, spools and cassettes with codes and labels, locations and dry boxes with slots, a barcode scanner, weighing; compatible with Spoolman
+- [Materials](Materials): filament and tapes, spools and cassettes with codes and labels, locations and dry boxes with slots, a barcode scanner, weighing; built on OpenPrintTag, and compatible with Spoolman
 - [Machine Profiles](Machine-Profiles): what a profile says about a model, and adding one
 - [Supported Machines](Supported-Machines): the 331 machines with a profile, by brand, with their firmware
 
@@ -58,6 +58,10 @@ v2 runs on a test hub; nothing of v1 is kept. Built and tried on real hardware:
 1. **One protocol for every device**: the printer side of Prusa Connect, the agent a port of Prusa's Connect SDK.
 2. **The Prusa MINI** on its own firmware (Buddy 8.0.2), no agent.
 3. **The agent** with four devices side by side: the DYMO LabelManager PnP, the LabelWriter 450, a Marlin printer (an AtomX MK3: printing, the terminal, its M115 name, **Probe bed** with the mesh as Bed Level Visualizer reads it) and a GRBL laser (reporting only so far). On Linux; on Windows a Marlin printer connected and answered (files tested in CI, not yet with a printer: [#185](https://github.com/CuriousTimo/Maker-Connect/issues/185)), and it runs on macOS.
-4. **The hub** on PostgreSQL, the pages after Prusa Connect, [materials](Materials) compatible with Spoolman, network cameras with ONVIF.
+4. **The hub** on PostgreSQL, the pages after Prusa Connect, [materials](Materials) built on OpenPrintTag and compatible with Spoolman, network cameras with ONVIF.
 
-Next, in order: the [roadmap](https://github.com/CuriousTimo/Maker-Connect/issues/144): agent updates, lasers, the MK3, scales and the live view of USB webcams on the agent, then the first v2 release with this wiki as its manual.
+5. **A DYMO M5 scale** on the agent: its weight live on the hub ([#131](https://github.com/CuriousTimo/Maker-Connect/issues/131)).
+
+Also built: **a Prusa printer running PrusaLink** (MK2.5, MK2.5S, MK3, MK3S) with the hub as its Connect: its files in PrusaLink's own storage, Home, the bed mesh; see [Getting Started](Getting-Started).
+
+Next, in order: the [roadmap](https://github.com/CuriousTimo/Maker-Connect/issues/144): agent updates, lasers, the MK3 on the agent and the live view of USB webcams on the agent, then the first v2 release with this wiki as its manual.

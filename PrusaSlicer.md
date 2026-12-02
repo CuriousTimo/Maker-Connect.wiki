@@ -8,7 +8,7 @@
 | **Upload and print**: the file goes onto the printer's USB stick and the print starts | **Tried** on a Prusa MINI (Buddy 8.0.2) |
 | `.bgcode` (binary G-code) | **Tried** on a Prusa MINI, which takes it as it is, and on an AtomX MK3, which gets it converted to plain G-code |
 | A busy printer: the job goes into its queue | **Tried** on an AtomX MK3 |
-| **Open printer URL** | Opens the printer's page on the hub |
+| **Open printer URL** | Opens the printer's page on the hub, with or without the trailing slash (PrusaSlicer opens it without) |
 
 ## Setting it up, once per printer
 

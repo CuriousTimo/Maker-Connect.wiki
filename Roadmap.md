@@ -28,8 +28,8 @@ Where an idea comes from another project, it says so: ideas only, built our own 
 **Access**
 - Getting in, through doors with locks and an RFID or NFC badge per member, on our own door controller: see [Door Access](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Door-Access) and [Door Controller](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Door-Controller). The lockers are built (below); badges and building doors are next. A machine switched on (relay or plug) only after a badge.
 
-**OpenPrintTag** (user, 2026-11-25: "ik wil OpenPrintTag 100% gebruiken"; [#275](https://github.com/CuriousTimo/Maker-Connect/issues/275))
-- Reading a spool's tag as Spoolman v0.27.1 does (the spool made from it), then Spoolman's label codes both ways, then all of [OpenPrintTag](https://openprinttag.org): every field, writing back to the tag, a Prusa printer's own reader, and its open material database (Devil Design among its 140 brands). It does not replace Spoolman: the tag travels with the spool, Materials keeps the stock.
+**OpenPrintTag** (user, 2026-11-25: "ik wil OpenPrintTag 100% gebruiken"; 2026-12-02: OpenPrintTag in place of Spoolman; [#275](https://github.com/CuriousTimo/Maker-Connect/issues/275))
+- Materials is built on [OpenPrintTag](https://openprinttag.org), all of it: every field, writing back to the tag, a Prusa printer's own reader, and its open material database (Devil Design among its 140 brands). Reading a spool's tag is built (see Already built). The Spoolman API stays as it is and is not built further; whether Spoolman can hook into it again comes later.
 
 **Machines**
 - **More of the Prusa range**: XL tool heads, the Core One's chamber, MMU3, cancel object.
@@ -100,7 +100,7 @@ Where an idea comes from another project, it says so: ideas only, built our own 
 **Machines**
 - **Bambu Lab** printers (MQTT in LAN mode), as a bridge: see [Print Farm](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Print-Farm), 22.
 - **Resin printers** (Elegoo's SDCP on the network), wash and cure stations.
-- **Cutting plotters** (Graphtec/Silhouette GPGL, Roland HPGL).
+- **Cutting plotters** (Graphtec/Silhouette GPGL, Roland HPGL). Silhouette is under way (see Already built).
 - **Filament dryers** and **fume extractors**: mostly through a plug; dryers with their own Wi-Fi (temperature, humidity, time left) where they have an open protocol.
 
 **The electronics bench**
@@ -139,7 +139,6 @@ Where an idea comes from another project, it says so: ideas only, built our own 
 ## Possible
 
 - **Events** (from Coworks): public or members only, guests tied to the member who invited them, a waiting list. Comes after bookings.
-- **PrusaLink as a way in** (user, 2026-11-08: a future list; our own agent did this before its restart (2026-11-13); its MK3 port of PrusaLink is parked: the MK3 comes over Buddy's 6.4+ protocol, see [Hub Core v2](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Hub-Core-v2)): an MK3 behind PrusaLink pointed at the hub as its Connect. It needs its file tree from `INFO`, files sent with `START_CONNECT_DOWNLOAD` (`/p/teams/<team>/files/<hash>/raw`) and its cameras (`/p/camera`, `/c/snapshot`); see `docs/prusa-connect-protocol.md`.
 - **Soldering irons** with telemetry: Pinecil (Bluetooth LE).
 - **Embroidery machines.**
 - Small **ESP32 displays** reading the live events.
@@ -159,6 +158,10 @@ Where an idea comes from another project, it says so: ideas only, built our own 
 - **Stream Deck** (2026-11-23): a module of the agent that shows its devices on the deck's keys, read-only. See [Stream Deck](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Stream-Deck).
 - **The hub on Proxmox VE** (2026-11-25): one line in the Proxmox shell makes a container with the hub and its database, with an `update` command, the way the community-scripts work. See [Proxmox](Proxmox).
 
+- **PrusaLink as a way in** (2026-12-02): a Prusa MK2.5, MK2.5S, MK3 or MK3S running PrusaLink with the hub as its Connect. Its files go into PrusaLink's own storage with `START_CONNECT_DOWNLOAD`; Home is PrusaLink's `G28 X Y Z`; the bed is measured with `G28 W` and `G80`, as Prusa's start G-code, and its mesh shown; PrusaLink's own **connect** button opens the hub's Add machine page with its code. The MK3 on the agent, PrusaLink ported to Rust, follows ([#78](https://github.com/CuriousTimo/Maker-Connect/issues/78)): its code is ported and compared with PrusaLink ([audit](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/audits/prusalink-port.md)).
+- **A DYMO M5 scale** (2026-12-02, [#131](https://github.com/CuriousTimo/Maker-Connect/issues/131)): on the agent (usbscale ported), its weight live on the hub's Now, Machines and its own page.
+- **Reading an OpenPrintTag** (2026-11-26, [#276](https://github.com/CuriousTimo/Maker-Connect/issues/276)): as Spoolman does; see [Materials](Materials).
+- **Silhouette cutters, partly** (2026-12-01, [#297](https://github.com/CuriousTimo/Maker-Connect/issues/297)): `mc-silhouette`, a port of inkscape-silhouette, driven by the agent; cut jobs go to the cutter's storage on the hub; an Inkscape extension *Send to Maker Connect (Silhouette)*. Not tried on a real cutter yet.
 - **Binary G-code** (2026-12-01, [#279](https://github.com/CuriousTimo/Maker-Connect/issues/279)): Prusa's libbgcode ported to Rust, byte-identical to the original ([audit](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/audits/libbgcode.md)). Buddy printers take a `.bgcode` as it is; a Marlin printer on the agent gets it converted to plain G-code. Tried on a Prusa MINI and an AtomX MK3.
 
 ## Not taken

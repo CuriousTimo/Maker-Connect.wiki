@@ -1,4 +1,4 @@
-The **Materials** page (in the sidebar) keeps every spool and cassette the space has: what is left, where it is, what is loaded in which machine. It is built on [Spoolman](https://github.com/Donkie/Spoolman)'s model (vendors, filaments, spools) and speaks its API, so what works with a Spoolman works with Maker Connect: Moonraker, OctoPrint's Spoolman plugin, Mainsail, Fluidd, and scales such as SpoolmanScale. See [Spoolman](#spoolman-compatible) below.
+The **Materials** page (in the sidebar) keeps every spool and cassette the space has: what is left, where it is, what is loaded in which machine. It is built on [OpenPrintTag](https://openprinttag.org), Prusa's open standard for the tag on a spool: a scanned tag is read and its spool found or made, and full OpenPrintTag support is next ([#275](https://github.com/CuriousTimo/Maker-Connect/issues/275)). It also speaks [Spoolman](https://github.com/Donkie/Spoolman)'s API, so Moonraker, OctoPrint's Spoolman plugin, Mainsail, Fluidd and scales such as SpoolmanScale work with it as they do with a Spoolman. See [Spoolman](#spoolman-compatible) below.
 
 ![Materials, the Filament tab: each filament with its colour, brand, type, its spools and what is left, which spool is on a printer and where each is](images/materials.png)
 
@@ -41,7 +41,7 @@ Type or scan into the search box, or anywhere on the page (a USB or Bluetooth ba
 - `S-0007` opens that spool; a link from a label (`…/stock#S-0007`) does too, and so do Spoolman's own labels (`WEB+SPOOLMAN:S-7`, `…/spool/show/7`): labels printed before moving here still work.
 - `L-0002` (a location's label) moves the open spool there, or shows what is there.
 - An **EAN** finds the filament it is the article number of, and starts adding spools of it.
-- An **NFC tag's UID** opens the spool it is linked to. Reading what is on an [OpenPrintTag](https://openprinttag.org) (Prusa's open standard for a spool's tag), as Spoolman does, is planned: [#275](https://github.com/CuriousTimo/Maker-Connect/issues/275).
+- An **NFC tag's UID** opens the spool it is linked to. What is on an [OpenPrintTag](https://openprinttag.org) (Prusa's open standard for a spool's tag) is read as Spoolman does: a scan sent to Spoolman's `tag/scan` is decoded, and a tag not linked yet can make its spool, reusing the vendor and the filament ([#276](https://github.com/CuriousTimo/Maker-Connect/issues/276)). The rest of OpenPrintTag: [#275](https://github.com/CuriousTimo/Maker-Connect/issues/275).
 - The camera button reads a **QR code or a barcode** with the camera (Chrome and Edge; the browser allows the camera on https or on localhost). A phone's own camera app opens a label's QR code directly.
 
 ## Jobs count it off

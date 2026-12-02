@@ -1,4 +1,4 @@
-A bench power supply on the hub: its live volts, amps and watts next to your other machines, and its output switched and set from the browser. The first one is the **Riden RD6006W**, on the agent over USB. The driver is a port of [riden-dongle](https://github.com/morgendagen/riden-dongle) (MIT), checked against riden-dongle's own code ([audit](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/audits/riden.md): 69 of 71 cases identical; the other 2 are the RD6012P, which is not ported).
+A bench power supply on the hub: its live volts, amps and watts next to your other machines, and its output switched and set from the browser. The first one is the **Riden RD6006W**, on the agent over USB. The driver is a port of [riden-dongle](https://github.com/morgendagen/riden-dongle) (MIT), checked against riden-dongle's own code ([audit](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/audits/riden.md)).
 
 ![The Riden RD6006's page: live voltage, current and power, a graph of the last 40 seconds, the set values, OVP and OCP, and the output switched on](images/power-supply.png)
 

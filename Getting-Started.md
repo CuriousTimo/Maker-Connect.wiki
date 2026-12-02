@@ -32,11 +32,14 @@ The database (PostgreSQL 17, TimescaleDB's image), its roles and the nightly dum
 Click the **＋ next to "Machines"**. It asks what you are adding:
 
 - **A printer with built-in Connect** (a Prusa MINI on Buddy 8.0.2): the page gives a settings file with this hub's address for the printer's USB stick. The printer shows a **code** on its screen; enter it on the page.
+- **A Prusa printer running PrusaLink** (MK2.5, MK2.5S, MK3, MK3S): give PrusaLink this hub's address as its Connect. Its own **connect** button then opens the hub's Add machine page with the printer's code filled in. The hub sends it files into PrusaLink's own storage (its folder, then *SD Card*); **Home** is PrusaLink's own `G28 X Y Z`; **Mesh bed leveling** sends `G28 W` and `G80`, as Prusa's own start G-code, and the mesh PrusaLink reports is drawn. Its **Machine** tab says *PrusaLink (Prusa Connect)*.
 - **A machine on USB**: the page offers the agent for the computer the machine is plugged into. Start it there, open its page (`http://<that computer>:8470`), give it the hub's address and switch on the device that is plugged in: a DYMO LabelManager PnP, a LabelWriter 450, or a Marlin printer with its serial port. It shows a **code**; enter it on the hub's page. See [The Agent](The-Agent).
 - **A network camera**: added under **Space → Cameras**, no code ([Cameras](Cameras)).
 - **A USB webcam**: on the agent's **Cameras** tab, switched on with a code like a machine on USB; the webcam then appears under **Space → Cameras** ([Cameras](Cameras)).
 
 Then say who may use it, in **Space → Permissions**.
+
+A device that registered but waits for a space (a stray code) can be removed on **Instance** with **Forget**; when it registers again it gets a new code.
 
 ## 3. A machine's page
 

@@ -8,8 +8,10 @@ The agent is the small program on a computer beside your machines: a Raspberry P
 | DYMO LabelWriter 450 (labels) | USB, no driver | DYMO's CUPS driver 1.4.0, with DYMO Connect's catalogue of rolls |
 | A 3D printer on Marlin | USB serial | OctoPrint 1.11.8's serial layer |
 | A laser on GRBL (reporting only so far) | USB serial | the gnea/grbl wiki, and LaserFoundry v0.6.0 where it is silent |
+| A DYMO M-series scale (tried: the M5) | USB HID; on Linux the udev rule `crates/agent/udev/60-maker-connect-scale.rules` | [usbscale](https://github.com/erjiang/usbscale) |
+| A Silhouette cutter (not tried on a real one yet) | USB, through `mc-silhouette` beside the agent | [inkscape-silhouette](https://github.com/fablabnbg/inkscape-silhouette) `d3c97e4` |
 
-Each device's port is proved against its reference by an audit: see [docs/audits](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/audits/README.md). A GRBL laser is on the agent, reporting only so far ([#164](https://github.com/CuriousTimo/Maker-Connect/issues/164) brings its buttons and jobs). Ported and proved but not yet on the agent: DYMO scales (usbscale) and USB webcams (nokhwa). A Prusa MK3 (PrusaLink) is still to be ported. The [roadmap](https://github.com/CuriousTimo/Maker-Connect/issues/144) has the order.
+Each device's port is proved against its reference by an audit: see [docs/audits](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/audits/README.md). A GRBL laser is on the agent, reporting only so far ([#164](https://github.com/CuriousTimo/Maker-Connect/issues/164) brings its buttons and jobs). Ported and proved but not yet on the agent: USB webcams (nokhwa). A Prusa MK3 (PrusaLink): its code is ported and compared with PrusaLink, not on the agent yet ([#79](https://github.com/CuriousTimo/Maker-Connect/issues/79)). The [roadmap](https://github.com/CuriousTimo/Maker-Connect/issues/144) has the order.
 
 ## Starting it
 
