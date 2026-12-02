@@ -53,7 +53,7 @@ The data is [docs/hardware.json](https://github.com/CuriousTimo/Maker-Connect/bl
 | Model | How it connects | Status | Proof | Note |
 |---|---|---|---|---|
 | DYMO M5 | Agent, USB (usbscale) | **Verified on hardware** | 2026-12-02, [ae251d5](https://github.com/CuriousTimo/Maker-Connect/commit/ae251d5): its weight live on the hub |  |
-| DYMO M1, M2, M10 | Agent, USB (usbscale) | **Same driver, not tested** | Driven like the DYMO M5: the USB HID scale standard, crates/engine/src/ports/usbscale/hid.rs:9 | The USB models only. |
+| DYMO M1, M2, M10 | Agent, USB (usbscale) | **Same driver, not tested** | Driven like the DYMO M5: the USB HID scale standard, crates/engine/src/ports/usbscale/hid.rs:9 | Buying an M1 or M2? Get one with USB: not every M1 or M2 has it. |
 | DYMO M25, S180 | Agent, USB (usbscale) | **Same driver, not tested** | Driven like the DYMO M5: usbscale 9ed1cb5, scales.h:39-42 | No profile in the hub yet. |
 
 ## Cutting plotters
