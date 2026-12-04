@@ -9,7 +9,9 @@ Label printers are a real maker tool, and almost always awkward because of their
 | DYMO LabelWriter 320 (die-cut labels) | USB, through the agent | DYMO's CUPS driver 1.4.0 with `lw320.ppd` (DYMO Connect 1.6.4.18); the rolls from DYMO Connect's catalogue, as the 450's | **Tried** on the real printer. Where the print sits across the label is still open ([#233](https://github.com/CuriousTimo/Maker-Connect/issues/233)) |
 | DYMO LabelWriter 400 (die-cut labels) | USB, through the agent | DYMO's CUPS driver 1.4.0 with `lw400.ppd` (DYMO Connect 1.6.4.18); the rolls from DYMO Connect's catalogue, as the 450's | **Not tried** on a printer yet: checked against DYMO's own driver only ([audit](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/audits/dymo-labelwriter-400.md)) |
 | Other DYMO LabelWriters | | One per PPD that DYMO Connect 1.6.4.18 has. The PPDs we have decide what we can support | Planned: the checklist of every PPD, in steps, is [#232](https://github.com/CuriousTimo/Maker-Connect/issues/232). The 550, 5XL and Wireless only if hardware is donated ([#231](https://github.com/CuriousTimo/Maker-Connect/issues/231)) |
-| Brother QL, PT; other DYMO families | | | Next: from [thermal-label](https://thermal-label.github.io/)'s protocol notes |
+| Brother QL-580N (endless labels) | Network, through the agent | [brother_ql](https://github.com/pklaus/brother_ql) | **Tried** on the real printer: text in any size, upright or turned, left, centred or right, plus QR codes and barcodes |
+| Brother QL-1060N | Network, through the agent | brother_ql | **Not tried** on a printer yet: checked against brother_ql only ([audit](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/audits/brother-ql.md)) |
+| Brother PT; other DYMO families | | | Next: from [thermal-label](https://thermal-label.github.io/)'s protocol notes |
 
 ## Setting up a DYMO LabelManager PnP
 
