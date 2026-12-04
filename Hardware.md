@@ -35,7 +35,7 @@ The data is [docs/hardware.json](https://github.com/CuriousTimo/Maker-Connect/bl
 | DYMO LabelWriter 4XL, LabelWriter 300, 310, 315, LabelWriter SE450 | Agent, USB (labels) | **Planned** | [#216](https://github.com/CuriousTimo/Maker-Connect/issues/216) | Another print width than the 450's. |
 | DYMO LabelWriter Twin Turbo, LabelWriter 450 Twin Turbo | Agent, USB (labels) | **Planned** | [#217](https://github.com/CuriousTimo/Maker-Connect/issues/217) | Two rolls. |
 | Brother QL-580N | Agent, network (labels) | **Verified on hardware** | 2026-12-04, [37fc231](https://github.com/CuriousTimo/Maker-Connect/commit/37fc231): a label printed from the hub |  |
-| Brother QL-1060N | Agent, network (labels) | **Audit done, waiting for hardware** | [brother-ql.md](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/audits/brother-ql.md) | Not tried on a printer yet. |
+| Brother QL-1060N | Agent, network (labels) | **Verified on hardware** | 2026-12-04, [b145ccb](https://github.com/CuriousTimo/Maker-Connect/commit/b145ccb): a die-cut label printed from the hub |  |
 
 ## Lasers
 
