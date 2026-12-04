@@ -56,7 +56,7 @@ Protocol notes stay beside the code: [printer protocols](https://github.com/Curi
 v2 runs on a test hub; nothing of v1 is kept. Built and tried on real hardware:
 
 1. **One protocol for every device**: the printer side of Prusa Connect, the agent a port of Prusa's Connect SDK.
-2. **The Prusa MINI** on its own firmware (Buddy 8.0.2), no agent.
+2. **The Prusa MINI** on its own firmware (Buddy 8.0.2), no agent; a Prusa MK3.5 (Buddy 8.0.3) connects the same way.
 3. **The agent** with four devices side by side: the DYMO LabelManager PnP, the LabelWriter 450, a Marlin printer (an AtomX MK3: printing, the terminal, its M115 name, **Probe bed** with the mesh as Bed Level Visualizer reads it) and a GRBL laser (reporting only so far). On Linux; on Windows a Marlin printer connected and answered (files tested in CI, not yet with a printer: [#185](https://github.com/CuriousTimo/Maker-Connect/issues/185)), and it runs on macOS.
 4. **The hub** on PostgreSQL, the pages after Prusa Connect, [materials](Materials) built on OpenPrintTag and compatible with Spoolman, network cameras with ONVIF.
 
