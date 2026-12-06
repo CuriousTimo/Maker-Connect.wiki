@@ -9,6 +9,8 @@ The agent is the small program on a computer beside your machines: a Raspberry P
 | A 3D printer on Marlin | USB serial | OctoPrint 1.11.8's serial layer |
 | A laser on GRBL (reporting only so far) | USB serial | the gnea/grbl wiki, and LaserFoundry v0.6.0 where it is silent |
 | A DYMO M-series scale (tried: the M5) | USB HID; on Linux the udev rule `crates/agent/udev/60-maker-connect-scale.rules` | [usbscale](https://github.com/erjiang/usbscale) |
+| Brother QL-580N, QL-1060N (labels) | Network | [brother_ql](https://github.com/pklaus/brother_ql) `0dee94b` |
+| Star TSP143IIILAN (receipt printer, labels) | Network | Star CUPS Driver 3.16.0, CUPS 2.4.20's `socket` backend |
 | A Silhouette cutter (not tried on a real one yet) | USB, through `mc-silhouette` beside the agent | [inkscape-silhouette](https://github.com/fablabnbg/inkscape-silhouette) `d3c97e4` |
 
 Each device's port is proved against its reference by an audit: see [docs/audits](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/audits/README.md). A GRBL laser is on the agent, reporting only so far ([#164](https://github.com/CuriousTimo/Maker-Connect/issues/164) brings its buttons and jobs). Ported and proved but not yet on the agent: USB webcams (nokhwa). A Prusa MK3 (PrusaLink): its code is ported and compared with PrusaLink, not on the agent yet ([#79](https://github.com/CuriousTimo/Maker-Connect/issues/79)). The [roadmap](https://github.com/CuriousTimo/Maker-Connect/issues/144) has the order.
@@ -40,6 +42,9 @@ The page has four tabs: **Devices**, **Cameras** (when the agent has the cameras
 - **One card per device**: switch its module **on** for a device that is plugged in. It then registers with the hub and shows a **code**. On the hub, open **Add machine** (the ＋ next to "Machines"), choose *A machine on USB*, and enter that code. From then on the card shows the link's state.
 - **A Marlin printer or a laser**: while it is off, choose its **serial port** (and, for a Marlin, the baud rate), then press **Turn on**: the port opens with the module. To choose another port, turn it off first. The agent remembers the USB device behind the port, so it finds the printer again when the port's name changes after a replug.
 - **Reset the registration**: the device forgets its token, and is no longer known at the hub until it is added again with a new code.
+- **Add device**: choose a type from the list; the new device gets its own card, folder and place at the hub. More than one of a kind is allowed where its driver can tell them apart (Brother QL, Star, Riden, MegaCell, lasers). Where it cannot, the card says why: a DYMO LabelWriter (DYMO's CUPS backend finds the printer by its model, so two of the same model cannot be told apart), the LabelManager PnP and the scale (they take the one they find), a Silhouette cutter (inkscape-silhouette takes the first cutter it finds over USB), and the cameras (all cameras are added in their one card). More than one Marlin printer is being built.
+- **Remove device…**: after a confirmation, the device's folder and settings are deleted here; the hub keeps the machine until it is removed there.
+- **Fits the hub**: whether this agent and the hub know the same features; "agent too new for this hub" or "too old", with what is missing. An agent that does not fit keeps working.
 
 **Settings**
 
@@ -49,6 +54,7 @@ The page has four tabs: **Devices**, **Cameras** (when the agent has the cameras
 **About**
 
 - **This agent**, **Load** and **Computer**: which build it is, how busy it is, and what it runs on.
+- **Update**: *Check for updates* asks for a newer release of the hub's own version; *Update* installs it, signed and with a way back (see [Updates](Updates#updating-an-agent)).
 
 ## A Stream Deck (idea, work in progress)
 
@@ -94,7 +100,7 @@ The last line shows the router's **public key**, for the agent's *The server's p
 
 ## What it keeps
 
-In `--dir`, one folder per device (`dymo`, `labelwriter-450`, `marlin`), each with a `prusa_printer_settings.ini` as PrusaLink keeps it: the hub's address, the device's token and serial number, whether its module is on, and for a Marlin printer its serial port. A Marlin printer's files are in `marlin/gcodes/`. WireGuard keeps its settings and the agent's key pair in `wireguard/wireguard.ini` (readable by the agent's user only); the Stream Deck whether it is on, in `streamdeck/deck.ini`.
+In `--dir`, `devices.ini` lists the hub and the agent's devices, one folder per device (`dymo`, `labelwriter-450`, `marlin`; a second of a kind `brother-ql-580n-2`), each with a `prusa_printer_settings.ini` as PrusaLink keeps it: the hub's address, the device's token and serial number, whether its module is on, and for a Marlin printer its serial port. A Marlin printer's files are in `marlin/gcodes/`. WireGuard keeps its settings and the agent's key pair in `wireguard/wireguard.ini` (readable by the agent's user only); the Stream Deck whether it is on, in `streamdeck/deck.ini`.
 
 Keep the folder: it is the devices' pairing with the hub.
 

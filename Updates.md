@@ -23,7 +23,12 @@ This works on Linux (also under systemd) and macOS. On **Windows**, update by ha
 
 ## Updating an agent
 
-Not yet in v2: an agent is updated by hand. Stop it, put the new build in place of the old one (same folder, so its settings and pairing stay), and start it again. Updating agents from the hub, signed and with a way back as the hub's own update, comes with [#55](https://github.com/CuriousTimo/Maker-Connect/issues/55).
+An agent updates to a release of the hub's own version, signed and with a trial and a way back, as the hub does:
+
+- **From the hub**: *Instance* → the agent → choose its build → **Update**. The hub sends the release it carries itself; it refuses while a device of that agent is busy.
+- **From the agent's page**: *About* → **Check for updates** → **Update**.
+
+The build before is kept beside the agent as `.prev`; if the new one does not start, the agent goes back to it. The hub and the agent's page both say whether the agent fits the hub.
 
 ## Signed releases
 
