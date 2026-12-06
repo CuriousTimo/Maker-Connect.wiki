@@ -64,4 +64,4 @@ v2 runs on a test hub; nothing of v1 is kept. Built and tried on real hardware:
 
 Also built: **a Prusa printer running PrusaLink** (MK2.5, MK2.5S, MK3, MK3S) with the hub as its Connect: its files in PrusaLink's own storage, Home, the bed mesh; see [Getting Started](Getting-Started).
 
-Also done: agents update from the hub or their own page, and one agent drives several devices of a kind where its driver can tell them apart. Next, in order: the [roadmap](https://github.com/CuriousTimo/Maker-Connect/issues/144): more than one Marlin on an agent, lasers, the MK3 on the agent, then the first v2 release with this wiki as its manual.
+Also done: agents update from the hub or their own page, and one agent drives several devices of a kind where its driver can tell them apart. Next, in order: the [roadmap](https://github.com/CuriousTimo/Maker-Connect/issues/144): lasers, the MK3 on the agent, then the first v2 release with this wiki as its manual.
