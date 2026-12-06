@@ -21,7 +21,7 @@
 
 **Design**
 - [House Style](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-House-Style)
-- [Hub Core v2](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Hub-Core-v2)
+- [Hub Core](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Hub-Core)
 - [Prusa SDK Extension](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Prusa-SDK-Extension)
 - [Devices in a Tree](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Devices-in-a-Tree)
 - [Multi-Tenant Hub](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Multi-Tenant-Hub)

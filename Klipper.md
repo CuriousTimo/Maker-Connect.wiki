@@ -6,7 +6,7 @@ A printer on Klipper always has a Linux computer (a Raspberry Pi, or one built i
 
 ## Adding one
 
-The v2 **Add machine** page has no Klipper choice yet: it comes with [#9](https://github.com/CuriousTimo/Maker-Connect/issues/9), with the check of every row against Moonraker. The hub already serves Moonraker's link (`/simplyprint/<token>`).
+The **Add machine** page has no Klipper choice yet: it comes with [#9](https://github.com/CuriousTimo/Maker-Connect/issues/9), with the check of every row against Moonraker. The hub already serves Moonraker's link (`/simplyprint/<token>`).
 
 ## What works
 

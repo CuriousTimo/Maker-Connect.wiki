@@ -1,4 +1,4 @@
-**Status:** design accepted 2026-11-18, changed by the owner's later decisions (2026-11-19/20): only Buddy's WebSocket dialect, and the agent link is the Prusa Connect SDK's protocol (sections 2 and 3). Steps 1, 2 and 4 are built and run on a test hub; nothing below is in a release yet. The target design is in the repository's [docs/design](https://github.com/CuriousTimo/Maker-Connect/tree/main/docs/design). The full plan, with the reasons and the code it replaces, is in the repository: [hub-core-v2.md](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/plans/hub-core-v2.md).
+**Status:** design accepted 2026-11-18, changed by the owner's later decisions (2026-11-19/20): only Buddy's WebSocket dialect, and the agent link is the Prusa Connect SDK's protocol (sections 2 and 3). Steps 1, 2 and 4 are built and run on a test hub; nothing below is in a release yet. The target design is in the repository's [docs/design](https://github.com/CuriousTimo/Maker-Connect/tree/main/docs/design). The full plan, with the reasons and the code it replaces, is in the repository: [the Hub Core design](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/plans/hub-core-v2.md).
 
 The hub's core is rebuilt around one idea: **every machine is a device that says what it can do**. A 3D printer, a laser, a label printer, a scale and a camera all speak the same contract to the hub. The pages show a button because the device declared that command and its current state accepts it, not because a page knows the brand.
 
@@ -25,7 +25,7 @@ flowchart LR
     end
     UI["Web pages, apps,<br/>scripts"]
     MINI -->|"6.3 HTTP or 6.4+ WebSocket"| DR --> CORE
-    Pi -->|"agent link v2:<br/>POST up, SSE down"| CORE
+    Pi -->|"agent link:<br/>POST up, SSE down"| CORE
     CORE --> EV --> DB
     AZ --- API
     EV --> API --> UI
@@ -111,7 +111,7 @@ One step at a time; each ends with every test and audit green.
 | 1 | Device contract, its test kit, and the registries (commands, states, events, actions, error codes, values) | built |
 | 2 | Store on Postgres, Spaces kept apart in the database | built |
 | 3 | Permissions as actions, the event stream, history in TimescaleDB | |
-| 4 | Commands as records, agent link v2 | agent link built (Prusa Connect SDK) |
+| 4 | Commands as records, agent link | agent link built (Prusa Connect SDK) |
 | 5 | Prusa driver on the contract: Buddy's WebSocket only | hub side built, tried on a MINI |
 | 6 | The API: OpenAPI, the Prusa paths, ours, Spoolman's new path | |
 | 7 | The pages on the API | |

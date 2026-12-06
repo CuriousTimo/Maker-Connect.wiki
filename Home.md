@@ -43,7 +43,7 @@ Every device follows one reference, proved by audits (see [docs/audits](https://
 
 ## Design documents
 
-- [Hub Core v2](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Hub-Core-v2): **accepted 2026-11-18; steps 1, 2 and the agent link built**. Every machine a device that says what it can do; commands as records; one event stream; permissions as actions within a Space; Postgres with TimescaleDB; API first, with Prusa Connect's REST paths for 3D printers
+- [Hub Core](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Hub-Core): **accepted 2026-11-18; steps 1, 2 and the agent link built**. Every machine a device that says what it can do; commands as records; one event stream; permissions as actions within a Space; Postgres with TimescaleDB; API first, with Prusa Connect's REST paths for 3D printers
 - [Devices in a Tree](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Devices-in-a-Tree): devices behind a plug's channel, and reached through an agent or a broker. **In the store, not yet on screen**
 - [Multi-Tenant Hub](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Multi-Tenant-Hub): **design draft**. Thousands of devices and users, makerspaces that never see each other's data, permissions per device, several hub servers sharing the load over a pub/sub backbone
 - [Consumables and Stock](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Consumables-and-Stock): **phase 1 built** (the [Materials](Materials) page). Filament, tapes and sheets as items with a QR label, loaded into machines, used up by jobs, counted per location, reordered in time; barcode scanners and a scale
@@ -53,7 +53,7 @@ Protocol notes stay beside the code: [printer protocols](https://github.com/Curi
 
 ## Current focus
 
-v2 runs on a test hub; nothing of v1 is kept. Built and tried on real hardware:
+Built and tried on real hardware:
 
 1. **One protocol for every device**: the printer side of Prusa Connect, the agent a port of Prusa's Connect SDK.
 2. **The Prusa MINI** on its own firmware (Buddy 8.0.2), no agent; a Prusa MK3.5 (Buddy 8.0.3) connects the same way. Both print through the hub.
@@ -64,4 +64,4 @@ v2 runs on a test hub; nothing of v1 is kept. Built and tried on real hardware:
 
 Also built: **a Prusa printer running PrusaLink** (MK2.5, MK2.5S, MK3, MK3S) with the hub as its Connect: its files in PrusaLink's own storage, Home, the bed mesh; see [Getting Started](Getting-Started).
 
-Also done: agents update from the hub or their own page, and one agent drives several devices of a kind where its driver can tell them apart. Next, in order: the [roadmap](https://github.com/CuriousTimo/Maker-Connect/issues/144): lasers, the MK3 on the agent, then the first v2 release with this wiki as its manual.
+Also done: agents update from the hub or their own page, and one agent drives several devices of a kind where its driver can tell them apart. Next, in order: the [roadmap](https://github.com/CuriousTimo/Maker-Connect/issues/144): lasers and the MK3 on the agent.

@@ -1,4 +1,4 @@
-Lasers on GRBL (an Ortur Laser Master, most diode lasers) are driven by a port of [LaserFoundry](https://github.com/StitchFoundry/laserfoundry) v0.6.0. In v2 the laser is a device of the agent, **reporting only so far** ([#163](https://github.com/CuriousTimo/Maker-Connect/issues/163)); its buttons and jobs through the agent come with [#164](https://github.com/CuriousTimo/Maker-Connect/issues/164).
+Lasers on GRBL (an Ortur Laser Master, most diode lasers) are driven by a port of [LaserFoundry](https://github.com/StitchFoundry/laserfoundry) v0.6.0. The laser is a device of the agent; laser jobs are experimental, engraving is not yet tried ([#164](https://github.com/CuriousTimo/Maker-Connect/issues/164)).
 
 ![A laser's Control tab: the work area with the head, the jog pad, the step and speed, the origin buttons](images/laser-control.png)
 

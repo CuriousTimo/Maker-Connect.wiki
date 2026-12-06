@@ -13,8 +13,8 @@ Where an idea comes from another project, it says so: ideas only, built our own 
 
 ## Definitely
 
-**Hub Core v2** (user, 2026-11-18)
-- The hub's core rebuilt in seven steps: see [Hub Core v2](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Hub-Core-v2). It comes first; the items below build on it.
+**Hub Core** (user, 2026-11-18)
+- The hub's core rebuilt in seven steps: see [Hub Core](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Hub-Core). It comes first; the items below build on it.
 
 **Materials, phase 2: jobs counting stock down**
 - **Job history with costs** (from OctoFarm): per job the machine, file, start, end, time, how it ended (done, cancelled, failed) with a reason and a note ("bed adhesion again"), the spool and what it used (m and g), the **material cost** and the **machine cost** (watts × hours × the price of power, plus wear: purchase price over lifetime, and upkeep). Totals on top: longest job, the file printed most, use and cost per machine.
