@@ -17,7 +17,7 @@ The data is [docs/hardware.json](https://github.com/CuriousTimo/Maker-Connect/bl
 | Prusa MK3.5 (Buddy 8.0.3) | Its own firmware, Prusa Connect protocol | **Verified on hardware** | 2026-12-04, [0e345bd](https://github.com/CuriousTimo/Maker-Connect/commit/0e345bd): registered with the hub, the files on its USB stick listed, and a print uploaded from PrusaSlicer and run through the hub to the end (#306) |  |
 | Prusa MK2.5, MK2.5S, MK3, MK3S | Prusa's own PrusaLink, with the hub as its Connect | **Verified on hardware** | 2026-12-06, [7219922](https://github.com/CuriousTimo/Maker-Connect/commit/7219922): tried on an MK3 |  |
 | AtomX MK3 (Marlin 2.1.2.10) | Agent, USB serial | **Verified on hardware** | 2026-12-06, [9c7a90e](https://github.com/CuriousTimo/Maker-Connect/commit/9c7a90e): prints run from the hub to the end, also from its own SD card (#239) |  |
-| Prusa MK3, MK3S, MK2.5S | Agent, USB serial (a port of PrusaLink) | **Audit done, waiting for hardware** | [prusalink-port.md](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/audits/prusalink-port.md) | Coming to the agent ([#79](https://github.com/CuriousTimo/Maker-Connect/issues/79)). |
+| Prusa MK3, MK3S, MK2.5S | Agent, USB serial (a port of PrusaLink) | **Audit done, waiting for hardware** | [prusalink-port.md](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/audits/prusalink-port.md) | On the agent as experimental ([#79](https://github.com/CuriousTimo/Maker-Connect/issues/79)). |
 | Klipper printers | Moonraker | **Planned** | [#105](https://github.com/CuriousTimo/Maker-Connect/issues/105) | Tested against a simulated printer only. |
 
 ## Label printers

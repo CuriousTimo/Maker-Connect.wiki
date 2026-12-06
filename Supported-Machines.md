@@ -10,7 +10,7 @@
 | **DYMO LabelWriter 320** (labels) | Agent, USB: no driver | DYMO's CUPS driver 1.4.0, the rolls from DYMO Connect's catalogue | Yes |
 | **Network cameras** (RTSP, ONVIF) | Straight to the hub | retina, go2rtc | Yes: an LSC Smart Connect camera |
 
-**Lasers on GRBL** (LaserFoundry v0.6.0) are on the agent, reporting only so far ([#163](https://github.com/CuriousTimo/Maker-Connect/issues/163); buttons and jobs: [#164](https://github.com/CuriousTimo/Maker-Connect/issues/164)). The **Prusa MK2.5, MK2.5S, MK3 and MK3S** work today through Prusa's own PrusaLink, with the hub as its Connect; on the agent they come with [#78](https://github.com/CuriousTimo/Maker-Connect/issues/78). **Klipper** through Moonraker connects by itself, not yet checked against Moonraker nor tried on a real printer ([#9](https://github.com/CuriousTimo/Maker-Connect/issues/9)).
+**Lasers on GRBL** (LaserFoundry v0.6.0) are on the agent; laser jobs are experimental, engraving not yet tried ([#164](https://github.com/CuriousTimo/Maker-Connect/issues/164)). The **Prusa MK2.5, MK2.5S, MK3 and MK3S** work today through Prusa's own PrusaLink, with the hub as its Connect; on the agent they come with [#78](https://github.com/CuriousTimo/Maker-Connect/issues/78). **Klipper** through Moonraker connects by itself, not yet checked against Moonraker nor tried on a real printer ([#9](https://github.com/CuriousTimo/Maker-Connect/issues/9)).
 
 | The agent runs on | Build | On real hardware |
 |---|---|---|
