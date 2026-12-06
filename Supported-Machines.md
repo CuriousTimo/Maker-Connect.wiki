@@ -4,13 +4,13 @@
 |---|---|---|---|
 | **Prusa MINI** (Buddy 8.0.2) | Its own firmware, Prusa Connect's WebSocket: no agent | Buddy 8.0.2, Prusa's self-hosted Prusa Connect | Yes: a MINI on Buddy 8.0.2 |
 | **Prusa MK3.5** (Buddy 8.0.3) | Its own firmware, Prusa Connect's WebSocket: no agent | Buddy 8.0.2, Prusa's self-hosted Prusa Connect | Yes: an MK3.5 on Buddy 8.0.3 |
-| **3D printers on Marlin** | Agent, USB serial (Linux, macOS and Windows; on Windows files are tested in CI, not yet with a printer, [#185](https://github.com/CuriousTimo/Maker-Connect/issues/185); the printer's SD card listed and printed, read only, [#84](https://github.com/CuriousTimo/Maker-Connect/issues/84)) | OctoPrint 1.11.8; Bed Level Visualizer 1.1.2 for the mesh | Yes: an AtomX MK3 on Marlin 2.1.2.10 |
+| **3D printers on Marlin** | Agent, USB serial (Linux, macOS and Windows; on Windows files are tested in CI, not yet with a printer, [#185](https://github.com/CuriousTimo/Maker-Connect/issues/185)) | OctoPrint 1.11.8; Bed Level Visualizer 1.1.2 for the mesh | Yes: an AtomX MK3 on Marlin 2.1.2.10 |
 | **DYMO LabelManager PnP** (tape) | Agent, USB HID: no driver | labelle | Yes |
 | **DYMO LabelWriter 450** (labels) | Agent, USB: no driver | DYMO's CUPS driver 1.4.0, DYMO Connect's catalogue | Yes |
 | **DYMO LabelWriter 320** (labels) | Agent, USB: no driver | DYMO's CUPS driver 1.4.0, the rolls from DYMO Connect's catalogue | Yes |
 | **Network cameras** (RTSP, ONVIF) | Straight to the hub | retina, go2rtc | Yes: an LSC Smart Connect camera |
 
-**Lasers on GRBL** (LaserFoundry v0.6.0) are on the agent, reporting only so far ([#163](https://github.com/CuriousTimo/Maker-Connect/issues/163); buttons and jobs: [#164](https://github.com/CuriousTimo/Maker-Connect/issues/164)). Ported and proved, not yet on the agent in v2: **DYMO M-series scales** (usbscale, [#129](https://github.com/CuriousTimo/Maker-Connect/issues/129)), **USB webcams** (nokhwa, [#5](https://github.com/CuriousTimo/Maker-Connect/issues/5)). Still to port: the **Prusa MK3S and MK2.5S** (PrusaLink, [#78](https://github.com/CuriousTimo/Maker-Connect/issues/78)). **Klipper** through Moonraker connects by itself, not yet checked against Moonraker nor tried on a real printer ([#9](https://github.com/CuriousTimo/Maker-Connect/issues/9)).
+**Lasers on GRBL** (LaserFoundry v0.6.0) are on the agent, reporting only so far ([#163](https://github.com/CuriousTimo/Maker-Connect/issues/163); buttons and jobs: [#164](https://github.com/CuriousTimo/Maker-Connect/issues/164)). The **Prusa MK2.5, MK2.5S, MK3 and MK3S** work today through Prusa's own PrusaLink, with the hub as its Connect; on the agent they come with [#78](https://github.com/CuriousTimo/Maker-Connect/issues/78). **Klipper** through Moonraker connects by itself, not yet checked against Moonraker nor tried on a real printer ([#9](https://github.com/CuriousTimo/Maker-Connect/issues/9)).
 
 | The agent runs on | Build | On real hardware |
 |---|---|---|
@@ -24,10 +24,10 @@ What a Marlin printer's firmware needs for Maker Connect, and what the agent doe
 | Option (`Configuration_adv.h`) | `M115` says | What Maker Connect does with it |
 |---|---|---|
 | `AUTO_REPORT_POSITION` | `Cap:AUTOREPORT_POS:1` | Asks the printer to report the head's position by itself (`M154 S…`, as OctoPrint does). Without it, the Controls tab offers to read X, Y and Z with `M114`. |
-| `AUTO_REPORT_SD_STATUS` | `Cap:AUTOREPORT_SD_STATUS:1` | Asks for the SD card's print progress by itself (`M27 S…`, as OctoPrint does). It is used for prints from the printer's own SD card, and those are not supported yet ([#84](https://github.com/CuriousTimo/Maker-Connect/issues/84)). |
+| `AUTO_REPORT_SD_STATUS` | `Cap:AUTOREPORT_SD_STATUS:1` | Asks for the SD card's print progress by itself (`M27 S…`, as OctoPrint does). It is used for prints from the printer's own SD card. |
 | `EMERGENCY_PARSER` | `Cap:EMERGENCY_PARSER:1` | Lets the printer act on `M112`, `M108` and `M410` at once, even while it is busy. The agent sends these three ahead of its queue whether the printer has this option or not (OctoPrint's `serial.emergencyCommands`). Without the option, a busy printer only reads them when it gets to them. |
 | `HOST_ACTION_COMMANDS` | `Cap:HOST_ACTION_COMMANDS:1` | Lets the printer ask for something with `//action:` lines, such as `start`, `cancel`, `pause` or `resume` from its own screen. The agent handles these lines as OctoPrint does. |
-| `LONG_FILENAME_HOST_SUPPORT` | `Cap:LONG_FILENAME:1` | Gives the long names of files on the printer's SD card (`M33`). It is used for the SD card, which is not supported yet ([#84](https://github.com/CuriousTimo/Maker-Connect/issues/84)). |
+| `LONG_FILENAME_HOST_SUPPORT` | `Cap:LONG_FILENAME:1` | Gives the long names of files on the printer's SD card (`M33`). |
 | `M115_GEOMETRY_REPORT` | `area:{…}` | Gives the bed's size (its `work` area) for a printer without a profile, when the space set none on the **Machine** tab; a size set there stays the size ([#152](https://github.com/CuriousTimo/Maker-Connect/issues/152)). Without the option, set the size there. |
 | `SET_PROGRESS_MANUALLY` with `SET_PROGRESS_PERCENT` and `SET_REMAINING_TIME` | `Cap:BUILD_PERCENT:1` | Shows the progress and the time left that the agent sends, on the printer's screen (`M73 P… R…`, sent the way PrusaLink sends it, [#187](https://github.com/CuriousTimo/Maker-Connect/issues/187)). OctoPrint sends no `M73`; this is the one exception the owner allowed for Marlin. |
 | `SHOW_REMAINING_TIME` | | Puts that time left on the screen. |
