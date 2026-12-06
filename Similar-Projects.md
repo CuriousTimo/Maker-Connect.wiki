@@ -14,7 +14,7 @@ Many projects manage 3D printers, and a few manage makerspaces with machine acce
 | [Mainsail](https://github.com/mainsail-crew/mainsail), [Fluidd](https://github.com/fluidd-core/fluidd) | GPL-3.0 | Vue, TypeScript | 2026-11 | Web pages for one Klipper printer |
 | [FDM Monster](https://github.com/fdm-monster/fdm-monster) | AGPL-3.0 | TypeScript | 2026-11 | A print farm on top of OctoPrint and Klipper |
 | [OctoFarm](https://github.com/OctoFarm/OctoFarm) | AGPL-3.0 | JavaScript | 2023-05 | Quiet since 2023; FDM Monster carries on the idea |
-| [Spoolman](https://github.com/Donkie/Spoolman) | MIT | Python, TypeScript | 2026-11 | Filament stock; Maker Connect's [Materials](Materials) follow its API |
+| [Spoolman](https://github.com/Donkie/Spoolman) | MIT | Python, TypeScript | 2026-11 | Filament stock; Maker Connect's [Materials](Materials) followed its API until 2026-12-02; temporarily out ([#126](https://github.com/CuriousTimo/Maker-Connect/issues/126)) |
 
 ## Commercial print farms
 

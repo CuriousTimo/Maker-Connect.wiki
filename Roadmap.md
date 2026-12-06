@@ -29,7 +29,7 @@ Where an idea comes from another project, it says so: ideas only, built our own 
 - Getting in, through doors with locks and an RFID or NFC badge per member, on our own door controller: see [Door Access](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Door-Access) and [Door Controller](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Door-Controller). The lockers are built (below); badges and building doors are next. A machine switched on (relay or plug) only after a badge.
 
 **OpenPrintTag** (user, 2026-11-25: "ik wil OpenPrintTag 100% gebruiken"; 2026-12-02: OpenPrintTag in place of Spoolman; [#275](https://github.com/CuriousTimo/Maker-Connect/issues/275))
-- Materials is built on [OpenPrintTag](https://openprinttag.org), all of it: every field, writing back to the tag, a Prusa printer's own reader, and its open material database (Devil Design among its 140 brands). Reading a spool's tag is built (see Already built). The Spoolman API stays as it is and is not built further; whether Spoolman can hook into it again comes later.
+- Materials is built on [OpenPrintTag](https://openprinttag.org), all of it: every field, writing back to the tag, a Prusa printer's own reader, and its open material database (Devil Design among its 140 brands). The catalogue, spools, locations and printer tools are built (see Already built). Spoolman is temporarily out of the hub; whether it comes back on top of OpenPrintTag: [#126](https://github.com/CuriousTimo/Maker-Connect/issues/126).
 
 **Machines**
 - **More of the Prusa range**: XL tool heads, the Core One's chamber, MMU3, cancel object.
@@ -63,7 +63,7 @@ Where an idea comes from another project, it says so: ideas only, built our own 
 **Stock**
 - **Sheets and resin** as consumables: see [Consumables and Stock](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Consumables-and-Stock).
 - **A reorder point** per material, with a notice when stock runs low (from MakerOps).
-- **Still from Spoolman**: labels on paper (A4 sheets with presets, many spools at once; with the label designer), automatic daily backups, other languages.
+- **Labels on paper** (A4 sheets with presets, many spools at once; with the label designer), automatic daily backups, other languages.
 
 **Upkeep**
 - Upkeep on printing hours is built. Next (from MakerOps): upkeep on a date as well as on hours, a fault report from the machine's page that stays open until someone fixes it, and a **round** that ticks off every machine of one model in one go ("checked the belts on all MK4s").
@@ -128,7 +128,7 @@ Where an idea comes from another project, it says so: ideas only, built our own 
 - **Labels for bins**.
 
 **Scales**
-- Scales that speak to a Spoolman work here: [SpoolmanScale](https://github.com/Niko11111/SpoolmanScale) (ESP32, NFC, touch display). Others to look at: [Filament-Scale-Database](https://github.com/TheoCominotto/Filament-Scale-Database) (ESP32 and RFID), [spoolscale](https://github.com/arslansadiq87/spoolscale) (ESP32-C3 and HX711). Next: a scale of our own reading a spool's QR code or barcode as well as NFC; FilaMan and BamBuddy as peers.
+- Scales that speak to a Spoolman ([SpoolmanScale](https://github.com/Niko11111/SpoolmanScale): ESP32, NFC, touch display) wait for Spoolman's return ([#126](https://github.com/CuriousTimo/Maker-Connect/issues/126)). Others to look at: [Filament-Scale-Database](https://github.com/TheoCominotto/Filament-Scale-Database) (ESP32 and RFID), [spoolscale](https://github.com/arslansadiq87/spoolscale) (ESP32-C3 and HX711). Next: a scale of our own reading a spool's QR code or barcode as well as NFC; FilaMan and BamBuddy as peers.
 
 **At the machine**
 - **A Stream Deck for quick management and overview** (idea, work in progress; [#190](https://github.com/CuriousTimo/Maker-Connect/issues/190)): keys that show the machines and act on them, the lockers, and a weigh station at the desk that books filament per member with their badge. A demo with made-up data runs on a deck: see [Stream Deck](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Stream-Deck).
@@ -144,12 +144,13 @@ Where an idea comes from another project, it says so: ideas only, built our own 
 - Small **ESP32 displays** reading the live events.
 - **Cameras**: all side by side (from OctoFarm), later failure detection.
 - **A connection log** per machine: when it went away and why, with the agent's log in the hub (from OctoFarm).
+- **Spoolman compatibility** again, on top of OpenPrintTag ([#126](https://github.com/CuriousTimo/Maker-Connect/issues/126)).
 - **Metrics out**, to Prometheus or InfluxDB (from OctoFarm and Spoolman).
 
 ## Already built
 
 - **Permissions** (2026-11-06): who may use which machine, per machine or per machine group, as use or operate, until a date. A matrix of people and groups, under Space → Members. For everyone, owners included: managing is not using. Whoever adds a machine may operate it.
-- **Materials**, compatible with [Spoolman](https://github.com/Donkie/Spoolman) (see [Materials](Materials)): QR labels, a barcode scanner and the camera, NFC tags, SpoolmanDB, jobs counting off; locations with dry boxes and their slots, a board with the machines on top, what fits where; duplicating a spool or a filament. The loaded spool on the machine's card: "S-0007 · Galaxy Black · 412 g left".
+- **Materials on OpenPrintTag** (2026-12-05, see [Materials](Materials)): the OpenPrintTag database as catalogue, custom materials and favourites, spools with labels and QR codes, label rolls, locations with dry boxes and their slots, a board with the printers' tools on top.
 - **Label printers**: the DYMO LabelManager PnP and the LabelWriter 450.
 - **Print farm, partly**: see [Print Farm](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Print-Farm) for the list, upkeep on printing hours among it.
 - From OctoFarm: **cool enough to take** (a finished print shown cooling, then waiting to be taken), **a machine out of use** with why, **speed and flow** set from Control.
@@ -160,7 +161,6 @@ Where an idea comes from another project, it says so: ideas only, built our own 
 
 - **PrusaLink as a way in** (2026-12-02): a Prusa MK2.5, MK2.5S, MK3 or MK3S running PrusaLink with the hub as its Connect. Its files go into PrusaLink's own storage with `START_CONNECT_DOWNLOAD`; Home is PrusaLink's `G28 X Y Z`; the bed is measured with `G28 W` and `G80`, as Prusa's start G-code, and its mesh shown; PrusaLink's own **connect** button opens the hub's Add machine page with its code. The MK3 on the agent, PrusaLink ported to Rust, follows ([#78](https://github.com/CuriousTimo/Maker-Connect/issues/78)): its code is ported and compared with PrusaLink ([audit](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/audits/prusalink-port.md)).
 - **A DYMO M5 scale** (2026-12-02, [#131](https://github.com/CuriousTimo/Maker-Connect/issues/131)): on the agent (usbscale ported), its weight live on the hub's Now, Machines and its own page.
-- **Reading an OpenPrintTag** (2026-11-26, [#276](https://github.com/CuriousTimo/Maker-Connect/issues/276)): as Spoolman does; see [Materials](Materials).
 - **Silhouette cutters, partly** (2026-12-01, [#297](https://github.com/CuriousTimo/Maker-Connect/issues/297)): `mc-silhouette`, a port of inkscape-silhouette, driven by the agent; cut jobs go to the cutter's storage on the hub; an Inkscape extension *Send to Maker Connect (Silhouette)*. Not tried on a real cutter yet.
 - **Binary G-code** (2026-12-01, [#279](https://github.com/CuriousTimo/Maker-Connect/issues/279)): Prusa's libbgcode ported to Rust, byte-identical to the original ([audit](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/audits/libbgcode.md)). Buddy printers take a `.bgcode` as it is; a Marlin printer on the agent gets it converted to plain G-code. Tried on a Prusa MINI and an AtomX MK3.
 

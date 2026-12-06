@@ -20,7 +20,7 @@ The v2 **Add machine** page has no Klipper choice yet: it comes with [#9](https:
 
 - The `url` option is in Moonraker's code, not its documentation: a newer Moonraker may change it.
 - A printer has one `[simplyprint]` section: pointed here, it is not on SimplyPrint at the same time.
-- Next for Klipper: Maker Connect's Materials speaking Spoolman's API, so Moonraker's `[spoolman]` reports the filament each print uses.
+- Moonraker's `[spoolman]` cannot use the hub now: Spoolman is temporarily out of the hub ([#126](https://github.com/CuriousTimo/Maker-Connect/issues/126)).
 
 ## Profiles
 

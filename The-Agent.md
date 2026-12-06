@@ -68,9 +68,9 @@ An Elgato Stream Deck plugged into the agent's computer shows this agent's devic
 - **On Linux** the deck needs udev rules to be opened without root: deckhand's `40-streamdeck.rules`.
 - Tried on a Stream Deck Original V2 on macOS.
 
-## WireGuard (work in progress)
+## WireGuard
 
-> Not in a release yet: on the branch `wip/191-192`; see [#194](https://github.com/CuriousTimo/Maker-Connect/issues/194). Tried on 2026-11-23: a Windows agent at an office reached a hub at home through a MikroTik.
+Tried on 2026-11-23: a Windows agent at an office reached a hub at home through a MikroTik ([#194](https://github.com/CuriousTimo/Maker-Connect/issues/194)).
 
 The agent can reach the hub through a **WireGuard tunnel of its own**, with **no VPN app** on the computer and no admin rights: useful when the agent is somewhere else than the hub (another building, a member's home, an office) and the hub sits behind a router.
 

@@ -44,7 +44,7 @@ The private half of the key is kept by whoever makes the releases, and is never 
 
 The hub and the agent are released separately on [GitHub](https://github.com/CuriousTimo/Maker-Connect/releases), each with its own version:
 
-- `hub-v…`: the hub for every system, as an archive with SpoolmanDB.
+- `hub-v…`: the hub for every system, as an archive.
 - `agent-v…`: the agent for every system.
 
 The hub's **Add machine** page offers the agent builds in its `maker-connect-downloads/` folder, beside its database.
