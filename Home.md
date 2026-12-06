@@ -36,7 +36,7 @@ Every device follows one reference, proved by audits (see [docs/audits](https://
 - [Lasers](Lasers): GRBL lasers, the jog pad, the origin, loading a job, framing it and starting it at the laser; laser design in the browser (Prepare)
 - [Label Printers](Label-Printers): the DYMO LabelManager PnP (tape) and LabelWriters 450 and 320 (labels), the label editor, QR codes and barcodes, tapes and rolls, the battery
 - [Bench Power Supplies](Power-Supplies): the Riden RD6006W over USB: live volts, amps and watts with a graph, set voltage, current limit, OVP and OCP, output on and off
-- [Cell Testers](Cell-Testers): the MegaCell Charger on the network: all 16 slots live, read only for now
+- [Cell Testers](Cell-Testers): the MegaCell Charger on the network: all 16 slots live, capacity tests from the hub
 - [Materials](Materials): filament, resin and label rolls from the OpenPrintTag database, spools with labels, locations and dry boxes with slots, what is on each printer; Spoolman temporarily out (#126)
 - [Machine Profiles](Machine-Profiles): what a profile says about a model, and adding one
 - [Supported Machines](Supported-Machines): the 331 machines with a profile, by brand, with their firmware

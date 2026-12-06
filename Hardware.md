@@ -89,4 +89,4 @@ The data is [docs/hardware.json](https://github.com/CuriousTimo/Maker-Connect/bl
 
 | Model | How it connects | Status | Proof | Note |
 |---|---|---|---|---|
-| MegaCell Charger (firmware MCCReg V1.0.2) | Agent, over the LAN (its HTTP API, megacnc) | **Verified on hardware** | 2026-11-29, [366a8d7](https://github.com/CuriousTimo/Maker-Connect/commit/366a8d7): its 16 slots read every 5 seconds and shown live on the hub's page: state, voltage, current, capacity, ESR and runtime | Read only: charging, discharging and tests are not started from the hub yet ([#295](https://github.com/CuriousTimo/Maker-Connect/issues/295)). Only firmware MCCReg V1.0.2 seen. |
+| MegaCell Charger (firmware MCCReg V1.0.2) | Agent, over the LAN (its HTTP API, megacnc) | **Verified on hardware** | 2026-12-06, [6c54060](https://github.com/CuriousTimo/Maker-Connect/commit/6c54060): its 16 slots live on the hub; a capacity test started from the hub, with its report (#295) | Only firmware MCCReg V1.0.2 seen. |

@@ -1,6 +1,6 @@
 A battery cell tester on the hub: every slot live, next to your other machines. The first one is the **MegaCell Charger**, on the agent over your network. The driver is a port of [megacnc](https://github.com/alex3dbros/megacnc) (GPL-3.0), MegaCell's own management software: the same requests, the same pace. The design is meant for other multi-slot testers too, not only this one.
 
-Tests, charging and discharging are still started on the charger itself ([#295](https://github.com/CuriousTimo/Maker-Connect/issues/295)); the hub follows them, keeps every **measurement** with its report, and exports it as **Battery Data Format** ([#296](https://github.com/CuriousTimo/Maker-Connect/issues/296)).
+A capacity test is started and stopped per slot from the hub ([#295](https://github.com/CuriousTimo/Maker-Connect/issues/295)); the hub follows every slot, keeps every **measurement** with its report, and exports it as **Battery Data Format** ([#296](https://github.com/CuriousTimo/Maker-Connect/issues/296)).
 
 ![The MegaCell Charger's page: 16 slots with their state, voltage, current, capacity, ESR, temperature, runtime and cycles; slot 1 charging, with its graphs of voltage, current and temperature](images/cell-tester.png)
 
@@ -8,7 +8,7 @@ Tests, charging and discharging are still started on the charger itself ([#295](
 
 | Tester | Connection | Reference | Status |
 |---|---|---|---|
-| MegaCell Charger, firmware MCCReg V1.0.2 | the charger's HTTP API on the LAN, through the agent | megacnc `1d4ea31` | **Tried** on the real charger, read only |
+| MegaCell Charger, firmware MCCReg V1.0.2 | the charger's HTTP API on the LAN, through the agent | megacnc `1d4ea31` | **Tried** on the real charger |
 | Other MegaCell firmware (such as 1.1.0, MCCPro) | | megacnc's API notes are for 1.1.0 | Not tried; some of 1.1.0's API is not on 1.0.2 |
 
 ## Setting up a MegaCell Charger
@@ -57,11 +57,8 @@ TmP is the cell's temperature (owner); it is not accurate yet, so it is exported
 
 ## Not yet
 
-- Starting a test from the hub: charge, discharge, store, ESR, a full capacity test ([#295](https://github.com/CuriousTimo/Maker-Connect/issues/295)).
-- The test profile in the report, and the temperatures per phase.
-- Profiles for the V1 and the Pro.
-- A printable report.
-- A cell as its own record (BattINFO), labels and QR codes for cells ([#295](https://github.com/CuriousTimo/Maker-Connect/issues/295)).
+- Charge, discharge, store and ESR started from the hub.
+- A cell as its own record (BattINFO), labels and QR codes for cells.
 - Calibration of the temperature.
 - Only tried with 18650 cells so far.
 
