@@ -25,32 +25,21 @@ Label printers are a real maker tool, and almost always awkward because of their
 
 The PnP has a battery and switches itself off after a while; it then shows as Disconnected and comes back when switched on. A battery that was flat for long may need some time on USB first.
 
-## Setting up a DYMO LabelWriter 450
+## Setting up a DYMO LabelWriter
 
 1. Plug it in on the computer with the agent, and switch it on. No driver is needed.
-2. On the agent's page, switch on the **DYMO LabelWriter 450** (see [The Agent](The-Agent)).
+2. On the agent's page, press **Add device**: it lists the LabelWriters plugged in, each with its model and serial. Pick yours (see [The Agent](The-Agent)). Two of the same model are told apart by their serial.
 3. On Linux the agent needs access to the USB device, so a udev rule is needed, once ([The Agent](The-Agent#on-a-raspberry-pi)). Without it the agent cannot open the printer.
 4. Add it on the hub with the code the agent's page shows.
-5. It has its own **Label** page. Under the roll loaded, choose your roll from DYMO Connect's 57 rolls, by the number on the box (for example `S0722530`, which holds two labels side by side). The label is drawn at that roll's size.
+5. It has its own **Label** page. Under the roll loaded, choose your roll from DYMO Connect's catalogue, by the number on the box (for example `S0722530`, which holds two labels side by side). The label is drawn at that roll's size.
 
-Labels print on the real printer.
-
-## Setting up a DYMO LabelWriter 320
-
-The same steps as for the 450, with two differences:
-
-- On the agent's page, switch on the **DYMO LabelWriter 320**.
-- DYMO Connect itself does not list the 320, but its catalogue's rolls are all label sizes of the 320's PPD (`lw320.ppd`). So the 320 has the same 57 rolls as the 450, by the number on the box: `S0722530` (sold as 11353) holds two labels side by side.
+DYMO Connect does not list the 320, but its rolls are all label sizes of the 320's PPD, so the 320 has the same rolls as the 450.
 
 If the print sits to one side, move it with the shift controls on the Label page. They are kept per printer and roll.
 
 On every LabelWriter, the **Turn** starts where DYMO Connect has it for the roll (`DefaultOrientation` in its catalogue): turned 90° for most rolls, upright for square and small ones such as `30332 1 in x 1 in`. A turn you choose is kept per printer and roll.
 
-## Setting up a DYMO LabelWriter 400
-
-The same steps as for the 450, with one difference: on the agent's page, switch on the **DYMO LabelWriter 400**. Its rolls are DYMO Connect's, the same as the 450's, on the 400's own label sizes (for example `30321 Large Address`).
-
-Not tried on a printer yet. If you have a 400 and it works or does not, please say so in [#230](https://github.com/CuriousTimo/Maker-Connect/issues/230).
+Have a LabelWriter that is not tried yet, such as the 400? Please say whether it works in [#230](https://github.com/CuriousTimo/Maker-Connect/issues/230).
 
 ## The label editor
 
