@@ -2,13 +2,15 @@ Small e-paper tags next to your printers show each printer's state: what it is d
 
 ## What you need
 
-- **Tags:** the Hanshow Stellar-MN@ E31HA, 2.13", black and white, with [OpenEPaperLink](https://github.com/OpenEPaperLink/OpenEPaperLink)'s firmware. Tried with two of them.
-- **A radio:** an ESP32-C6 running OpenEPaperLink's own radio firmware, plugged into the computer with the agent over USB.
-- **The agent** on that computer (see [The Agent](The-Agent)).
+- **Tags** that already run [OpenEPaperLink](https://github.com/OpenEPaperLink/OpenEPaperLink) firmware. Tried: the Hanshow Stellar-MN@ E31HA, 2.13", black and white.
+- **A radio:** an ESP32-C6-DevKitC-1 with OpenEPaperLink's own prebuilt firmware, `binaries/ESP32-C6/OpenEPaperLink_esp32_C6uart0.bin`. Flash it as OpenEPaperLink's instructions say. The `uart0` build talks over the board's USB-to-UART port: that is the port to plug into the agent's computer.
+- **The agent** on that computer (see [The Agent](The-Agent)). Its helper `mc-oepl` comes with it in the release.
 
 ## Setting up
 
-Which printer a tag shows is chosen per tag on the hub, under **Space → Displays**.
+1. On the agent's page, **Add device** → **E-paper radio · USB · ESP32-C6**, and choose its serial port when you turn it on.
+2. Tags appear by themselves on the hub under **Space → Displays** once they check in through the radio, with their type, size and battery.
+3. Per tag, choose which machine it shows. A new tag shows nothing until you do.
 
 ## Not yet
 
