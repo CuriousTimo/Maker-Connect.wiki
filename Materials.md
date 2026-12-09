@@ -17,7 +17,7 @@ A material's page shows its nozzle, bed and chamber temperatures, preheat, dryin
 
 - **Add spool**: the package, how many, the filament weight when new, the empty spool, the length, and what it weighs now on a scale or the weight left. Each spool gets a number.
 - On each spool: **Label**, **Edit**, **Copy**, **Delete**. A spool a Prusa printer read from its tag is marked **NFC**.
-- **Label** prints a label on one of your label printers, with the name and a QR code that opens this material or spool again.
+- **Label** makes a label from the material's OpenPrintTag data, with a QR code that opens this material or spool again: 89 × 36 mm on a LabelWriter 450 (Large Address), or two 25 × 13 mm stickers on a LabelWriter 320. You see it before it prints ([#330](https://github.com/CuriousTimo/Maker-Connect/issues/330)).
 
 ## Labels
 

@@ -12,6 +12,7 @@
 - [Cameras](Cameras)
 - [Bench Power Supplies](Power-Supplies)
 - [Cell Testers](Cell-Testers)
+- [E-Paper Tags](E-Paper-Tags)
 - [Materials](Materials)
 - [Machine Profiles](Machine-Profiles)
 - [Supported Machines](Supported-Machines)

@@ -85,6 +85,12 @@ The data is [docs/hardware.json](https://github.com/CuriousTimo/Maker-Connect/bl
 |---|---|---|---|---|
 | Riden RD6006W (firmware 1.36) | Agent, USB serial (Modbus RTU, riden-dongle) | **Verified on hardware** | 2026-11-29, [fe50254](https://github.com/CuriousTimo/Maker-Connect/commit/fe50254): the supply's live voltage, current and power on the hub's page, with its firmware (1.36) and preset M0's OVP (30.00 V) and OCP (1.000 A); voltage (5.0, 5.25, 6.0 V), current limit (1.0 to 1.25 A) and the output on and off set from the hub | Over USB only; through its Wi-Fi dongle is not built ([#294](https://github.com/CuriousTimo/Maker-Connect/issues/294)). OVP and OCP are preset M0's: setting them from the hub is built, not tried on the supply yet; M1-M9 are not read. |
 
+## E-paper tags
+
+| Model | How it connects | Status | Proof | Note |
+|---|---|---|---|---|
+| Hanshow Stellar-MN@ E31HA 2.13" black/white (OpenEPaperLink firmware) | Agent, with an ESP32-C6 running OpenEPaperLink | **Verified on hardware** | 2026-12-09, [8da8cb5](https://github.com/CuriousTimo/Maker-Connect/commit/8da8cb5): each tag shows a printer's state, sent when it changes (#316) |  |
+
 ## Cell testers
 
 | Model | How it connects | Status | Proof | Note |

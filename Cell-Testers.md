@@ -43,6 +43,15 @@ It fits a phone without scrolling sideways.
 
 An example: cell 0707, rated 1108 mAh on its sticker, through a capacity test (mCap) on 2026-11-29: charged 531 mAh, ESR 0.66 Ω, then **960 mAh** discharged at about 840 mA, then stored.
 
+## Stickers and receipts
+
+From a measurement's report, or with the tick boxes on the cell tester's page, a tested cell gets:
+
+- a **receipt** on the Star TSP143IIILAN, as long as its content;
+- or a **sticker** of 25 × 13 mm, two side by side on the LabelWriter 320's `S0722530` roll.
+
+Both carry a QR code that opens the cell's report ([#329](https://github.com/CuriousTimo/Maker-Connect/issues/329)). The receipt is tried on the Star; the sticker is not yet printed on a 320.
+
 ## Export: Battery Data Format
 
 A measurement downloads as **[Battery Data Format](https://github.com/battery-data-alliance/battery-data-format)** (BDF, Apache-2.0, at `354d2e5`), an open standard for battery test data, so it opens in other battery tools:
@@ -58,7 +67,7 @@ TmP is the cell's temperature (owner); it is not accurate yet, so it is exported
 ## Not yet
 
 - Charge, discharge, store and ESR started from the hub.
-- A cell as its own record (BattINFO), labels and QR codes for cells.
+- A cell as its own record (BattINFO).
 - Calibration of the temperature.
 - Only tried with 18650 cells so far.
 
