@@ -33,6 +33,7 @@
 - [The Website](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-The-Website)
 - [Guides](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Guides)
 - [Stream Deck](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Stream-Deck) (idea, WIP)
+- [Labels and E-paper Tags](https://github.com/CuriousTimo/Maker-Connect/wiki/Design:-Labels-and-E-paper-Tags) (designs)
 - [Roadmap](Roadmap)
 
 **Code**
