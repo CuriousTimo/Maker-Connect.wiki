@@ -90,6 +90,7 @@ The data is [docs/hardware.json](https://github.com/CuriousTimo/Maker-Connect/bl
 | Model | How it connects | Status | Proof | Note |
 |---|---|---|---|---|
 | Hanshow Stellar-MN@ E31HA 2.13" black/white (OpenEPaperLink firmware) | Agent, with an ESP32-C6 running OpenEPaperLink | **Verified on hardware** | 2026-12-09, [8da8cb5](https://github.com/CuriousTimo/Maker-Connect/commit/8da8cb5): each tag shows a printer's state, sent when it changes (#316) |  |
+| 1.54" black/white/red tag, 200×200 (OpenEPaperLink type TLSR BWR 1.54") | Agent, with an ESP32-C6 running OpenEPaperLink | **Verified on hardware** | 2026-12-10, [5475481](https://github.com/CuriousTimo/Maker-Connect/commit/5475481): a square picture with a red band while a job runs (#316) |  |
 
 ## Cell testers
 
