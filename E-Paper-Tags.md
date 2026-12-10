@@ -1,5 +1,11 @@
 Small e-paper tags next to your printers show each printer's state: what it is doing, the file and its temperatures. The hub draws the picture and sends it only when the state changes.
 
+| Printing | Idle |
+|---|---|
+| ![The picture the hub sends to a 1.54" tag while its printer prints: PRINTING in a red band with who started it, the ready time, the file and the temperatures](images/etag-154-printing.png) | ![The same tag when the printer is idle: a black band](images/etag-154-idle.png) |
+
+*The pictures the hub sends to a 1.54" tag, with sample data.*
+
 ## What you need
 
 - **Tags** that already run [OpenEPaperLink](https://github.com/OpenEPaperLink/OpenEPaperLink) firmware. Tried: the Hanshow Stellar-MN@ E31HA, 2.13", black and white, and a 1.54" black, white and red tag (200×200). On the 1.54" the state band turns red while a job runs.
