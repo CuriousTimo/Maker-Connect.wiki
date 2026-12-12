@@ -106,6 +106,7 @@ Where an idea comes from another project, it says so: ideas only, built our own 
 **The electronics bench**
 - **Riden RD6006W**: built over USB through the agent, see [Bench Power Supplies](Power-Supplies). Next: its Wi-Fi dongle with the Modbus firmware (Modbus TCP), and the rest of the RD60xx family ([#294](https://github.com/CuriousTimo/Maker-Connect/issues/294)).
 - **Battery cell testers**: the MegaCell Charger is built, with capacity tests from the hub, see [Cell Testers](Cell-Testers). Next: cells as their own record, with labels.
+- **ZOYI oscilloscope multimeters on OpenOSC**: built, not tried on a meter yet, see [Oscilloscope Multimeters](Oscilloscope-Multimeters) ([#331](https://github.com/CuriousTimo/Maker-Connect/issues/331)).
 - **Instruments over SCPI** (LAN, USBTMC): oscilloscopes, multimeters, electronic loads (Rigol, Siglent, OWON).
 
 **For a makerspace**

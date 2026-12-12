@@ -85,6 +85,14 @@ The data is [docs/hardware.json](https://github.com/CuriousTimo/Maker-Connect/bl
 |---|---|---|---|---|
 | Riden RD6006W (firmware 1.36) | Agent, USB serial (Modbus RTU, riden-dongle) | **Verified on hardware** | 2026-11-29, [fe50254](https://github.com/CuriousTimo/Maker-Connect/commit/fe50254): the supply's live voltage, current and power on the hub's page, with its firmware (1.36) and preset M0's OVP (30.00 V) and OCP (1.000 A); voltage (5.0, 5.25, 6.0 V), current limit (1.0 to 1.25 A) and the output on and off set from the hub | Over USB only; through its Wi-Fi dongle is not built ([#294](https://github.com/CuriousTimo/Maker-Connect/issues/294)). OVP and OCP are preset M0's: setting them from the hub is built, not tried on the supply yet; M1-M9 are not read. |
 
+## Oscilloscope multimeters
+
+| Model | How it connects | Status | Proof | Note |
+|---|---|---|---|---|
+| ZOYI ZT703S (OpenOSC v0.23.20) | Agent, USB serial (SCPI, OpenOSC) | **Audit done, waiting for hardware** | [openosc.md](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/audits/openosc.md) | Needs OpenOSC on the meter (not ZOYI's own firmware) and Settings → Files & USB → USB Remote on. DMM, generator, scope (overview strip, pan, rolling), protocol decoders, FFT/Bode, screenshot, CSV and the calibration guide, as zoyi_gui ([#331](https://github.com/CuriousTimo/Maker-Connect/issues/331)). |
+| ZOYI ZT706S (OpenOSC v0.23.20) | Agent, USB serial (SCPI, OpenOSC) | **Audit done, waiting for hardware** | [openosc.md](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/audits/openosc.md) | Needs OpenOSC on the meter (not ZOYI's own firmware) and Settings → Files & USB → USB Remote on. DMM, generator, scope (overview strip, pan, rolling), protocol decoders, FFT/Bode, screenshot, CSV and the calibration guide, as zoyi_gui ([#331](https://github.com/CuriousTimo/Maker-Connect/issues/331)). |
+| ZOYI ZT702S (OpenOSC-ZT702S v0.23.20-702s) | Agent, USB serial (SCPI, OpenOSC) | **Audit done, waiting for hardware** | [openosc.md](https://github.com/CuriousTimo/Maker-Connect/blob/main/docs/audits/openosc.md) | Needs OpenOSC-ZT702S on the meter and Settings → Files & USB → USB Remote on. As the ZT703S with one input: CH2, X-Y, Bode and the other generator shapes are greyed out ([#331](https://github.com/CuriousTimo/Maker-Connect/issues/331)). |
+
 ## E-paper tags
 
 | Model | How it connects | Status | Proof | Note |

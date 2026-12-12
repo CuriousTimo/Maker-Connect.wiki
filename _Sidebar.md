@@ -12,6 +12,7 @@
 - [Cameras](Cameras)
 - [Bench Power Supplies](Power-Supplies)
 - [Cell Testers](Cell-Testers)
+- [Oscilloscope Multimeters](Oscilloscope-Multimeters)
 - [E-Paper Tags](E-Paper-Tags)
 - [Materials](Materials)
 - [Machine Profiles](Machine-Profiles)
